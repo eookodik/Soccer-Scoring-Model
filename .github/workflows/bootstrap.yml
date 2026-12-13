@@ -37,9 +37,9 @@ jobs:
                   in_parlay_if = False
                   fixed.append(line)
                   continue
-              if in_main and line.startswith("        if len(legs) > 1:"):
+              if in_main and s == "if len(legs) > 1:":
                   in_parlay_if = True
-                  fixed.append(line)
+                  fixed.append("        if len(legs) > 1:")
                   continue
               if in_parlay_if:
                   if s.startswith("(RESULTS_DIR"):
