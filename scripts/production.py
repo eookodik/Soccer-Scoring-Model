@@ -24,12 +24,10 @@ LEAGUES = [
 
 BOOKS = ["fanduel", "draftkings", "betmgm", "caesars", "pointsbetus"]
 
-
 def implied_prob(odds):
     if odds is None:
         return 0.0
     return abs(odds) / (abs(odds) + 100.0) if odds < 0 else 100.0 / (odds + 100.0)
-
 
 def american_odds(prob):
     if prob <= 0.001:
@@ -40,20 +38,18 @@ def american_odds(prob):
         return f"{-round((prob / (1.0 - prob)) * 100)}"
     return f"+{round(((1.0 - prob) / prob) * 100)}"
 
-
 def clean_name(name):
     s = name.lower().strip()
     for t in ["fc", "cf", "afc", "sc", "ac", "as", "ssc", "vfl", "vfb", "rb", "1.", "de", "real", "club"]:
         s = re.sub(rf"\b{re.escape(t)}\b", "", s)
     return re.sub(r"[^a-z0-9]", "", s)
 
-
 def fetch_xg(slug):
     if not slug:
         return {}
     now = datetime.now(timezone.utc)
     yr = now.year if now.month >= 8 else now.year - 1
-    url = "https://" + "understat.com" + f"/league/{slug}/{yr}"
+    url = f"https://understat.com{slug}/{yr}"
     try:
         r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
         r.raise_for_status()
@@ -92,7 +88,6 @@ def fetch_xg(slug):
         }
     return out
 
-
 def find_team(name, pool):
     n = clean_name(name)
     if n in pool:
@@ -101,7 +96,6 @@ def find_team(name, pool):
         if n and (n in k or k in n):
             return v
     return None
-
 
 def over_probs(lh, la, rho=-0.10):
     mat = np.zeros((11, 11))
@@ -126,7 +120,6 @@ def over_probs(lh, la, rho=-0.10):
     o20 = float(o25 / max(1e-6, 1.0 - p2))
     return o15, o20, o25
 
-
 def pick_book(books):
     if not books:
         return None
@@ -136,9 +129,8 @@ def pick_book(books):
             return by_k[b]
     return books[0]
 
-
 def get_events(key, sport):
-    url = "https://" + "https://the-odds-api.com" + f"/v4/sports/{sport}/odds"
+    url = "https://api.the-odds-api" + f".com/v4/sports/{sport}/odds"
     try:
         r = requests.get(
             url,
@@ -157,9 +149,8 @@ def get_events(key, sport):
         print(f"[WARN] {sport}: {exc}")
         return []
 
-
 def get_alt(key, sport, eid):
-    url = "https://" + "https://the-odds-api.com" + f"/v4/sports/{sport}/events/{eid}/odds"
+    url = "https://api.the-odds-api" + f".com/v4/sports/{sport}/events/{eid}/odds"
     alt = {}
     try:
         r = requests.get(
@@ -181,7 +172,6 @@ def get_alt(key, sport, eid):
         pass
     return alt
 
-
 def tier_label(edge, xg):
     if edge >= 6.0 or (xg >= 3.15 and edge >= 2.5):
         return "TOP PRIORITY"
@@ -190,7 +180,6 @@ def tier_label(edge, xg):
     if edge >= 2.5:
         return "LEAN"
     return "PASS"
-
 
 def main():
     api_key = os.environ.get("ODDS_API_KEY", "").strip()
@@ -296,4 +285,4 @@ def main():
             if p["event_id"] not in used and len(legs) < size:
                 legs.append(p)
                 used.add(p["event_id"])
-        if len(legs) > 1:
+        if len(legs) == size:
