@@ -287,14 +287,14 @@ def main():
                 legs.append(p)
                 used.add(p["event_id"])
                 if len(legs) > 1:
-            cp = float(np.prod([x["model_prob"] for x in legs]))
-            lbl_p = "2-Leg Core" if idx == 1 else f"{len(legs)}-Leg Value"
-            parlays.append({
-                "ticket": f"Parlay #{idx} ({lbl_p})",
-                "legs": legs,
-                "combined_prob": round(cp * 100, 1),
-                "fair_odds": american_odds(cp),
-            })
+                cp = float(np.prod([x["model_prob"] for x in legs]))
+                lbl_p = "2-Leg Core" if idx == 1 else f"{len(legs)}-Leg Value"
+                parlays.append({
+                    "ticket": f"Parlay #{idx} ({lbl_p})",
+                    "legs": legs,
+                    "combined_prob": round(cp * 100, 1),
+                    "fair_odds": american_odds(cp),
+                })
 
     (RESULTS_DIR / "soccer_slate.json").write_text(
         json.dumps(
