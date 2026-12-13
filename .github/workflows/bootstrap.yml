@@ -1,4 +1,4 @@
-name: Bootstrap Soccer Repo
+name: Soccer Production Slate
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 jobs:
-  run-soccer-pipeline:
+  run-soccer-model:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,41 +21,31 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build scripts and instructions
+      - name: Write pipeline files
         run: |
-          mkdir -p scripts results
+          python3 - << 'PYEOF'
+          from pathlib import Path
+          import textwrap
 
-          cat << 'EOF' > requirements.txt
-          requests>=2.31.0
-          numpy>=1.26.0
-          scipy>=1.11.0
-          pandas>=2.1.0
-          pytz>=2024.1
-          EOF
+          Path("scripts").mkdir(parents=True, exist_ok=True)
+          Path("results").mkdir(parents=True, exist_ok=True)
 
-          cat << 'EOF' > SOCCER_INSTRUCTIONS.md
-          # Soccer Scoring Model (eookodik/Soccer-Scoring-Model)
+          Path("requirements.txt").write_text(
+              "requests>=2.31.0\nnumpy>=1.26.0\nscipy>=1.11.0\npandas>=2.1.0\npytz>=2024.1\n",
+              encoding="utf-8",
+          )
 
-          Automated predictive Overs model covering:
-          - UEFA Champions League (soccer_uefa_champs_league)
-          - English Premier League (soccer_epl)
-          - Spanish La Liga (soccer_spain_la_liga)
-          - German Bundesliga (soccer_germany_bundesliga)
-          - Italian Serie A (soccer_italy_serie_a)
+          Path("SOCCER_INSTRUCTIONS.md").write_text(
+              "# Soccer Scoring Model (eookodik/Soccer-Scoring-Model)\n\n"
+              "Automated predictive Overs model covering UCL, EPL, La Liga, Bundesliga, and Serie A.\n"
+              "Uses 65% Season xG/xGA + 35% Last-6 EWMA xG/xGA with Dixon-Coles pricing on Buy-Down Over 1.5.\n",
+              encoding="utf-8",
+          )
 
-          Uses 65% Season xG/xGA + 35% Last-6 EWMA xG/xGA with Dixon-Coles pricing on Buy-Down Over 1.5.
-          Outputs live slate to results/README.md and results/soccer_slate.json.
-          EOF
-
-          cat << 'EOF' > scripts/production.py
-          import csv
-          import json
-          import os
-          import re
+          script = textwrap.dedent("""
+          import csv, json, os, re
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
-          from typing import Any, Dict, List, Optional, Tuple
-
           import numpy as np
           import pytz
           import requests
@@ -75,99 +65,88 @@ jobs:
 
           PREFERRED_BOOKS = ["fanduel", "draftkings", "betmgm", "caesars", "pointsbetus"]
 
-          def american_to_implied(odds: Optional[int]) -> float:
+          def american_to_implied(odds):
               if odds is None:
                   return 0.0
-              if odds < 0:
-                  return abs(odds) / (abs(odds) + 100.0)
-              return 100.0 / (odds + 100.0)
+              return abs(odds) / (abs(odds) + 100.0) if odds < 0 else 100.0 / (odds + 100.0)
 
-          def prob_to_american(prob: float) -> str:
+          def prob_to_american(prob):
               if prob <= 0.001:
                   return "+9999"
               if prob >= 0.999:
                   return "-9999"
               if prob >= 0.5:
-                  val = -round((prob / (1.0 - prob)) * 100)
-                  return f"{val}"
-              val = round(((1.0 - prob) / prob) * 100)
-              return f"+{val}"
+                  return f"{-round((prob / (1.0 - prob)) * 100)}"
+              return f"+{round(((1.0 - prob) / prob) * 100)}"
 
-          def normalize_name(name: str) -> str:
+          def normalize_name(name):
               s = name.lower().strip()
               for token in ["fc", "cf", "afc", "sc", "ac", "as", "ssc", "vfl", "vfb", "rb", "1.", "de", "real", "club"]:
-                  s = re.sub(rf"\b{re.escape(token)}\b", "", s)
-              s = re.sub(r"[^a-z0-9]", "", s)
-              return s
+                  s = re.sub(rf"\\b{re.escape(token)}\\b", "", s)
+              return re.sub(r"[^a-z0-9]", "", s)
 
-          def current_season_start_year() -> int:
+          def current_season_start_year():
               now = datetime.now(timezone.utc)
               return now.year if now.month >= 8 else now.year - 1
 
-          def fetch_understat_league(understat_slug: Optional[str]) -> Dict[str, Dict[str, float]]:
-              if not understat_slug:
+          def fetch_understat_league(slug):
+              if not slug:
                   return {}
               season = current_season_start_year()
               host = "understat" + ".com"
-              url = f"https://{host}/league/{understat_slug}/{season}"
-              headers = {"User-Agent": "Mozilla/5.0"}
+              url = f"https://{host}/league/{slug}/{season}"
               try:
-                  resp = requests.get(url, headers=headers, timeout=20)
+                  resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
                   resp.raise_for_status()
-                  match = re.search(r"teamsData\s*=\s*JSON\.parse\('([^']+)'\)", resp.text)
-                  if not match:
+                  m = re.search(r"teamsData\\s*=\\s*JSON\\.parse\\('([^']+)'\\)", resp.text)
+                  if not m:
                       return {}
-                  decoded = match.group(1).encode("utf-8").decode("unicode_escape")
-                  raw_teams = json.loads(decoded)
+                  raw_teams = json.loads(m.group(1).encode("utf-8").decode("unicode_escape"))
               except Exception as exc:
-                  print(f"[WARN] Understat fetch failed for {understat_slug}: {exc}")
+                  print(f"[WARN] Understat failed for {slug}: {exc}")
                   return {}
 
-              team_stats: Dict[str, Dict[str, float]] = {}
+              stats = {}
               for _, info in raw_teams.items():
                   title = info.get("title", "")
-                  history = info.get("history", [])
-                  if not title or not history:
+                  hist = info.get("history", [])
+                  if not title or not hist:
                       continue
+                  hm = [x for x in hist if x.get("h_a") == "h"]
+                  am = [x for x in hist if x.get("h_a") == "a"]
 
-                  home_matches = [m for m in history if m.get("h_a") == "h"]
-                  away_matches = [m for m in history if m.get("h_a") == "a"]
-
-                  def blended_rate(matches: List[Dict[str, Any]], key: str, default: float = 1.35) -> float:
+                  def blend(matches, key, default=1.35):
                       if not matches:
                           return default
-                      vals = [float(m.get(key, default)) for m in matches]
-                      season_avg = float(np.mean(vals))
-                      recent = vals[-6:]
-                      weights = np.exp(np.linspace(-1.0, 0.0, len(recent)))
-                      weights /= weights.sum()
-                      ewma_6 = float(np.dot(recent, weights))
-                      return 0.65 * season_avg + 0.35 * ewma_6
+                      vals = [float(x.get(key, default)) for x in matches]
+                      s_avg = float(np.mean(vals))
+                      rec = vals[-6:]
+                      w = np.exp(np.linspace(-1.0, 0.0, len(rec)))
+                      w /= w.sum()
+                      return 0.65 * s_avg + 0.35 * float(np.dot(rec, w))
 
-                  all_xg = [float(m.get("xG", 1.35)) for m in history]
-                  all_xga = [float(m.get("xGA", 1.35)) for m in history]
-
-                  team_stats[normalize_name(title)] = {
-                      "raw_name": title,
-                      "home_xg": blended_rate(home_matches, "xG", 1.45),
-                      "home_xga": blended_rate(home_matches, "xGA", 1.25),
-                      "away_xg": blended_rate(away_matches, "xG", 1.20),
-                      "away_xga": blended_rate(away_matches, "xGA", 1.45),
+                  all_xg = [float(x.get("xG", 1.35)) for x in hist]
+                  all_xga = [float(x.get("xGA", 1.35)) for x in hist]
+                  stats[normalize_name(title)] = {
+                      "home_xg": blend(hm, "xG", 1.45),
+                      "home_xga": blend(hm, "xGA", 1.25),
+                      "away_xg": blend(am, "xG", 1.20),
+                      "away_xga": blend(am, "xGA", 1.45),
                       "overall_xg": float(np.mean(all_xg)) if all_xg else 1.35,
                       "overall_xga": float(np.mean(all_xga)) if all_xga else 1.35,
                   }
-              return team_stats
+              return stats
 
-          def lookup_team(team_name: str, stats_pool: Dict[str, Dict[str, float]]) -> Optional[Dict[str, float]]:
-              norm = normalize_name(team_name)
-              if norm in stats_pool:
-                  return stats_pool[norm]
-              for k, v in stats_pool.items():
+          def lookup_team(name, pool):
+              norm = normalize_name(name)
+              if norm in pool:
+                  return pool[norm]
+              for k, v in pool.items():
                   if norm and (norm in k or k in norm):
                       return v
               return None
 
-          def dixon_coles_probs(lam_h: float, lam_a: float, rho: float = -0.10, max_goals: int = 10) -> Dict[str, float]:
+          def dixon_coles_probs(lam_h, lam_a, rho=-0.10, max_goals=10):
               probs = np.zeros((max_goals + 1, max_goals + 1))
               for i in range(max_goals + 1):
                   for j in range(max_goals + 1):
@@ -182,63 +161,78 @@ jobs:
                       elif i == 1 and j == 1:
                           tau = 1.0 - rho
                       probs[i, j] = max(0.0, base * tau)
+              probs /= max(1e-9, probs.sum())
+              p0 = probs[0, 0]
+              p1 = probs[1, 0] + probs[0, 1]
+              p2 = probs[2, 0] + probs[1, 1] + probs[0, 2]
+              p_o15 = float(1.0 - (p0 + p1))
+              p_o25 = float(1.0 - (p0 + p1 + p2))
+              p_o20 = float(p_o25 / max(1e-6, 1.0 - p2))
+              return {"p_over_15": p_o15, "p_over_20": p_o20, "p_over_25": p_o25}
 
-              total_mass = probs.sum()
-              if total_mass > 0:
-                  probs /= total_mass
-
-              p_0 = probs[0, 0]
-              p_1 = probs[1, 0] + probs[0, 1]
-              p_2 = probs[2, 0] + probs[1, 1] + probs[0, 2]
-
-              p_over_15 = float(1.0 - (p_0 + p_1))
-              p_over_25 = float(1.0 - (p_0 + p_1 + p_2))
-              denom_20 = max(1e-6, 1.0 - p_2)
-              p_over_20_ex_push = float(p_over_25 / denom_20)
-
-              return {
-                  "p_over_15": p_over_15,
-                  "p_over_20": p_over_20_ex_push,
-                  "p_over_25": p_over_25,
-              }
-
-          def select_bookmaker(bookmakers: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
-              if not bookmakers:
+          def select_book(books):
+              if not books:
                   return None
-              by_key = {b.get("key", ""): b for b in bookmakers}
+              by_k = {b.get("key", ""): b for b in books}
               for pref in PREFERRED_BOOKS:
-                  if pref in by_key:
-                      return by_key[pref]
-              return bookmakers[0]
+                  if pref in by_k:
+                      return by_k[pref]
+              return books[0]
 
-          def fetch_odds_events(api_key: str, sport_key: str) -> List[Dict[str, Any]]:
+          def fetch_events(api_key, sport_key):
               host = "api.the-odds-api" + ".com"
               url = f"https://{host}/v4/sports/{sport_key}/odds"
-              params = {
-                  "apiKey": api_key,
-                  "regions": "us",
-                  "markets": "h2h,totals",
-                  "oddsFormat": "american",
-              }
               try:
-                  resp = requests.get(url, params=params, timeout=20)
-                  if resp.status_code == 404:
-                      print(f"[INFO] {sport_key}: 0 matches (off-window or inactive)")
+                  r = requests.get(url, params={"apiKey": api_key, "regions": "us", "markets": "h2h,totals", "oddsFormat": "american"}, timeout=20)
+                  if r.status_code == 404:
+                      print(f"[INFO] {sport_key}: 0 matches")
                       return []
-                  resp.raise_for_status()
-                  events = resp.json()
-                  now_utc = datetime.now(timezone.utc)
-                  cutoff = now_utc + timedelta(hours=48)
-                  upcoming = []
-                  for ev in events:
-                      commence = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
-                      if now_utc <= commence <= cutoff:
-                          upcoming.append(ev)
-                  print(f"[INFO] {sport_key}: {len(upcoming)} matches in next 48h")
-                  return upcoming
+                  r.raise_for_status()
+                  now_u = datetime.now(timezone.utc)
+                  cut = now_u + timedelta(hours=48)
+                  out = [ev for ev in r.json() if now_u <= datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")) <= cut]
+                  print(f"[INFO] {sport_key}: {len(out)} matches in next 48h")
+                  return out
               except Exception as exc:
-                  print(f"[WARN] Odds fetch failed for {sport_key}: {exc}")
+                  print(f"[WARN] Odds failed for {sport_key}: {exc}")
                   return []
 
-          def fetch_event_alt_totals(api_key: str, sport_key: str, event_id: str) -> Dict[float, int]:
+          def fetch_alt(api_key, sport_key, event_id):
               host = "api.the-odds-api" + ".com"
+              url = f"https://{host}/v4/sports/{sport_key}/events/{event_id}/odds"
+              alt = {}
+              try:
+                  r = requests.get(url, params={"apiKey": api_key, "regions": "us", "markets": "alternate_totals", "oddsFormat": "american"}, timeout=15)
+                  if r.status_code != 200:
+                      return alt
+                  bk = select_book(r.json().get("bookmakers", []))
+                  if not bk:
+                      return alt
+                  for m in bk.get("markets", []):
+                      if m.get("key") == "alternate_totals":
+                          for o in m.get("outcomes", []):
+                              if o.get("name") == "Over" and o.get("point") is not None:
+                                  alt[float(o["point"])] = int(o["price"])
+              except Exception:
+                  pass
+              return alt
+
+          def classify(edge, xg):
+              if edge >= 6.0 or (xg >= 3.15 and edge >= 2.5):
+                  return "TOP PRIORITY"
+              if edge >= 4.0:
+                  return "STRONG LEAN"
+              if edge >= 2.5:
+                  return "LEAN"
+              return "PASS"
+
+          def build_parlays(picks):
+              elig = [p for p in picks if p["decision"] in ("TOP PRIORITY", "STRONG LEAN", "LEAN")]
+              parlays, used = [], set()
+              for idx, size in enumerate([2, 3], start=1):
+                  legs = []
+                  for p in elig:
+                      if p["event_id"] not in used and len(legs) < size:
+                          legs.append(p)
+                          used.add(p["event_id"])
+                  if len(legs) >= 2:
