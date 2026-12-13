@@ -17,16 +17,52 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests numpy scipy pandas pytz autopep8
+      - run: pip install requests numpy scipy pandas pytz
+      - name: Repair production.py indentation automatically
+        run: |
+          python3 -c '
+          p = "scripts/production.py"
+          lines = open(p, encoding="utf-8").read().splitlines()
+          fixed = []
+          in_parlay_if = False
+          in_main = False
+          for line in lines:
+              s = line.strip()
+              if s == "def main():":
+                  in_main = True
+                  fixed.append(line)
+                  continue
+              if s.startswith("if __name__"):
+                  in_main = False
+                  in_parlay_if = False
+                  fixed.append(line)
+                  continue
+              if in_main and line.startswith("        if len(legs) > 1:"):
+                  in_parlay_if = True
+                  fixed.append(line)
+                  continue
+              if in_parlay_if:
+                  if s.startswith("(RESULTS_DIR"):
+                      in_parlay_if = False
+                      fixed.append("    " + s)
+                  elif s:
+                      fixed.append("            " + s)
+                  else:
+                      fixed.append("")
+                  continue
+              if in_main and not line.startswith("    ") and s:
+                  fixed.append("    " + s)
+              else:
+                  fixed.append(line)
+          open(p, "w", encoding="utf-8").write("\n".join(fixed) + "\n")
+          '
       - env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: |
-          autopep8 --in-place --select=E112,E113 scripts/production.py
-          python scripts/production.py
+        run: python scripts/production.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add results/
+          git add scripts/production.py results/
           if ! git diff --staged --quiet; then
             git commit -m "Update soccer overs slate [skip ci]"
             git push
