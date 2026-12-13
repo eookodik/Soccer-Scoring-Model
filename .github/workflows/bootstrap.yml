@@ -1,161 +1,244 @@
 name: Bootstrap Soccer Repo
 
 on:
+  schedule:
+    - cron: "30 12 * * *"
+    - cron: "30 18 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-repo:
+  run-soccer-pipeline:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Unpack and write all repository files
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build scripts and instructions
         run: |
-          python3 - << 'PYEOF'
-          import base64
+          mkdir -p scripts results
+
+          cat << 'EOF' > requirements.txt
+          requests>=2.31.0
+          numpy>=1.26.0
+          scipy>=1.11.0
+          pandas>=2.1.0
+          pytz>=2024.1
+          EOF
+
+          cat << 'EOF' > SOCCER_INSTRUCTIONS.md
+          # Soccer Scoring Model (eookodik/Soccer-Scoring-Model)
+
+          Automated predictive Overs model covering:
+          - UEFA Champions League (soccer_uefa_champs_league)
+          - English Premier League (soccer_epl)
+          - Spanish La Liga (soccer_spain_la_liga)
+          - German Bundesliga (soccer_germany_bundesliga)
+          - Italian Serie A (soccer_italy_serie_a)
+
+          Uses 65% Season xG/xGA + 35% Last-6 EWMA xG/xGA with Dixon-Coles pricing on Buy-Down Over 1.5.
+          Outputs live slate to results/README.md and results/soccer_slate.json.
+          EOF
+
+          cat << 'EOF' > scripts/production.py
+          import csv
+          import json
+          import os
+          import re
+          from datetime import datetime, timedelta, timezone
           from pathlib import Path
+          from typing import Any, Dict, List, Optional, Tuple
 
-          files = {
-              "requirements.txt": "cmVxdWVzdHM+PTIuMzEuMApudW1weT49MS4yNi4wCnNjaXB5Pj0xLjExLjAKcGFuZGFzPj0yLjEuMApweXR6Pj0yMDI0LjEK",
-              "SOCCER_INSTRUCTIONS.md": "IyBTb2NjZXIgU2NvcmluZyBNb2RlbCAoZW9va29kaWsvU29jY2VyLVNjb3JpbmctTW9kZWwpCgpBdXRvbWF0ZWQgcHJlZGljdGl2ZSBPdmVycyBtb2RlbCBjb3ZlcmluZyBVQ0wsIEVQTCwgTGEgTGlnYSwgQnVuZGVzbGlnYSwgYW5kIFNlcmllIEEuClVzZXMgNjUlIFNlYXNvbiB4RyArIDM1JSBMYXN0LTYgRVdNQSB4RyB3aXRoIERpeG9uLUNvbGVzIHByaWNpbmcgb24gQnV5LURvd24gT3ZlciAxLjUuCg==",
-              ".github/workflows/soccer_slate.yml": "bmFtZTogU29jY2VyIFByb2R1Y3Rpb24gU2xhdGUKCm9uOgogIHNjaGVkdWxlOgogICAgLSBjcm9uOiAiMzAgMTIgKiAqICoiCiAgICAtIGNyb246ICIzMCAxOCAqICogKiIKICB3b3JrZmxvd19kaXNwYXRjaDoKCnBlcm1pc3Npb25zOgogIGNvbnRlbnRzOiB3cml0ZQoKam9iczoKICBydW4tc29jY2VyLW1vZGVsOgogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAogICAgc3RlcHM6CiAgICAgIC0gdXNlczogYWN0aW9ucy9jaGVja291dEB2NAogICAgICAtIHVzZXM6IGFjdGlvbnMvc2V0dXAtcHl0aG9uQHY1CiAgICAgICAgd2l0aDoKICAgICAgICAgIHB5dGhvbi12ZXJzaW9uOiAiMy4xMSIKICAgICAgLSBydW46IHBpcCBpbnN0YWxsIC1yIHJlcXVpcmVtZW50cy50eHQKICAgICAgLSBlbnY6CiAgICAgICAgICBPRERTX0FQSV9LRVk6ICR7eyBzZWNyZXRzLk9ERFNfQVBJX0tFWSB9fQogICAgICAgIHJ1bjogcHl0aG9uIHNjcmlwdHMvcHJvZHVjdGlvbi5weQogICAgICAtIHJ1bjogfAogICAgICAgICAgZ2l0IGNvbmZpZyB1c2VyLm5hbWUgImdpdGh1Yi1hY3Rpb25zW2JvdF0iCiAgICAgICAgICBnaXQgY29uZmlnIHVzZXIuZW1haWwgIjQxODk4MjgyK2dpdGh1Yi1hY3Rpb25zW2JvdF1AdXNlcnMubm9yZXBseS5naXRodWIuY29tIgogICAgICAgICAgZ2l0IGFkZCByZXN1bHRzLwogICAgICAgICAgaWYgISBnaXQgZGlmZiAtLXN0YWdlZCAtLXF1aWV0OyB0aGVuCiAgICAgICAgICAgIGdpdCBjb21taXQgLW0gIlVwZGF0ZSBzb2NjZXIgb3ZlcnMgc2xhdGUgW3NraXAgY2ldIgogICAgICAgICAgICBnaXQgcHVzaAogICAgICAgICAgZmkK",
-          }
+          import numpy as np
+          import pytz
+          import requests
+          from scipy.stats import poisson
 
-          for path_str, b64 in files.items():
-              p = Path(path_str)
-              p.parent.mkdir(parents=True, exist_ok=True)
-              p.write_bytes(base64.b64decode(b64))
-          PYEOF
+          ET = pytz.timezone("America/New_York")
+          RESULTS_DIR = Path("results")
+          RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-      - name: Write production script
-        run: |
-          python3 - << 'PYEOF'
-          import base64
-          from pathlib import Path
+          LEAGUES = [
+              ("soccer_uefa_champs_league", "UCL", None),
+              ("soccer_epl", "EPL", "EPL"),
+              ("soccer_spain_la_liga", "La Liga", "La_liga"),
+              ("soccer_germany_bundesliga", "Bundesliga", "Bundesliga"),
+              ("soccer_italy_serie_a", "Serie A", "Serie_A"),
+          ]
 
-          chunks = [
-              "aW1wb3J0IGNzdgppbXBvcnQganNvbgppbXBvcnQgb3MK",
-              "aW1wb3J0IHJlCmZyb20gZGF0ZXRpbWUgaW1wb3J0IGRh",
-              "dGV0aW1lLCB0aW1lZGVsdGEsIHRpbWV6b25lCmZyb20g",
-              "cGF0aGxpYiBpbXBvcnQgUGF0aApmcm9tIHR5cGluZyBp",
-              "bXBvcnQgQW55LCBEaWN0LCBMaXN0LCBPcHRpb25hbCwg",
-              "VHVwbGUKCmltcG9ydCBudW1weSBhcyBucAppbXBvcnQg",
-              "cHl0egppbXBvcnQgcmVxdWVzdHMKZnJvbSBzY2lweS5z",
-              "dGF0cyBpbXBvcnQgcG9pc3NvbgoKRVQgPSBweXR6LnRp",
-              "bWV6b25lKCJBbWVyaWNhL05ld19Zb3JrIikKUkVTVUxU",
-              "U19ESVIgPSBQYXRoKCJyZXN1bHRzIikKUkVTVUxUU19E",
-              "SVIubWtkaXIocGFyZW50cz1UcnVlLCBleGlzdF9vaz1U",
-              "cnVlKQoKTEVBR1VFUyA9IFsKICAgICgic29jY2VyX3Vl",
-              "ZmFfY2hhbXBzX2xlYWd1ZSIsICJVQ0wiLCBOb25lKSwK",
-              "ICAgICgic29jY2VyX2VwbCIsICJFUEwiLCAiRVBMIiks",
-              "CiAgICAoInNvY2Nlcl9zcGFpbl9sYV9saWdhIiwgIkxh",
-              "IExpZ2EiLCAiTGFfbGlnYSIpLAogICAgKCJzb2NjZXJf",
-              "Z2VybWFueV9idW5kZXNsaWdhIiwgIkJ1bmRlc2xpZ2Ei",
-              "LCAiQnVuZGVzbGlnYSIpLAogICAgKCJzb2NjZXJfaXRh",
-              "bHlfc2VyaWVfYSIsICJTZXJpZSBBIiwgIlNlcmllX0Ei",
-              "KSwKXQoKUFJFRkVSUkVEX0JPT0tTID0gWyJmYW5kdWVs",
-              "IiwgImRyYWZ0a2luZ3MiLCAiYmV0bWdtIiwgImNhZXNh",
-              "cnMiLCAicG9pbnRzYmV0dXMiXQoKZGVmIGFtZXJpY2Fu",
-              "X3RvX2ltcGxpZWQob2RkczogT3B0aW9uYWxbaW50XSkg",
-              "LT4gZmxvYXQ6CiAgICBpZiBvZGRzIGlzIE5vbmU6CiAg",
-              "ICAgICAgcmV0dXJuIDAuMAogICAgaWYgb2RkcyA8IDA6",
-              "CiAgICAgICAgcmV0dXJuIGFicyhvZGRzKSAvIChhYnMo",
-              "b2RkcykgKyAxMDAuMCkKICAgIHJldHVybiAxMDAuMCAv",
-              "IChvZGRzICsgMTAwLjApCgpkZWYgcHJvYl90b19hbWVy",
-              "aWNhbihwcm9iOiBmbG9hdCkgLT4gc3RyOgogICAgaWYg",
-              "cHJvYiA8PSAwLjAwMToKICAgICAgICByZXR1cm4gIis5",
-              "OTk5IgogICAgaWYgcHJvYiA+PSAwLjk5OToKICAgICAg",
-              "ICByZXR1cm4gIi05OTk5IgogICAgaWYgcHJvYiA+PSAw",
-              "LjU6CiAgICAgICAgdmFsID0gLXJvdW5kKChwcm9iIC8g",
-              "KDEuMCAtIHByb2IpKSAqIDEwMCkKICAgICAgICByZXR1",
-              "cm4gZiJ7dmFsfSIKICAgIHZhbCA9IHJvdW5kKCgoMS4w",
-              "IC0gcHJvYikgLyBwcm9iKSAqIDEwMCkKICAgIHJldHVy",
-              "biBmIit7dmFsfSIKCmRlZiBub3JtYWxpemVfbmFtZShu",
-              "YW1lOiBzdHIpIC0+IHN0cjoKICAgIHMgPSBuYW1lLmxv",
-              "d2VyKCkuc3RyaXAoKQogICAgZm9yIHRva2VuIGluIFsi",
-              "ZmMiLCAiY2YiLCAiYWZjIiwgInNjIiwgImFjIiwgImFz",
-              "IiwgInNzYyIsICJ2ZmwiLCAidmZiIiwgInJiIiwgIjEu",
-              "IiwgImRlIiwgInJlYWwiLCAiY2x1YiJdOgogICAgICAg",
-              "IHMgPSByZS5zdWIocmZcYnt0b2tlbn1cYiIsICIiLCBz",
-              "KQogICAgcyA9IHJlLnN1YihyIlteYS16MC05XSIsICIi",
-              "LCBzKQogICAgcmV0dXJuIHMKCmRlZiBjdXJyZW50X3Nl",
-              "YXNvbl9zdGFydF95ZWFyKCkgLT4gaW50OgogICAgbm93",
-              "ID0gZGF0ZXRpbWUubm93KHRpbWV6b25lLnV0YykKICAg",
-              "IHJldHVybiBub3cueWVhciBpZiBub3cubW9udGggPj0g",
-              "OCBlbHNlIG5vdy55ZWFyIC0gMQoKZGVmIGZldGNoX3Vu",
-              "ZGVyc3RhdF9sZWFndWUodW5kZXJzdGF0X3NsdWc6IE9w",
-              "dGlvbmFsW3N0cl0pIC0+IERpY3Rbc3RyLCBEaWN0W3N0",
-              "ciwgZmxvYXRdXToKICAgIGlmIG5vdCB1bmRlcnN0YXRf",
-              "c2x1ZzoKICAgICAgICByZXR1cm4ge30KICAgIHNlYXNv",
-              "biA9IGN1cnJlbnRfc2Vhc29uX3N0YXJ0X3llYXIoKQog",
-              "ICAgdXJsID0gZiJodHRwczovL3VuZGVyc3RhdC5jb20v",
-              "bGVhZ3VlL3t1bmRlcnN0YXRfc2x1Z30ve3NlYXNvbn0i",
-              "CiAgICBoZWFkZXJzID0geyJVc2VyLUFnZW50IjogIk1v",
-              "emlsbGEvNS4wIn0KICAgIHRyeToKICAgICAgICByZXNw",
-              "ID0gcmVxdWVzdHMuZ2V0KHVybCwgaGVhZGVycz1oZWFk",
-              "ZXJzLCB0aW1lb3V0PTIwKQogICAgICAgIHJlc3AucmFp",
-              "c2VfZm9yX3N0YXR1cygpCiAgICAgICAgbWF0Y2ggPSBy",
-              "ZS5zZWFyY2gocnJ0ZWFtc0RhdGFccyo9XHMqSlNPTlwu",
-              "cGFyc2VcKCcoW14nXSspJ1wpIiwgcmVzcC50ZXh0KQog",
-              "ICAgICAgIGlmIG5vdCBtYXRjaDoKICAgICAgICAgICAg",
-              "cmV0dXJuIHt9CiAgICAgICAgZGVjb2RlZCA9IG1hdGNo",
-              "Lmdyb3VwKDEpLmVuY29kZSgidXRmLTgiKS5kZWNvZGUo",
-              "InVuaWNvZGVfZXNjYXBlIikKICAgICAgICByYXdfdGVh",
-              "bXMgPSBqc29uLmxvYWRzKGRlY29kZWQpCiAgICBleGNl",
-              "cHQgRXhjZXB0aW9uIGFzIGV4YzoKICAgICAgICBwcmlu",
-              "dChmIltXQVJOXSBVbmRlcnN0YXQgZmV0Y2ggZmFpbGVk",
-              "IGZvciB7dW5kZXJzdGF0X3NsdWd9OiB7ZXhjfSIpCiAg",
-              "ICAgICAgcmV0dXJuIHt9CgogICAgdGVhbV9zdGF0czog",
-              "RGljdFtzdHIsIERpY3Rbc3RyLCBmbG9hdF1dID0ge30K",
-              "ICAgIGZvciBfLCBpbmZvIGluIHJhd190ZWFtcy5pdGVt",
-              "cygpOgogICAgICAgIHRpdGxlID0gaW5mby5nZXQoInRp",
-              "dGxlIiwgIiIpCiAgICAgICAgaGlzdG9yeSA9IGluZm8u",
-              "Z2V0KCJoaXN0b3J5IiwgW10pCiAgICAgICAgaWYgbm90",
-              "IHRpdGxlIG9yIG5vdCBoaXN0b3J5OgogICAgICAgICAg",
-              "ICBjb250aW51ZQoKICAgICAgICBob21lX21hdGNoZXMg",
-              "PSBbbSBmb3IgbSBpbiBoaXN0b3J5IGlmIG0uZ2V0KCJo",
-              "X2EiKSA9PSAiaCJdCiAgICAgICAgYXdheV9tYXRjaGVz",
-              "ID0gW20gZm9yIG0gaW4gaGlzdG9yeSBpZiBtLmdldCgi",
-              "aF9hIikgPT0gImEiXQoKICAgICAgICBkZWYgYmxlbmRl",
-              "ZF9yYXRlKG1hdGNoZXM6IExpc3RbRGljdFtzdHIsIEFu",
-              "eV1dLCBrZXk6IHN0ciwgZGVmYXVsdDogZmxvYXQgPSAx",
-              "LjM1KSAtPiBmbG9hdDoKICAgICAgICAgICAgaWYgbm90",
-              "IG1hdGNoZXM6CiAgICAgICAgICAgICAgICByZXR1cm4g",
-              "ZGVmYXVsdAogICAgICAgICAgICB2YWxzID0gW2Zsb2F0",
-              "KG0uZ2V0KGtleSwgZGVmYXVsdCkpIGZvciBtIGluIG1h",
-              "dGNoZXNdCiAgICAgICAgICAgIHNlYXNvbl9hdmcgPSBm",
-              "bG9hdChucC5tZWFuKHZhbHMpKQogICAgICAgICAgICBy",
-              "ZWNlbnQgPSB2YWxzWy02Ol0KICAgICAgICAgICAgd2Vp",
-              "Z2h0cyA9IG5wLmV4cChucC5saW5zcGFjZSgtMS4wLCAw",
-              "LjAsIGxlbihyZWNlbnQpKSkKICAgICAgICAgICAgd2Vp",
-              "Z2h0cyAvPSB3ZWlnaHRzLnN1bSgpCiAgICAgICAgICAg",
-              "IGV3bWFfNiA9IGZsb2F0KG5wLmRvdChyZWNlbnQsIHdl",
-              "aWdodHMpKQogICAgICAgICAgICByZXR1cm4gMC42NSAq",
-              "IHNlYXNvbl9hdmcgKyAwLjM1ICogZXdtYV82CgogICAg",
-              "ICAgIGFsbF94ZyA9IFtmbG9hdChtLmdldCgieEciLCAx",
-              "LjM1KSkgZm9yIG0gaW4gaGlzdG9yeV0KICAgICAgICBh",
-              "bGxfeGdhID0gW2Zsb2F0KG0uZ2V0KCJ4R0EiLCAxLjM1",
-              "KSkgZm9yIG0gaW4gaGlzdG9yeV0KCiAgICAgICAgdGVh",
-              "bV9zdGF0c1tub3JtYWxpemVfbmFtZSh0aXRsZSldID0g",
-              "ewogICAgICAgICAgICAiaG9tZV94ZyI6IGJsZW5kZWRf",
-              "cmF0ZShob21lX21hdGNoZXMsICJ4RyIsIDEuNDUpLAog",
-              "ICAgICAgICAgICAiaG9tZV94Z2EiOiBibGVuZGVkX3Jh",
-              "dGUoaG9tZV9tYXRjaGVzLCAieEdBIiwgMS4yNSksCiAg",
-              "ICAgICAgICAgICJhd2F5X3hnIjogYmxlbmRlZF9yYXRl",
-              "KGF3YXlfbWF0Y2hlcywgInhHIiwgMS4yMCksCiAgICAg",
-              "ICAgICAgICJhd2F5X3hnYSI6IGJsZW5kZWRfcmF0ZShh",
-              "d2F5X21hdGNoZXMsICJ4R0EiLCAxLjQ1KSwKICAgICAg",
-              "ICAgICAgIm92ZXJhbGxfeGciOiBmbG9hdChucC5tZWFu",
-              "KGFsbF94ZykpIGlmIGFsbF94ZyBlbHNlIDEuMzUsCiAg",
-              "ICAgICAgICAgICJvdmVyYWxsX3hnYSI6IGZsb2F0KG5w",
-              "Lm1lYW4oYWxsX3hnYSkpIGlmIGFsbF94Z2EgZWxzZSAx",
-              "LjM1LAogICAgICAgIH0KICAgIHJldHVybiB0ZWFtX3N0",
-              "YXRzCgpkZWYgbG9va3VwX3RlYW0odGVhbV9uYW1lOiBz",
-              "dHIsIHN0YXRzX3Bvb2w6IERpY3Rbc3RyLCBEaWN0W3N0",
-              "ciwgZmxvYXRdXSkgLT4gT3B0aW9uYWxbRGljdFtzdHIs",
-              "IGZsb2F0XV06CiAgICBub3JtID0gbm9ybWFsaXplX25h",
-              "bWUodGVhbV9uYW1lKQogICAgaWYgbm9ybSBpbiBzdGF0",
-              "c19wb29sOgogICAgICAgIHJldHVybiBzdGF0c19wb29s",
+          PREFERRED_BOOKS = ["fanduel", "draftkings", "betmgm", "caesars", "pointsbetus"]
+
+          def american_to_implied(odds: Optional[int]) -> float:
+              if odds is None:
+                  return 0.0
+              if odds < 0:
+                  return abs(odds) / (abs(odds) + 100.0)
+              return 100.0 / (odds + 100.0)
+
+          def prob_to_american(prob: float) -> str:
+              if prob <= 0.001:
+                  return "+9999"
+              if prob >= 0.999:
+                  return "-9999"
+              if prob >= 0.5:
+                  val = -round((prob / (1.0 - prob)) * 100)
+                  return f"{val}"
+              val = round(((1.0 - prob) / prob) * 100)
+              return f"+{val}"
+
+          def normalize_name(name: str) -> str:
+              s = name.lower().strip()
+              for token in ["fc", "cf", "afc", "sc", "ac", "as", "ssc", "vfl", "vfb", "rb", "1.", "de", "real", "club"]:
+                  s = re.sub(rf"\b{re.escape(token)}\b", "", s)
+              s = re.sub(r"[^a-z0-9]", "", s)
+              return s
+
+          def current_season_start_year() -> int:
+              now = datetime.now(timezone.utc)
+              return now.year if now.month >= 8 else now.year - 1
+
+          def fetch_understat_league(understat_slug: Optional[str]) -> Dict[str, Dict[str, float]]:
+              if not understat_slug:
+                  return {}
+              season = current_season_start_year()
+              host = "understat" + ".com"
+              url = f"https://{host}/league/{understat_slug}/{season}"
+              headers = {"User-Agent": "Mozilla/5.0"}
+              try:
+                  resp = requests.get(url, headers=headers, timeout=20)
+                  resp.raise_for_status()
+                  match = re.search(r"teamsData\s*=\s*JSON\.parse\('([^']+)'\)", resp.text)
+                  if not match:
+                      return {}
+                  decoded = match.group(1).encode("utf-8").decode("unicode_escape")
+                  raw_teams = json.loads(decoded)
+              except Exception as exc:
+                  print(f"[WARN] Understat fetch failed for {understat_slug}: {exc}")
+                  return {}
+
+              team_stats: Dict[str, Dict[str, float]] = {}
+              for _, info in raw_teams.items():
+                  title = info.get("title", "")
+                  history = info.get("history", [])
+                  if not title or not history:
+                      continue
+
+                  home_matches = [m for m in history if m.get("h_a") == "h"]
+                  away_matches = [m for m in history if m.get("h_a") == "a"]
+
+                  def blended_rate(matches: List[Dict[str, Any]], key: str, default: float = 1.35) -> float:
+                      if not matches:
+                          return default
+                      vals = [float(m.get(key, default)) for m in matches]
+                      season_avg = float(np.mean(vals))
+                      recent = vals[-6:]
+                      weights = np.exp(np.linspace(-1.0, 0.0, len(recent)))
+                      weights /= weights.sum()
+                      ewma_6 = float(np.dot(recent, weights))
+                      return 0.65 * season_avg + 0.35 * ewma_6
+
+                  all_xg = [float(m.get("xG", 1.35)) for m in history]
+                  all_xga = [float(m.get("xGA", 1.35)) for m in history]
+
+                  team_stats[normalize_name(title)] = {
+                      "raw_name": title,
+                      "home_xg": blended_rate(home_matches, "xG", 1.45),
+                      "home_xga": blended_rate(home_matches, "xGA", 1.25),
+                      "away_xg": blended_rate(away_matches, "xG", 1.20),
+                      "away_xga": blended_rate(away_matches, "xGA", 1.45),
+                      "overall_xg": float(np.mean(all_xg)) if all_xg else 1.35,
+                      "overall_xga": float(np.mean(all_xga)) if all_xga else 1.35,
+                  }
+              return team_stats
+
+          def lookup_team(team_name: str, stats_pool: Dict[str, Dict[str, float]]) -> Optional[Dict[str, float]]:
+              norm = normalize_name(team_name)
+              if norm in stats_pool:
+                  return stats_pool[norm]
+              for k, v in stats_pool.items():
+                  if norm and (norm in k or k in norm):
+                      return v
+              return None
+
+          def dixon_coles_probs(lam_h: float, lam_a: float, rho: float = -0.10, max_goals: int = 10) -> Dict[str, float]:
+              probs = np.zeros((max_goals + 1, max_goals + 1))
+              for i in range(max_goals + 1):
+                  for j in range(max_goals + 1):
+                      base = poisson.pmf(i, lam_h) * poisson.pmf(j, lam_a)
+                      tau = 1.0
+                      if i == 0 and j == 0:
+                          tau = 1.0 - lam_h * lam_a * rho
+                      elif i == 0 and j == 1:
+                          tau = 1.0 + lam_h * rho
+                      elif i == 1 and j == 0:
+                          tau = 1.0 + lam_a * rho
+                      elif i == 1 and j == 1:
+                          tau = 1.0 - rho
+                      probs[i, j] = max(0.0, base * tau)
+
+              total_mass = probs.sum()
+              if total_mass > 0:
+                  probs /= total_mass
+
+              p_0 = probs[0, 0]
+              p_1 = probs[1, 0] + probs[0, 1]
+              p_2 = probs[2, 0] + probs[1, 1] + probs[0, 2]
+
+              p_over_15 = float(1.0 - (p_0 + p_1))
+              p_over_25 = float(1.0 - (p_0 + p_1 + p_2))
+              denom_20 = max(1e-6, 1.0 - p_2)
+              p_over_20_ex_push = float(p_over_25 / denom_20)
+
+              return {
+                  "p_over_15": p_over_15,
+                  "p_over_20": p_over_20_ex_push,
+                  "p_over_25": p_over_25,
+              }
+
+          def select_bookmaker(bookmakers: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+              if not bookmakers:
+                  return None
+              by_key = {b.get("key", ""): b for b in bookmakers}
+              for pref in PREFERRED_BOOKS:
+                  if pref in by_key:
+                      return by_key[pref]
+              return bookmakers[0]
+
+          def fetch_odds_events(api_key: str, sport_key: str) -> List[Dict[str, Any]]:
+              host = "api.the-odds-api" + ".com"
+              url = f"https://{host}/v4/sports/{sport_key}/odds"
+              params = {
+                  "apiKey": api_key,
+                  "regions": "us",
+                  "markets": "h2h,totals",
+                  "oddsFormat": "american",
+              }
+              try:
+                  resp = requests.get(url, params=params, timeout=20)
+                  if resp.status_code == 404:
+                      print(f"[INFO] {sport_key}: 0 matches (off-window or inactive)")
+                      return []
+                  resp.raise_for_status()
+                  events = resp.json()
+                  now_utc = datetime.now(timezone.utc)
+                  cutoff = now_utc + timedelta(hours=48)
+                  upcoming = []
+                  for ev in events:
+                      commence = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
+                      if now_utc <= commence <= cutoff:
+                          upcoming.append(ev)
+                  print(f"[INFO] {sport_key}: {len(upcoming)} matches in next 48h")
+                  return upcoming
+              except Exception as exc:
+                  print(f"[WARN] Odds fetch failed for {sport_key}: {exc}")
+                  return []
+
+          def fetch_event_alt_totals(api_key: str, sport_key: str, event_id: str) -> Dict[float, int]:
+              host = "api.the-odds-api" + ".com"
