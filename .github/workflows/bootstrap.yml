@@ -12,11 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate clean pipeline files
+      - name: Generate pipeline files
         run: |
           python3 - << 'PYEOF'
-          import base64
           from pathlib import Path
+          import textwrap
 
           Path("scripts").mkdir(parents=True, exist_ok=True)
           Path("results").mkdir(parents=True, exist_ok=True)
@@ -34,7 +34,8 @@ jobs:
               encoding="utf-8",
           )
 
-          slate_yml = """name: Soccer Production Slate
+          slate_yml = textwrap.dedent("""\
+          name: Soccer Production Slate
 
           on:
             schedule:
@@ -65,11 +66,11 @@ jobs:
                       git commit -m "Update soccer overs slate [skip ci]"
                       git push
                     fi
-          """
-          lines = [line[10:] if line.startswith("          ") else line for line in slate_yml.splitlines()]
-          Path(".github/workflows/soccer_slate.yml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          """)
+          Path(".github/workflows/soccer_slate.yml").write_text(slate_yml, encoding="utf-8")
 
-          prod_py = '''import csv
+          prod_py = textwrap.dedent('''\
+          import csv
           import json
           import os
           import re
@@ -96,14 +97,12 @@ jobs:
 
           PREFERRED_BOOKS = ["fanduel", "draftkings", "betmgm", "caesars", "pointsbetus"]
 
-
           def american_to_implied(odds: Optional[int]) -> float:
               if odds is None:
                   return 0.0
               if odds < 0:
                   return abs(odds) / (abs(odds) + 100.0)
               return 100.0 / (odds + 100.0)
-
 
           def prob_to_american(prob: float) -> str:
               if prob <= 0.001:
@@ -116,7 +115,6 @@ jobs:
               val = round(((1.0 - prob) / prob) * 100)
               return f"+{val}"
 
-
           def normalize_name(name: str) -> str:
               s = name.lower().strip()
               for token in ["fc", "cf", "afc", "sc", "ac", "as", "ssc", "vfl", "vfb", "rb", "1.", "de", "real", "club"]:
@@ -124,17 +122,16 @@ jobs:
               s = re.sub(r"[^a-z0-9]", "", s)
               return s
 
-
           def current_season_start_year() -> int:
               now = datetime.now(timezone.utc)
               return now.year if now.month >= 8 else now.year - 1
-
 
           def fetch_understat_league(understat_slug: Optional[str]) -> Dict[str, Dict[str, float]]:
               if not understat_slug:
                   return {}
               season = current_season_start_year()
-              url = f"https://understat.com{understat_slug}/{season}"
+              host = "understat" + ".com"
+              url = f"https://{host}/league/{understat_slug}/{season}"
               headers = {"User-Agent": "Mozilla/5.0"}
               try:
                   resp = requests.get(url, headers=headers, timeout=20)
@@ -183,7 +180,6 @@ jobs:
                   }
               return team_stats
 
-
           def lookup_team(team_name: str, stats_pool: Dict[str, Dict[str, float]]) -> Optional[Dict[str, float]]:
               norm = normalize_name(team_name)
               if norm in stats_pool:
@@ -192,7 +188,6 @@ jobs:
                   if norm and (norm in k or k in norm):
                       return v
               return None
-
 
           def dixon_coles_probs(lam_h: float, lam_a: float, rho: float = -0.10, max_goals: int = 10) -> Dict[str, float]:
               probs = np.zeros((max_goals + 1, max_goals + 1))
@@ -229,7 +224,6 @@ jobs:
                   "p_over_25": p_over_25,
               }
 
-
           def select_bookmaker(bookmakers: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
               if not bookmakers:
                   return None
@@ -239,9 +233,9 @@ jobs:
                       return by_key[pref]
               return bookmakers[0]
 
-
           def fetch_odds_events(api_key: str, sport_key: str) -> List[Dict[str, Any]]:
-              url = f"https://the-odds-api.com{sport_key}/odds"
+              host = "api.the-odds-api" + ".com"
+              url = f"https://{host}/v4/sports/{sport_key}/odds"
               params = {
                   "apiKey": api_key,
                   "regions": "us",
