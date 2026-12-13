@@ -50,6 +50,7 @@ def fetch_xg(slug):
     now = datetime.now(timezone.utc)
     yr = now.year if now.month >= 8 else now.year - 1
     url = f"https://understat.com{slug}/{yr}"
+
     try:
         r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
         r.raise_for_status()
@@ -285,4 +286,80 @@ def main():
             if p["event_id"] not in used and len(legs) < size:
                 legs.append(p)
                 used.add(p["event_id"])
-        if len(legs) == size:
+                if len(legs) > 1:
+            cp = float(np.prod([x["model_prob"] for x in legs]))
+            lbl_p = "2-Leg Core" if idx == 1 else f"{len(legs)}-Leg Value"
+            parlays.append({
+                "ticket": f"Parlay #{idx} ({lbl_p})",
+                "legs": legs,
+                "combined_prob": round(cp * 100, 1),
+                "fair_odds": american_odds(cp),
+            })
+
+    (RESULTS_DIR / "soccer_slate.json").write_text(
+        json.dumps(
+            {
+                "generated_at_et": now_et.strftime("%Y-%m-%d %I:%M %p ET"),
+                "pick_count": len(picks),
+                "picks": picks,
+                "parlays": parlays,
+                "blocked": blocked,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    md = [f"# Soccer Overs Slate — {now_et.strftime('%Y-%m-%d %I:%M %p ET')}", "", "## Ranked Straight Plays (Buy-Down Over 1.5)", ""]
+    if picks:
+        md.extend([
+            "| Rank | Time (ET) | League | Matchup | Main Total | Buy-Down Over 1.5 | Proj xG | Edge | Decision |",
+            "|---:|---|---|---|---|---|---:|---:|---|",
+        ])
+        for i, p in enumerate(picks, 1):
+            fs = f" ({', '.join(p['flags'])})" if p["flags"] else ""
+            md.append(
+                f"| {i} | {p['time_et']} | {p['league']} | {p['matchup']}{fs} | "
+                f"{p['main_total']} | {p['buydown_15']} | {p['proj_xg']:.2f} | "
+                f"+{p['edge_pct']:.1f}% | **{p['decision']}** |"
+            )
+    else:
+        md.append("_No qualifying Overs plays in the next 48 hours._")
+
+    md.extend(["", "## Top Parlays (2–3 Legs, Zero Overlap)", ""])
+    if parlays:
+        for par in parlays:
+            md.append(f"### {par['ticket']} — Est. Hit Prob: **{par['combined_prob']}%** ({par['fair_odds']})")
+            for lg in par["legs"]:
+                md.append(
+                    f"- **[{lg['league']}]** {lg['matchup']} ({lg['time_et']}) — "
+                    f"**{lg['buydown_15']}** | Proj xG: {lg['proj_xg']:.2f} | Edge: +{lg['edge_pct']:.1f}% (`{lg['decision']}`)"
+                )
+            md.append("")
+    else:
+        md.append("_Fewer than 2 qualifying plays available for parlay construction._")
+
+    (RESULTS_DIR / "README.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    log_p = RESULTS_DIR / "daily_market_log.csv"
+    seen = set()
+    if log_p.exists():
+        with log_p.open("r", newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                seen.add((r.get("date_et", ""), r.get("event_id", "")))
+    today = now_et.strftime("%Y-%m-%d")
+    new_file = not log_p.exists()
+    with log_p.open("a", newline="", encoding="utf-8") as f:
+        cols = ["date_et", "event_id", "time_et", "league", "matchup", "main_total", "buydown_15", "proj_xg", "edge_pct", "decision"]
+        w = csv.DictWriter(f, fieldnames=cols)
+        if new_file:
+            w.writeheader()
+        for p in picks:
+            if (today, p["event_id"]) not in seen:
+                w.writerow({k: p[k] if k != "date_et" else today for k in cols})
+
+    print(f"[DONE] {len(picks)} picks, {len(parlays)} parlays")
+
+
+if __name__ == "__main__":
+    main()
