@@ -1,4 +1,4 @@
-# Soccer Overs Slate — 2026-12-15 09:12 AM ET
+# Soccer Overs Slate — 2026-12-15 02:55 PM ET
 
 ## Ranked Straight Plays (Buy-Down Over 1.5)
 
