@@ -1,1 +1,1 @@
-date_et,event_id,time_et,league,matchup,main_total,buydown_15,proj_xg,edge_pct,decision
+date_et,event_id,time_et,league,matchup,target_line,retail_book,odds,proj_xg,p25_pct,p35_pct,edge_pct,decision,verdict
