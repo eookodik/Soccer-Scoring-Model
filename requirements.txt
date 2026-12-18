@@ -1,0 +1,4 @@
+numpy
+pytz
+requests
+scipy

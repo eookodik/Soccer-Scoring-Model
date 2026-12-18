@@ -22,8 +22,24 @@ LEAGUES = [
     ("soccer_italy_serie_a", "Serie A", "Serie_A"),
 ]
 
-RETAIL_BOOKS = ["fanduel", "draftkings", "betmgm", "caesars"]
-SHARP_BOOKS = ["pinnacle", "betfair_ex_eu", "matchbook"]
+RETAIL_BOOKS = ["fanduel", "draftkings"]
+SHARP_BOOKS = ["pinnacle"]
+MARKET_LOG_FIELDS = [
+    "date_et",
+    "event_id",
+    "time_et",
+    "league",
+    "matchup",
+    "target_line",
+    "retail_book",
+    "odds",
+    "proj_xg",
+    "p25_pct",
+    "p35_pct",
+    "edge_pct",
+    "decision",
+    "verdict",
+]
 
 def implied_prob(odds):
     if odds is None:
@@ -151,6 +167,57 @@ def dixon_coles_half_goals(lh, la, rho=-0.11):
     p3 = mat[3, 0] + mat[2, 1] + mat[1, 2] + mat[0, 3]
     return float(1.0 - (p0 + p1 + p2)), float(1.0 - (p0 + p1 + p2 + p3))
 
+
+def total_xg_from_over25(probability):
+    probability = max(0.001, min(0.999, probability))
+    low, high = 0.1, 8.0
+    for _ in range(60):
+        middle = (low + high) / 2.0
+        if 1.0 - poisson.cdf(2, middle) < probability:
+            low = middle
+        else:
+            high = middle
+    return (low + high) / 2.0
+
+
+def is_ucl_knockout_first_leg(event, commence_et):
+    stage = " ".join(
+        str(event.get(key, "")) for key in ("stage", "round", "name", "matchday")
+    ).strip().lower()
+    leg = str(event.get("leg", "")).lower()
+    first_leg = leg in ("1", "first", "first leg") or any(
+        marker in stage for marker in ("first leg", "1st leg", "leg 1")
+    )
+    if first_leg:
+        knockout_terms = (
+            "knockout",
+            "round of 16",
+            "last 16",
+            "quarter",
+            "semi",
+            "play-off",
+            "playoff",
+        )
+        return any(term in stage for term in knockout_terms)
+
+    if stage or leg in ("2", "second", "second leg"):
+        return False
+
+    first_leg_windows = {
+        2: ((15, 19),),
+        3: ((8, 12),),
+        4: ((5, 9), (26, 30)),
+    }
+    return (
+        commence_et.month in first_leg_windows
+        and commence_et.weekday() in (1, 2)
+        and any(
+            start <= commence_et.day <= end
+            for start, end in first_leg_windows[commence_et.month]
+        )
+    )
+
+
 def find_book(books, priority):
     if not books:
         return None
@@ -194,7 +261,7 @@ def get_alternates(api_key, sport, eid):
         if r.status_code != 200:
             return ret_alt, shp_alt
         books = r.json().get("bookmakers", [])
-        rb = find_book(books, RETAIL_BOOKS) or (books[0] if books else None)
+        rb = find_book(books, RETAIL_BOOKS)
         sb = find_book(books, SHARP_BOOKS)
         for bk, out in [(rb, ret_alt), (sb, shp_alt)]:
             if not bk:
@@ -224,6 +291,62 @@ def extract_totals(book, pt_target):
     return ov, un
 
 
+def append_market_log(picks, now_et):
+    path = RESULTS_DIR / "daily_market_log.csv"
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as handle:
+            reader = csv.DictReader(handle)
+            existing_rows = list(reader)
+            existing_fields = reader.fieldnames or []
+    else:
+        existing_rows, existing_fields = [], []
+
+    if existing_fields != MARKET_LOG_FIELDS:
+        migrated_rows = []
+        for row in existing_rows:
+            migrated_rows.append({
+                field: row.get(field, "") for field in MARKET_LOG_FIELDS
+            })
+        with path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=MARKET_LOG_FIELDS)
+            writer.writeheader()
+            writer.writerows(migrated_rows)
+        existing_rows = migrated_rows
+
+    today = now_et.strftime("%Y-%m-%d")
+    seen = {
+        (row.get("date_et"), row.get("event_id"))
+        for row in existing_rows
+        if row.get("event_id")
+    }
+    new_rows = []
+    for pick in picks:
+        key = (today, pick["event_id"])
+        if key in seen:
+            continue
+        seen.add(key)
+        new_rows.append({
+            "date_et": today,
+            "event_id": pick["event_id"],
+            "time_et": pick["time_et"],
+            "league": pick["league"],
+            "matchup": pick["matchup"],
+            "target_line": pick["target_line"],
+            "retail_book": pick["retail_book"],
+            "odds": pick["selected_odds"],
+            "proj_xg": pick["proj_xg"],
+            "p25_pct": pick["p25_pct"],
+            "p35_pct": pick["p35_pct"],
+            "edge_pct": pick["edge_pct"],
+            "decision": pick["decision"],
+            "verdict": pick["verdict"],
+        })
+    if new_rows:
+        with path.open("a", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=MARKET_LOG_FIELDS)
+            writer.writerows(new_rows)
+
+
 def main():
     api_key = os.environ.get("ODDS_API_KEY", "").strip()
     if not api_key:
@@ -247,13 +370,15 @@ def main():
             c_et = c_utc.astimezone(ET)
             books = ev.get("bookmakers", [])
 
-            retail_bk = find_book(books, RETAIL_BOOKS) or (books[0] if books else None)
+            retail_bk = find_book(books, RETAIL_BOOKS)
+            retail_source = {
+                "fanduel": "FanDuel",
+                "draftkings": "DraftKings",
+            }.get(retail_bk.get("key")) if retail_bk else "N/A"
             sharp_bk = find_book(books, SHARP_BOOKS)
-            if not retail_bk:
-                continue
 
             h_ml = a_ml = None
-            for m in retail_bk.get("markets", []):
+            for m in (retail_bk or {}).get("markets", []):
                 if m.get("key") == "h2h":
                     for o in m.get("outcomes", []):
                         if o.get("name") == ht:
@@ -276,13 +401,15 @@ def main():
             if sh_o35 is None and 3.5 in shp_alt:
                 sh_o35, sh_u35 = shp_alt[3.5].get("Over"), shp_alt[3.5].get("Under")
 
+            display_o25 = fd_o25 if retail_source == "FanDuel" else None
+            display_o35 = fd_o35 if retail_source == "FanDuel" else None
             sharp_p25 = no_vig_over(sh_o25, sh_u25)
             sharp_p35 = no_vig_over(sh_o35, sh_u35)
             ref_p25 = sharp_p25 if sharp_p25 is not None else no_vig_over(fd_o25, fd_u25)
             if ref_p25 is None:
                 ref_p25 = 0.50
 
-            mkt_total_est = 2.5 + (ref_p25 - 0.50) * 2.35
+            mkt_total_est = total_xg_from_over25(ref_p25)
             pool = ucl_pool if lbl == "UCL" else pools.get(lbl, {})
             hs, as_ = find_team(ht, pool), find_team(at, pool)
 
@@ -310,31 +437,35 @@ def main():
                     tactical_xg -= 0.22
                     flags.append("BUS_PARKING_RISK")
 
-                proj_xg = (0.55 * mkt_total_est + 0.45 * tactical_xg) if lbl != "UCL" else (0.65 * mkt_total_est + 0.35 * tactical_xg)
+                proj_xg = tactical_xg
                 sr = rl_h / max(0.25, (rl_h + rl_a))
                 lh, la = proj_xg * sr, proj_xg * (1.0 - sr)
             else:
                 proj_xg = 0.75 * mkt_total_est + 0.25 * 2.75
                 lh, la = proj_xg * 0.54, proj_xg * 0.46
 
-            if lbl == "UCL" and c_et.month in (2, 3, 4, 5):
+            if lbl == "UCL" and is_ucl_knockout_first_leg(ev, c_et):
                 proj_xg = max(1.50, proj_xg - 0.25)
                 lh, la = max(0.75, lh - 0.125), max(0.75, la - 0.125)
+                flags.append("UCL_KNOCKOUT_FIRST_LEG")
 
             dc_p25, dc_p35 = dixon_coles_half_goals(lh, la)
-            true_p25 = (0.55 * sharp_p25 + 0.45 * dc_p25) if sharp_p25 is not None else dc_p25
-            true_p35 = (0.55 * sharp_p35 + 0.45 * dc_p35) if sharp_p35 is not None else dc_p35
+            sharp_weight = 0.65 if lbl == "UCL" else 0.55
+            model_weight = 1.0 - sharp_weight
+            true_p25 = (sharp_weight * sharp_p25 + model_weight * dc_p25) if sharp_p25 is not None else dc_p25
+            true_p35 = (sharp_weight * sharp_p35 + model_weight * dc_p35) if sharp_p35 is not None else dc_p35
 
             fd_imp25 = implied_prob(fd_o25) if fd_o25 is not None else 0.524
             fd_imp35 = implied_prob(fd_o35) if fd_o35 is not None else max(0.25, true_p35 - 0.02)
+            retail_p25 = no_vig_over(fd_o25, fd_u25)
 
             edge25 = round((true_p25 - fd_imp25) * 100.0, 1)
             edge35 = round((true_p35 - fd_imp35) * 100.0, 1)
 
-            if sharp_p25 is not None and fd_o25 is not None:
-                if (sharp_p25 - fd_imp25) >= 0.025:
+            if sharp_p25 is not None and retail_p25 is not None:
+                if (sharp_p25 - retail_p25) >= 0.025:
                     flags.append("SHARP_STEAM_OVER")
-                elif (fd_imp25 - sharp_p25) >= 0.045:
+                if ((1.0 - sharp_p25) - (1.0 - retail_p25)) >= 0.045:
                     blocked = "SHARP_UNDER_STEAM"
 
             dec = "PASS"
@@ -342,17 +473,31 @@ def main():
             best_edge = max(edge25, edge35)
             win_prob = true_p25
             target_line = "None"
+            selected_odds = "N/A"
 
             if blocked:
                 verdict = f"BLOCKED ({blocked})"
-            elif proj_xg >= 3.30 and edge35 >= 3.5 and fd_o35 is not None:
-                dec = "TOP PRIORITY" if (edge35 >= 6.0 or proj_xg >= 3.55) else "STRONG LEAN"
+            elif (
+                proj_xg >= 3.30
+                and edge35 >= 3.5
+                and fd_o35 is not None
+                and retail_source == "FanDuel"
+            ):
+                dec = "TOP PRIORITY" if (edge35 >= 6.0 or (proj_xg >= 3.15 and edge35 > 0)) else "STRONG LEAN"
+                if edge35 < 4.0 and dec != "TOP PRIORITY":
+                    dec = "LEAN"
                 verdict = f"CLEARS 3.5 (FD Over 3.5 {fd_o35:+d})"
                 best_edge = edge35
                 win_prob = true_p35
                 target_line = "Over 3.5"
-            elif proj_xg >= 2.75 and edge25 >= 2.5 and fd_o25 is not None:
-                if edge25 >= 5.5 or (proj_xg >= 3.10 and edge25 >= 3.5):
+                selected_odds = fd_o35
+            elif (
+                proj_xg >= 2.75
+                and edge25 >= 2.5
+                and fd_o25 is not None
+                and retail_source == "FanDuel"
+            ):
+                if edge25 >= 6.0 or (proj_xg >= 3.15 and edge25 > 0):
                     dec = "TOP PRIORITY"
                 elif edge25 >= 4.0:
                     dec = "STRONG LEAN"
@@ -362,15 +507,17 @@ def main():
                 best_edge = edge25
                 win_prob = true_p25
                 target_line = "Over 2.5"
+                selected_odds = fd_o25
 
-            o25_str = f"{fd_o25:+d}" if fd_o25 is not None else "N/A"
-            o35_str = f"{fd_o35:+d}" if fd_o35 is not None else "N/A"
+            o25_str = f"{display_o25:+d}" if display_o25 is not None else "N/A"
+            o35_str = f"{display_o35:+d}" if display_o35 is not None else "N/A"
 
             row = {
                 "event_id": eid,
                 "time_et": c_et.strftime("%a %I:%M %p ET"),
                 "league": lbl,
                 "matchup": f"{at} @ {ht}",
+                "retail_book": retail_source,
                 "fd_o25": o25_str,
                 "fd_o35": o35_str,
                 "proj_xg": round(proj_xg, 2),
@@ -380,6 +527,7 @@ def main():
                 "verdict": verdict,
                 "model_prob": round(win_prob, 4),
                 "edge_pct": best_edge,
+                "selected_odds": selected_odds,
                 "decision": dec,
                 "flags": flags,
             }
@@ -456,4 +604,28 @@ def main():
             md.append("")
     else:
         md.append("*Fewer than 2 qualifying plays available for parlay construction.*")
+
+    md.extend([
+        "",
+        "## Full 48-Hour Match Board",
+        "",
+        "| Time (ET) | League | Matchup | Proj xG | P(O2.5) | P(O3.5) | FanDuel O2.5 | FanDuel O3.5 | Verdict |",
+        "|---|---|---|---:|---:|---:|---:|---:|---|",
+    ])
+    if full_board:
+        for match in full_board:
+            md.append(
+                f"| {match['time_et']} | {match['league']} | {match['matchup']} | "
+                f"{match['proj_xg']:.2f} | {match['p25_pct']:.1f}% | {match['p35_pct']:.1f}% | "
+                f"{match['fd_o25']} | {match['fd_o35']} | {match['verdict']} |"
+            )
+    else:
+        md.append("| — | — | No matches scheduled in the next 48 hours | — | — | — | — | — | PASS |")
+
+    (RESULTS_DIR / "README.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    append_market_log(qualifying, now_et)
+
+
+if __name__ == "__main__":
+    main()
 

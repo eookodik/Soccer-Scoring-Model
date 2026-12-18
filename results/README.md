@@ -1,9 +1,19 @@
-# Soccer Overs Slate — 2026-12-18 08:20 AM ET
+# Soccer Sharp Overs Slate
 
-## Ranked Straight Plays (Buy-Down Over 1.5)
+The production run evaluates FanDuel Over 2.5 and Over 3.5 prices using the sharp/model probability blend. This file is refreshed by `scripts/production.py`.
 
-_No qualifying Overs plays in the next 48 hours._
+## Qualifying Half-Goal Plays (Clears 2.5 or 3.5)
+
+| Rank | Time (ET) | League | Matchup | FD O2.5 | FD O3.5 | Proj xG | Clearance Call | Edge | Decision |
+|---:|---|---|---|---:|---:|---:|---|---:|---|
+| — | — | — | No generated slate yet | — | — | — | PASS | — | PASS |
 
 ## Top Parlays (2–3 Legs, Zero Overlap)
 
-_Fewer than 2 qualifying plays available for parlay construction._
+No generated slate yet.
+
+## Full 48-Hour Match Board
+
+| Time (ET) | League | Matchup | Proj xG | P(O2.5) | P(O3.5) | FanDuel O2.5 | FanDuel O3.5 | Verdict |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| — | — | No generated slate yet | — | — | — | — | — | PASS |
