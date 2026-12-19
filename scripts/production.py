@@ -22,8 +22,14 @@ LEAGUES = [
     ("soccer_italy_serie_a", "Serie A", "Serie_A"),
 ]
 
-RETAIL_BOOKS = ["fanduel", "draftkings"]
+RETAIL_BOOKS = ["fanduel", "draftkings", "betmgm", "pinnacle"]
 SHARP_BOOKS = ["pinnacle"]
+BOOK_NAMES = {
+    "fanduel": "FanDuel",
+    "draftkings": "DraftKings",
+    "betmgm": "BetMGM",
+    "pinnacle": "Pinnacle",
+}
 MARKET_LOG_FIELDS = [
     "date_et",
     "event_id",
@@ -233,7 +239,7 @@ def get_events(api_key, sport):
     try:
         r = requests.get(
             url,
-            params={"apiKey": api_key, "regions": "us", "markets": "totals", "oddsFormat": "american"},
+            params={"apiKey": api_key, "regions": "us,eu", "bookmakers": ",".join(RETAIL_BOOKS), "markets": "h2h,totals", "oddsFormat": "american"},
             timeout=20,
         )
         if r.status_code == 404:
@@ -243,29 +249,6 @@ def get_events(api_key, sport):
         cut = now_u + timedelta(hours=96)
         evs = [e for e in r.json() if now_u <= datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= cut]
         print(f"[INFO] {sport}: {len(evs)} matches in next 96h")
-        if evs:
-            try:
-                context = requests.get(
-                    url,
-                    params={"apiKey": api_key, "regions": "us,eu", "markets": "h2h,totals", "oddsFormat": "american"},
-                    timeout=20,
-                )
-                context.raise_for_status()
-                context_by_id = {event["id"]: event for event in context.json()}
-                for event in evs:
-                    extra = context_by_id.get(event["id"], {})
-                    for book in extra.get("bookmakers", []):
-                        existing = find_book(event.get("bookmakers", []), [book.get("key")])
-                        if existing is None:
-                            event.setdefault("bookmakers", []).append(book)
-                        else:
-                            existing_keys = {market.get("key") for market in existing.get("markets", [])}
-                            existing.setdefault("markets", []).extend(
-                                market for market in book.get("markets", [])
-                                if market.get("key") not in existing_keys
-                            )
-            except requests.RequestException as exc:
-                print(f"[WARN] {sport} market context: {exc}")
         return evs
     except Exception as exc:
         print(f"[WARN] {sport}: {exc}")
@@ -274,38 +257,26 @@ def get_events(api_key, sport):
 def get_alternates(api_key, sport, eid):
     base = "https://" + "api.the-odds-api" + ".com"
     url = f"{base}/v4/sports/{sport}/events/{eid}/odds"
-    ret_alt, shp_alt = {}, {}
     try:
         r = requests.get(
             url,
-            params={"apiKey": api_key, "regions": "us,eu", "markets": "alternate_totals", "oddsFormat": "american"},
+            params={"apiKey": api_key, "regions": "us,eu", "bookmakers": ",".join(RETAIL_BOOKS), "markets": "totals,alternate_totals", "oddsFormat": "american"},
             timeout=15,
         )
         if r.status_code != 200:
             print(f"[WARN] {sport} {eid} alternate totals: HTTP {r.status_code}")
-            return ret_alt, shp_alt
-        books = r.json().get("bookmakers", [])
-        rb = find_book(books, ["fanduel"])
-        sb = find_book(books, SHARP_BOOKS)
-        for bk, out in [(rb, ret_alt), (sb, shp_alt)]:
-            if not bk:
-                continue
-            for m in bk.get("markets", []):
-                if m.get("key") == "alternate_totals":
-                    for o in m.get("outcomes", []):
-                        pt = o.get("point")
-                        if pt is not None:
-                            out.setdefault(float(pt), {})[o.get("name")] = int(o["price"])
+            return []
+        return r.json().get("bookmakers", [])
     except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
         print(f"[WARN] {sport} {eid} alternate totals: {exc}")
-    return ret_alt, shp_alt
+        return []
 
-def extract_totals(book, pt_target):
+def extract_totals(book, pt_target, market_key="totals"):
     if not book:
         return None, None
     ov = un = None
     for m in book.get("markets", []):
-        if m.get("key") == "totals":
+        if m.get("key") == market_key:
             for o in m.get("outcomes", []):
                 if o.get("point") is not None and float(o["point"]) == pt_target:
                     if o.get("name") == "Over":
@@ -313,6 +284,29 @@ def extract_totals(book, pt_target):
                     elif o.get("name") == "Under":
                         un = int(o["price"])
     return ov, un
+
+
+def select_total(books, event_books, target, priority=RETAIL_BOOKS):
+    for key in priority:
+        for market_key in ("totals", "alternate_totals"):
+            for source in (books, event_books):
+                over, under = extract_totals(find_book(source, [key]), target, market_key)
+                if over is not None:
+                    return over, under, key
+    return None, None, None
+
+
+def select_main_total(books, event_books):
+    for key in RETAIL_BOOKS:
+        for source in (books, event_books):
+            point, price = extract_main_total(find_book(source, [key]))
+            if price is not None:
+                return point, price, key
+        for line in (2.5, 3.5):
+            price, _, _ = select_total(books, event_books, line, [key])
+            if price is not None:
+                return line, price, key
+    return None, None, None
 
 
 def extract_main_total(book):
@@ -326,7 +320,7 @@ def extract_main_total(book):
 
 def evaluate_verdict(line, proj_xg, probability, edge):
     if edge is None:
-        return "PASS (N/A)", "PASS"
+        return "PASS — Odds Unavailable", "PASS"
     tiers = (
         ((3.15, 3.5, "TOP PRIORITY"), (2.95, 2.0, "STRONG LEAN"), (2.80, 1.5, "LEAN"))
         if line == 2.5 else
@@ -420,9 +414,8 @@ def main():
             books = ev.get("bookmakers", [])
 
             retail_bk = find_book(books, RETAIL_BOOKS)
-            fd_bk = find_book(books, ["fanduel"])
-            main_point, main_over_price = extract_main_total(fd_bk)
-            sharp_bk = find_book(books, SHARP_BOOKS)
+            event_books = get_alternates(api_key, sport, eid)
+            main_point, main_over_price, main_book = select_main_total(books, event_books)
 
             h_ml = a_ml = None
             for m in (retail_bk or {}).get("markets", []):
@@ -433,28 +426,15 @@ def main():
                         elif o.get("name") == at:
                             a_ml = int(o["price"])
 
-            fd_o25, fd_u25 = extract_totals(fd_bk, 2.5)
-            fd_o35, fd_u35 = extract_totals(fd_bk, 3.5)
-            sh_o25, sh_u25 = extract_totals(sharp_bk, 2.5)
-            sh_o35, sh_u35 = extract_totals(sharp_bk, 3.5)
-
-            ret_alt, shp_alt = get_alternates(api_key, sport, eid)
-            if fd_o25 is None and 2.5 in ret_alt:
-                fd_o25, fd_u25 = ret_alt[2.5].get("Over"), ret_alt[2.5].get("Under")
-            if fd_o35 is None and 3.5 in ret_alt:
-                fd_o35, fd_u35 = ret_alt[3.5].get("Over"), ret_alt[3.5].get("Under")
-            if sh_o25 is None and 2.5 in shp_alt:
-                sh_o25, sh_u25 = shp_alt[2.5].get("Over"), shp_alt[2.5].get("Under")
-            if sh_o35 is None and 3.5 in shp_alt:
-                sh_o35, sh_u35 = shp_alt[3.5].get("Over"), shp_alt[3.5].get("Under")
+            o25, u25, book25 = select_total(books, event_books, 2.5)
+            o35, u35, book35 = select_total(books, event_books, 3.5)
+            sh_o25, sh_u25, _ = select_total(books, event_books, 2.5, SHARP_BOOKS)
+            sh_o35, sh_u35, _ = select_total(books, event_books, 3.5, SHARP_BOOKS)
 
             sharp_p25 = no_vig_over(sh_o25, sh_u25)
             sharp_p35 = no_vig_over(sh_o35, sh_u35)
-            ref_p25 = sharp_p25 if sharp_p25 is not None else no_vig_over(fd_o25, fd_u25)
-            if ref_p25 is None:
-                ref_p25 = 0.50
-
-            mkt_total_est = total_xg_from_over25(ref_p25)
+            ref_p25 = sharp_p25 if sharp_p25 is not None else no_vig_over(o25, u25)
+            mkt_total_est = total_xg_from_over25(ref_p25) if ref_p25 is not None else None
             pool = ucl_pool if lbl == "UCL" else pools.get(lbl, {})
             hs, as_ = find_team(ht, pool), find_team(at, pool)
 
@@ -486,7 +466,9 @@ def main():
                 sr = rl_h / max(0.25, (rl_h + rl_a))
                 lh, la = proj_xg * sr, proj_xg * (1.0 - sr)
             else:
-                proj_xg = 0.75 * mkt_total_est + 0.25 * 2.75
+                proj_xg = 0.75 * mkt_total_est + 0.25 * 2.75 if mkt_total_est is not None else 2.75
+                if mkt_total_est is None:
+                    flags.append("NO_MARKET_BASELINE")
                 lh, la = proj_xg * 0.54, proj_xg * 0.46
 
             if lbl == "UCL" and is_ucl_knockout_first_leg(ev, c_et):
@@ -500,8 +482,8 @@ def main():
             true_p25 = (sharp_weight * sharp_p25 + model_weight * dc_p25) if sharp_p25 is not None else dc_p25
             true_p35 = (sharp_weight * sharp_p35 + model_weight * dc_p35) if sharp_p35 is not None else dc_p35
 
-            retail_p25 = no_vig_over(fd_o25, fd_u25)
-            retail_p35 = no_vig_over(fd_o35, fd_u35)
+            retail_p25 = no_vig_over(o25, u25)
+            retail_p35 = no_vig_over(o35, u35)
 
             edge25 = (true_p25 - retail_p25) * 100.0 if retail_p25 is not None else None
             edge35 = (true_p35 - retail_p35) * 100.0 if retail_p35 is not None else None
@@ -521,16 +503,18 @@ def main():
                 if decision35 != "PASS":
                     verdict35 += f" [BLOCKED: {blocked}]"
 
-            o25_str = f"{fd_o25:+d}" if fd_o25 is not None else "N/A"
-            o35_str = f"{fd_o35:+d}" if fd_o35 is not None else "N/A"
-            fd_line = f"Over {main_point} ({main_over_price:+d})" if main_point is not None else "N/A"
+            o25_str = f"{BOOK_NAMES[book25]} {o25:+d}" if o25 is not None else "Odds Unavailable"
+            o35_str = f"{BOOK_NAMES[book35]} {o35:+d}" if o35 is not None else "Odds Unavailable"
+            fd_line = f"{BOOK_NAMES[main_book]} Over {main_point} ({main_over_price:+d})" if main_point is not None else "Odds Unavailable"
 
             row = {
                 "event_id": eid,
                 "time_et": c_et.strftime("%a %I:%M %p ET"),
                 "league": lbl,
                 "matchup": f"{at} @ {ht}",
-                "retail_book": "FanDuel" if fd_bk or ret_alt else "N/A",
+                "retail_book": BOOK_NAMES[main_book] if main_book else "Odds Unavailable",
+                "book_25": BOOK_NAMES[book25] if book25 else None,
+                "book_35": BOOK_NAMES[book35] if book35 else None,
                 "fd_o25": o25_str,
                 "fd_o35": o35_str,
                 "main_point": main_point,
@@ -547,13 +531,14 @@ def main():
             }
             full_board.append(row)
             if not blocked:
-                for line, verdict, decision, edge, probability, odds in (
-                    (2.5, verdict25, decision25, edge25, true_p25, fd_o25),
-                    (3.5, verdict35, decision35, edge35, true_p35, fd_o35),
+                for line, verdict, decision, edge, probability, odds, book in (
+                    (2.5, verdict25, decision25, edge25, true_p25, o25, book25),
+                    (3.5, verdict35, decision35, edge35, true_p35, o35, book35),
                 ):
                     if decision != "PASS":
                         qualifying.append({
                             **row,
+                            "retail_book": BOOK_NAMES[book],
                             "target_line": f"Over {line:.1f}",
                             "verdict": verdict,
                             "model_prob": round(probability, 4),
@@ -599,14 +584,14 @@ def main():
     )
 
     md = [
-        f"# Soccer Sharp Overs Slate (FanDuel 2.5 / 3.5) — {now_et.strftime('%Y-%m-%d %I:%M %p ET')}",
+        f"# Soccer Sharp Overs Slate (2.5 / 3.5) — {now_et.strftime('%Y-%m-%d %I:%M %p ET')}",
         "",
         "## Qualifying Half-Goal Plays (Clears 2.5 or 3.5)",
         "",
     ]
     if qualifying:
         md.extend([
-            "| Rank | Time (ET) | League | Matchup | FD O2.5 | FD O3.5 | Proj xG | Clearance Call | Edge | Decision |",
+            "| Rank | Time (ET) | League | Matchup | Market O2.5 | Market O3.5 | Proj xG | Clearance Call | Edge | Decision |",
             "|---:|---|---|---|---|---|---:|---|---:|---|",
         ])
         for i, p in enumerate(qualifying, 1):
@@ -636,8 +621,8 @@ def main():
         "",
         "## Full 96-Hour Match Board",
         "",
-        "| Time (ET) | League | Matchup | Proj xG | P(O2.5) | P(O3.5) | FD Line | Verdict 2.5 | Verdict 3.5 |",
-        "|---|---|---|---:|---:|---:|---:|---:|---|",
+        "| Time (ET) | League | Matchup | Proj xG | P(O2.5) | P(O3.5) | FD Line / Fallback | Verdict 2.5 | Verdict 3.5 |",
+        "|---|---|---|---:|---:|---:|---|---|---|",
     ])
     if full_board:
         for match in full_board:

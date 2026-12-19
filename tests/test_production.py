@@ -28,7 +28,7 @@ class ProductionTests(unittest.TestCase):
                 verdict, decision = production.evaluate_verdict(line, xg, probability, edge)
                 self.assertEqual(decision, expected)
                 self.assertTrue(verdict.startswith("PASS (" if expected == "PASS" else f"CLEARS {line} ("))
-        self.assertEqual(production.evaluate_verdict(2.5, 4, 0.8, None), ("PASS (N/A)", "PASS"))
+        self.assertEqual(production.evaluate_verdict(2.5, 4, 0.8, None), ("PASS — Odds Unavailable", "PASS"))
 
     def test_no_vig_and_main_line(self):
         self.assertAlmostEqual(production.no_vig_over(-110, None), 110 / 210 - 0.023)
@@ -60,18 +60,40 @@ class ProductionTests(unittest.TestCase):
         ) as get:
             result = production.get_events("key", "sport")
         self.assertEqual([event["id"] for event in result], ["48", "95", "96"])
-        self.assertEqual(get.call_args_list[0].kwargs["params"]["regions"], "us")
-        self.assertEqual(get.call_args_list[0].kwargs["params"]["markets"], "totals")
+        self.assertEqual(get.call_args_list[0].kwargs["params"]["regions"], "us,eu")
+        self.assertEqual(get.call_args_list[0].kwargs["params"]["bookmakers"], "fanduel,draftkings,betmgm,pinnacle")
+        self.assertEqual(get.call_args_list[0].kwargs["params"]["markets"], "h2h,totals")
 
-    def test_alternate_totals_do_not_use_draftkings_as_fanduel(self):
+    def test_event_query_and_bookmaker_fallbacks(self):
         response = Mock(status_code=200)
-        response.json.return_value = {"bookmakers": [{
-            "key": "draftkings", "markets": [{"key": "alternate_totals", "outcomes": [
-                {"name": "Over", "point": 2.5, "price": 100}
-            ]}]
-        }]}
-        with patch.object(production.requests, "get", return_value=response):
-            self.assertEqual(production.get_alternates("key", "sport", "event"), ({}, {}))
+        books = [
+            {"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
+                {"name": "Over", "point": 2.5, "price": -110}
+            ]}]},
+            {"key": "draftkings", "markets": [{"key": "totals", "outcomes": [
+                {"name": "Over", "point": 2.5, "price": 100},
+                {"name": "Under", "point": 2.5, "price": -120},
+            ]}]},
+            {"key": "betmgm", "markets": [{"key": "alternate_totals", "outcomes": [
+                {"name": "Over", "point": 3.5, "price": 150},
+                {"name": "Under", "point": 3.5, "price": -170},
+            ]}]},
+            {"key": "pinnacle", "markets": [{"key": "totals", "outcomes": [
+                {"name": "Over", "point": 3.5, "price": 160}
+            ]}]},
+        ]
+        response.json.return_value = {"bookmakers": books}
+        with patch.object(production.requests, "get", return_value=response) as get:
+            event_books = production.get_alternates("key", "sport", "event")
+        self.assertEqual(get.call_args.kwargs["params"]["regions"], "us,eu")
+        self.assertEqual(get.call_args.kwargs["params"]["bookmakers"], "fanduel,draftkings,betmgm,pinnacle")
+        self.assertEqual(get.call_args.kwargs["params"]["markets"], "totals,alternate_totals")
+        self.assertEqual(production.select_total([], event_books, 2.5), (-110, None, "fanduel"))
+        self.assertEqual(production.select_total([], event_books[1:], 2.5), (100, -120, "draftkings"))
+        self.assertEqual(production.select_total([], event_books, 3.5), (150, -170, "betmgm"))
+        self.assertEqual(production.select_total([], event_books[3:], 3.5), (160, None, "pinnacle"))
+        self.assertEqual(production.select_total([], [], 3.5), (None, None, None))
+        self.assertEqual(production.select_main_total([], event_books), (2.5, -110, "fanduel"))
 
     def test_main_generates_independent_picks_and_missing_odds(self):
         event = {
@@ -87,40 +109,51 @@ class ProductionTests(unittest.TestCase):
                 {"key": "totals", "outcomes": [{"name": "Over", "point": 2.5, "price": 100}]}
             ]}],
         }
+        no_odds = {**event, "id": "no_odds", "bookmakers": []}
         stats = {
             "h_npxg": 1.69, "a_npxg": 1.69, "h_npxga": 1.69, "a_npxga": 1.69,
             "avg_npxg": 1.5, "avg_ppda": 11, "avg_deep": 6, "rest_days": 7,
         }
-        alt = {2.5: {"Over": -110, "Under": -110}, 3.5: {"Over": 100}}
+        alt = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
+            {"name": "Over", "point": 2.5, "price": -110},
+            {"name": "Under", "point": 2.5, "price": -110},
+            {"name": "Over", "point": 3.5, "price": 100},
+        ]}]}]
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(production, "RESULTS_DIR", Path(directory)), \
                 patch.object(production, "LEAGUES", [("sport", "League", "slug")]), \
                 patch.dict(production.os.environ, {"ODDS_API_KEY": "test"}), \
                 patch.object(production, "fetch_sharp_metrics", return_value={"home": stats, "away": stats}), \
-                patch.object(production, "get_events", return_value=[event, no_fd]), \
-                patch.object(production, "get_alternates", side_effect=[(alt, {}), ({}, {})]), \
+                patch.object(production, "get_events", return_value=[event, no_fd, no_odds]), \
+                patch.object(production, "get_alternates", side_effect=[alt, [], []]), \
                 patch.object(production, "dixon_coles_half_goals", return_value=(0.60, 0.55)):
             production.main()
             slate = json.loads((Path(directory) / "soccer_slate.json").read_text())
             board = {row["event_id"]: row for row in slate["full_board"]}
-            self.assertEqual(board["both"]["fd_line"], "Over 2.75 (-115)")
+            self.assertEqual(board["both"]["fd_line"], "FanDuel Over 2.75 (-115)")
             self.assertEqual(board["both"]["main_point"], 2.75)
             self.assertEqual(board["both"]["edge_25_pct"], 10.0)
             self.assertEqual(board["both"]["edge_35_pct"], 7.3)
             self.assertIn("TOP PRIORITY", board["both"]["verdict_25"])
             self.assertIn("TOP PRIORITY", board["both"]["verdict_35"])
-            self.assertEqual(board["missing"]["verdict_25"], "PASS (N/A)")
-            self.assertEqual(board["missing"]["verdict_35"], "PASS (N/A)")
+            self.assertEqual(board["missing"]["fd_line"], "DraftKings Over 2.5 (+100)")
+            self.assertIn("CLEARS 2.5", board["missing"]["verdict_25"])
+            self.assertEqual(board["missing"]["verdict_35"], "PASS — Odds Unavailable")
+            self.assertEqual(board["no_odds"]["verdict_25"], "PASS — Odds Unavailable")
+            self.assertEqual(board["no_odds"]["verdict_35"], "PASS — Odds Unavailable")
+            self.assertEqual(board["no_odds"]["fd_line"], "Odds Unavailable")
+            self.assertEqual(next(p for p in slate["picks"] if p["event_id"] == "missing")["retail_book"], "DraftKings")
             self.assertEqual({pick["target_line"] for pick in slate["picks"]}, {"Over 2.5", "Over 3.5"})
-            self.assertEqual(slate["parlays"], [])
+            self.assertEqual(len(slate["parlays"]), 1)
+            self.assertEqual(len({leg["event_id"] for leg in slate["parlays"][0]["legs"]}), 2)
             readme = (Path(directory) / "README.md").read_text()
             self.assertIn("Full 96-Hour Match Board", readme)
-            self.assertIn("| FD Line | Verdict 2.5 | Verdict 3.5 |", readme)
+            self.assertIn("| FD Line / Fallback | Verdict 2.5 | Verdict 3.5 |", readme)
             with (Path(directory) / "daily_market_log.csv").open() as handle:
-                self.assertEqual(len(list(csv.DictReader(handle))), 2)
+                self.assertEqual(len(list(csv.DictReader(handle))), 3)
             production.append_market_log(slate["picks"], datetime.now(production.ET))
             with (Path(directory) / "daily_market_log.csv").open() as handle:
-                self.assertEqual(len(list(csv.DictReader(handle))), 2)
+                self.assertEqual(len(list(csv.DictReader(handle))), 3)
 
 
 if __name__ == "__main__":
