@@ -322,45 +322,52 @@ def extract_main_total(book):
 def evaluate_verdict(line, proj_xg, probability, edge, odds):
     if edge is None or odds is None:
         return "PASS — Odds Unavailable", "PASS"
-    if line == 2.5 and odds <= -200:
-        if odds >= -350 and proj_xg >= 3.25 and probability >= 0.65:
+    if line == 2.5 and proj_xg >= 3.10 and probability >= 0.61:
+        if -750 <= odds < -240:
             return "PARLAY LEG (Over 2.5) — Parlay-Only", "PARLAY LEG"
-        return f"PASS ({edge:+.1f}%)", "PASS"
-    if line == 3.5 and proj_xg >= 3.65 and probability >= 0.55 and odds >= -150:
-        decision = "TOP PRIORITY" if edge >= 4.0 else "STRONG LEAN"
+        if odds >= -240:
+            decision = "TOP PRIORITY" if proj_xg >= 3.35 else "STRONG LEAN"
+            return f"CLEARS 2.5 ({decision})", decision
+    if line == 3.5 and proj_xg >= 3.65 and probability >= 0.55 and odds >= -185:
+        decision = "TOP PRIORITY" if proj_xg >= 3.90 else "STRONG LEAN"
         return f"CLEARS 3.5 ({decision})", decision
-    tiers = (
-        ((3.15, 3.5, "TOP PRIORITY"), (2.95, 2.0, "STRONG LEAN"), (2.80, 1.5, "LEAN"))
-        if line == 2.5 else
-        ((3.55, 4.0, "TOP PRIORITY"), (3.30, 2.0, "STRONG LEAN"), (3.15, 1.5, "LEAN"))
-    )
-    min_probability = 0.58 if line == 2.5 else 0.48
-    if probability >= min_probability:
-        for min_xg, min_edge, decision in tiers:
-            if proj_xg >= min_xg and edge >= min_edge:
-                return f"CLEARS {line:.1f} ({decision})", decision
     return f"PASS ({edge:+.1f}%)", "PASS"
 
 
 def build_parlays(picks):
     candidates = sorted(
-        (pick for pick in picks if pick["decision"] == "PARLAY LEG" and pick["target_line"] == "Over 2.5"),
+        picks,
         key=lambda pick: (-pick["model_prob"], -pick["proj_xg"], -pick["edge_pct"], pick["event_id"]),
     )
-    unique = []
-    seen = set()
+    pure = []
+    mixed_25 = []
+    mixed_35 = []
     for pick in candidates:
-        if pick["event_id"] not in seen:
-            unique.append(pick)
-            seen.add(pick["event_id"])
+        if pick["target_line"] == "Over 2.5":
+            pure.append(pick)
+            if pick["mixed_parlay_eligible"]:
+                mixed_25.append(pick)
+        elif pick["target_line"] == "Over 3.5" and pick["mixed_parlay_eligible"]:
+            mixed_35.append(pick)
+
+    def unique_matches(legs):
+        seen = set()
+        unique = []
+        for leg in legs:
+            if leg["event_id"] not in seen:
+                unique.append(leg)
+                seen.add(leg["event_id"])
+        return unique
+
+    pure = unique_matches(pure)
+    mixed = unique_matches(mixed_35 + mixed_25)
 
     tickets = []
-    for label, legs in (
-        ("Core 2-Leg Anchor Parlay", unique[:2]),
-        ("Core 3-Leg Anchor Parlay", unique[:3]),
-        ("Full Qualifying Slate Parlay", unique),
+    for label, legs, minimum in (
+        ("Pure Over 2.5 Slate Parlay", pure, 3),
+        ("Mixed Over 2.5 + Over 3.5 Best-Value Parlay", mixed, 2),
     ):
-        if len(legs) < (3 if label == "Core 3-Leg Anchor Parlay" else 2):
+        if len(legs) < minimum:
             continue
         combined_prob = float(np.prod([leg["model_prob"] for leg in legs]))
         decimal_odds = Decimal(1)
@@ -487,11 +494,10 @@ def main():
             hs, as_ = find_team(ht, pool), find_team(at, pool)
 
             flags = []
-            blocked = ""
 
             if hs and as_:
                 if hs["avg_npxg"] < 1.05 and as_["avg_npxg"] < 1.05:
-                    blocked = "ANTI_STALEMATE"
+                    flags.append("ANTI_STALEMATE")
 
                 rl_h = 0.5 * (hs["h_npxg"] + as_["a_npxga"]) + 0.11
                 rl_a = 0.5 * (as_["a_npxg"] + hs["h_npxga"]) + 0.11
@@ -540,16 +546,10 @@ def main():
                 if (sharp_p25 - retail_p25) >= 0.025:
                     flags.append("SHARP_STEAM_OVER")
                 if ((1.0 - sharp_p25) - (1.0 - retail_p25)) >= 0.045:
-                    blocked = "SHARP_UNDER_STEAM"
+                    flags.append("SHARP_UNDER_STEAM")
 
             verdict25, decision25 = evaluate_verdict(2.5, proj_xg, true_p25, edge25, o25)
             verdict35, decision35 = evaluate_verdict(3.5, proj_xg, true_p35, edge35, o35)
-            if blocked:
-                flags.append(blocked)
-                if decision25 != "PASS":
-                    verdict25 += f" [BLOCKED: {blocked}]"
-                if decision35 != "PASS":
-                    verdict35 += f" [BLOCKED: {blocked}]"
 
             o25_str = f"{BOOK_NAMES[book25]} {o25:+d}" if o25 is not None else "Odds Unavailable"
             o35_str = f"{BOOK_NAMES[book35]} {o35:+d}" if o35 is not None else "Odds Unavailable"
@@ -578,24 +578,24 @@ def main():
                 "flags": flags,
             }
             full_board.append(row)
-            if not blocked:
-                for line, verdict, decision, edge, probability, odds, book in (
-                    (2.5, verdict25, decision25, edge25, true_p25, o25, book25),
-                    (3.5, verdict35, decision35, edge35, true_p35, o35, book35),
-                ):
-                    if decision != "PASS":
-                        qualifying.append({
-                            **row,
-                            "retail_book": BOOK_NAMES[book],
-                            "target_line": f"Over {line:.1f}",
-                            "verdict": verdict,
-                            "model_prob": round(probability, 4),
-                            "edge_pct": round(edge, 1),
-                            "selected_odds": odds,
-                            "decision": decision,
-                        })
+            for line, verdict, decision, edge, probability, odds, book in (
+                (2.5, verdict25, decision25, edge25, true_p25, o25, book25),
+                (3.5, verdict35, decision35, edge35, true_p35, o35, book35),
+            ):
+                if decision != "PASS":
+                    qualifying.append({
+                        **row,
+                        "retail_book": BOOK_NAMES[book],
+                        "target_line": f"Over {line:.1f}",
+                        "verdict": verdict,
+                        "model_prob": round(probability, 4),
+                        "mixed_parlay_eligible": probability >= 0.68 if line == 2.5 else proj_xg >= 3.75,
+                        "edge_pct": round(edge, 1),
+                        "selected_odds": odds,
+                        "decision": decision,
+                    })
 
-    rank_map = {"TOP PRIORITY": 0, "STRONG LEAN": 1, "LEAN": 2, "PARLAY LEG": 3}
+    rank_map = {"TOP PRIORITY": 0, "STRONG LEAN": 1, "PARLAY LEG": 2}
     qualifying.sort(key=lambda x: (rank_map.get(x["decision"], 9), -x["edge_pct"]))
     full_board.sort(key=lambda x: -x["proj_xg"])
 
@@ -638,7 +638,7 @@ def main():
         md.append("*No matches met the qualifying thresholds on this slate.*")
 
     md.extend([
-        "", "## Over 2.5 Parlays (No Duplicate Matches Per Ticket)", "",
+        "", "## Parlays (No Duplicate Matches Per Ticket)", "",
         "Combined odds are indicative products of listed individual prices; "
         "mixed-book prices may not be available on a single ticket.", "",
     ])
@@ -656,7 +656,7 @@ def main():
                 )
             md.append("")
     else:
-        md.append("*Fewer than 2 qualifying parlay-only Over 2.5 legs available.*")
+        md.append("*Not enough qualifying selections for a parlay.*")
 
     md.extend([
         "",
