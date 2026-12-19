@@ -3,6 +3,7 @@ import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
@@ -318,9 +319,16 @@ def extract_main_total(book):
     return None, None
 
 
-def evaluate_verdict(line, proj_xg, probability, edge):
-    if edge is None:
+def evaluate_verdict(line, proj_xg, probability, edge, odds):
+    if edge is None or odds is None:
         return "PASS — Odds Unavailable", "PASS"
+    if line == 2.5 and odds <= -200:
+        if odds >= -350 and proj_xg >= 3.25 and probability >= 0.65:
+            return "PARLAY LEG (Over 2.5) — Parlay-Only", "PARLAY LEG"
+        return f"PASS ({edge:+.1f}%)", "PASS"
+    if line == 3.5 and proj_xg >= 3.65 and probability >= 0.55 and odds >= -150:
+        decision = "TOP PRIORITY" if edge >= 4.0 else "STRONG LEAN"
+        return f"CLEARS 3.5 ({decision})", decision
     tiers = (
         ((3.15, 3.5, "TOP PRIORITY"), (2.95, 2.0, "STRONG LEAN"), (2.80, 1.5, "LEAN"))
         if line == 2.5 else
@@ -332,6 +340,46 @@ def evaluate_verdict(line, proj_xg, probability, edge):
             if proj_xg >= min_xg and edge >= min_edge:
                 return f"CLEARS {line:.1f} ({decision})", decision
     return f"PASS ({edge:+.1f}%)", "PASS"
+
+
+def build_parlays(picks):
+    candidates = sorted(
+        (pick for pick in picks if pick["decision"] == "PARLAY LEG" and pick["target_line"] == "Over 2.5"),
+        key=lambda pick: (-pick["model_prob"], -pick["proj_xg"], -pick["edge_pct"], pick["event_id"]),
+    )
+    unique = []
+    seen = set()
+    for pick in candidates:
+        if pick["event_id"] not in seen:
+            unique.append(pick)
+            seen.add(pick["event_id"])
+
+    tickets = []
+    for label, legs in (
+        ("Core 2-Leg Anchor Parlay", unique[:2]),
+        ("Core 3-Leg Anchor Parlay", unique[:3]),
+        ("Full Qualifying Slate Parlay", unique),
+    ):
+        if len(legs) < (3 if label == "Core 3-Leg Anchor Parlay" else 2):
+            continue
+        combined_prob = float(np.prod([leg["model_prob"] for leg in legs]))
+        decimal_odds = Decimal(1)
+        for leg in legs:
+            price = leg["selected_odds"]
+            decimal_odds *= (Decimal(1) + Decimal(price) / 100 if price > 0
+                             else Decimal(1) + Decimal(100) / abs(price))
+        combined_odds = (
+            f"+{round((decimal_odds - 1) * 100)}" if decimal_odds >= 2
+            else f"{-round(100 / (decimal_odds - 1))}"
+        )
+        tickets.append({
+            "ticket": label,
+            "legs": legs,
+            "combined_prob": round(combined_prob * 100, 1),
+            "fair_odds": american_odds(combined_prob),
+            "combined_odds": combined_odds,
+        })
+    return tickets
 
 
 def append_market_log(picks, now_et):
@@ -494,8 +542,8 @@ def main():
                 if ((1.0 - sharp_p25) - (1.0 - retail_p25)) >= 0.045:
                     blocked = "SHARP_UNDER_STEAM"
 
-            verdict25, decision25 = evaluate_verdict(2.5, proj_xg, true_p25, edge25)
-            verdict35, decision35 = evaluate_verdict(3.5, proj_xg, true_p35, edge35)
+            verdict25, decision25 = evaluate_verdict(2.5, proj_xg, true_p25, edge25, o25)
+            verdict35, decision35 = evaluate_verdict(3.5, proj_xg, true_p35, edge35, o35)
             if blocked:
                 flags.append(blocked)
                 if decision25 != "PASS":
@@ -547,26 +595,11 @@ def main():
                             "decision": decision,
                         })
 
-    rank_map = {"TOP PRIORITY": 0, "STRONG LEAN": 1, "LEAN": 2}
+    rank_map = {"TOP PRIORITY": 0, "STRONG LEAN": 1, "LEAN": 2, "PARLAY LEG": 3}
     qualifying.sort(key=lambda x: (rank_map.get(x["decision"], 9), -x["edge_pct"]))
     full_board.sort(key=lambda x: -x["proj_xg"])
 
-    parlays, used = [], set()
-    for idx, size in enumerate([2, 3], start=1):
-        legs = []
-        for p in qualifying:
-            if p["event_id"] not in used and len(legs) < size:
-                legs.append(p)
-                used.add(p["event_id"])
-        if len(legs) == size:
-            cp = float(np.prod([x["model_prob"] for x in legs]))
-            lbl_p = "2-Leg Core" if idx == 1 else "3-Leg Value"
-            parlays.append({
-                "ticket": f"Parlay #{idx} ({lbl_p})",
-                "legs": legs,
-                "combined_prob": round(cp * 100, 1),
-                "fair_odds": american_odds(cp),
-            })
+    parlays = build_parlays(qualifying)
 
     (RESULTS_DIR / "soccer_slate.json").write_text(
         json.dumps(
@@ -586,7 +619,7 @@ def main():
     md = [
         f"# Soccer Sharp Overs Slate (2.5 / 3.5) — {now_et.strftime('%Y-%m-%d %I:%M %p ET')}",
         "",
-        "## Qualifying Half-Goal Plays (Clears 2.5 or 3.5)",
+        "## Qualifying Half-Goal Plays (Including Parlay-Only Legs)",
         "",
     ]
     if qualifying:
@@ -599,23 +632,31 @@ def main():
             md.append(
                 f"| {i} | {p['time_et']} | {p['league']} | {p['matchup']}{fs} | "
                 f"{p['fd_o25']} | {p['fd_o35']} | {p['proj_xg']:.2f} | "
-                f"**{p['verdict']}** | +{p['edge_pct']:.1f}% | **{p['decision']}** |"
+                f"**{p['verdict']}** | {p['edge_pct']:+.1f}% | **{p['decision']}** |"
             )
     else:
         md.append("*No matches met the qualifying thresholds on this slate.*")
 
-    md.extend(["", "## Top Parlays (2–3 Legs, Zero Overlap)", ""])
+    md.extend([
+        "", "## Over 2.5 Parlays (No Duplicate Matches Per Ticket)", "",
+        "Combined odds are indicative products of listed individual prices; "
+        "mixed-book prices may not be available on a single ticket.", "",
+    ])
     if parlays:
         for par in parlays:
-            md.append(f"### {par['ticket']} — Est. Hit Prob: **{par['combined_prob']}%** ({par['fair_odds']})")
+            md.append(
+                f"### {par['ticket']} — Combined odds: **{par['combined_odds']}** | "
+                f"Est. Hit Prob: **{par['combined_prob']}%** (fair {par['fair_odds']})"
+            )
             for lg in par["legs"]:
                 md.append(
                     f"- **[{lg['league']}]** {lg['matchup']} ({lg['time_et']}) — "
-                    f"**{lg['verdict']}** | Proj xG: {lg['proj_xg']:.2f} | Edge: +{lg['edge_pct']:.1f}% (`{lg['decision']}`)"
+                    f"**{lg['verdict']}** | {lg['retail_book']} {lg['selected_odds']:+d} | "
+                    f"Proj xG: {lg['proj_xg']:.2f} | Edge: {lg['edge_pct']:+.1f}% (`{lg['decision']}`)"
                 )
             md.append("")
     else:
-        md.append("*Fewer than 2 qualifying plays available for parlay construction.*")
+        md.append("*Fewer than 2 qualifying parlay-only Over 2.5 legs available.*")
 
     md.extend([
         "",

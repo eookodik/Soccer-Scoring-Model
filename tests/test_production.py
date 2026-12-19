@@ -25,10 +25,76 @@ class ProductionTests(unittest.TestCase):
         ]
         for line, xg, probability, edge, expected in cases:
             with self.subTest(line=line, xg=xg, probability=probability, edge=edge):
-                verdict, decision = production.evaluate_verdict(line, xg, probability, edge)
+                verdict, decision = production.evaluate_verdict(line, xg, probability, edge, -110)
                 self.assertEqual(decision, expected)
                 self.assertTrue(verdict.startswith("PASS (" if expected == "PASS" else f"CLEARS {line} ("))
-        self.assertEqual(production.evaluate_verdict(2.5, 4, 0.8, None), ("PASS — Odds Unavailable", "PASS"))
+        self.assertEqual(production.evaluate_verdict(2.5, 4, 0.8, None, None), ("PASS — Odds Unavailable", "PASS"))
+
+    def test_juiced_parlay_leg_and_straight_boundaries(self):
+        for odds in (-350, -340, -205, -200):
+            with self.subTest(odds=odds):
+                verdict, decision = production.evaluate_verdict(2.5, 3.25, 0.65, -8.0, odds)
+                self.assertEqual(decision, "PARLAY LEG")
+                self.assertIn("Parlay-Only", verdict)
+        for xg, probability, odds in ((3.249, 0.65, -250), (3.25, 0.649, -250), (3.25, 0.65, -351)):
+            self.assertEqual(production.evaluate_verdict(2.5, xg, probability, 10.0, odds)[1], "PASS")
+        self.assertEqual(production.evaluate_verdict(2.5, 3.25, 0.65, 4.0, -199)[1], "TOP PRIORITY")
+        for odds in (-150, -110, 100, 140):
+            self.assertEqual(production.evaluate_verdict(3.5, 3.65, 0.55, -2.0, odds)[1], "STRONG LEAN")
+            self.assertEqual(production.evaluate_verdict(3.5, 3.65, 0.55, 4.0, odds)[1], "TOP PRIORITY")
+        self.assertEqual(production.evaluate_verdict(3.5, 3.65, 0.55, -2.0, -151)[1], "PASS")
+        self.assertEqual(production.evaluate_verdict(3.5, 3.649, 0.55, -2.0, -150)[1], "PASS")
+        self.assertEqual(production.evaluate_verdict(3.5, 3.65, 0.549, -2.0, -150)[1], "PASS")
+
+    def test_parlays_use_ranked_unique_parlay_legs_and_posted_odds(self):
+        picks = [
+            {"event_id": str(i), "decision": "PARLAY LEG", "target_line": "Over 2.5",
+             "model_prob": 0.70 + i / 100, "proj_xg": 3.5, "edge_pct": -1.0, "selected_odds": -200}
+            for i in range(6)
+        ]
+        picks += [picks[0], {**picks[1], "event_id": "straight", "decision": "TOP PRIORITY"}]
+        tickets = production.build_parlays(picks)
+        self.assertEqual([len(ticket["legs"]) for ticket in tickets], [2, 3, 6])
+        self.assertEqual([leg["event_id"] for leg in tickets[0]["legs"]], ["5", "4"])
+        self.assertEqual(tickets[0]["combined_odds"], "+125")
+        self.assertEqual(tickets[1]["combined_odds"], "+238")
+        self.assertEqual(len({leg["event_id"] for leg in tickets[2]["legs"]}), 6)
+        self.assertEqual(production.build_parlays(picks[:1]), [])
+        self.assertEqual([len(ticket["legs"]) for ticket in production.build_parlays(picks[:2])], [2, 2])
+        many = [{**picks[0], "event_id": str(i)} for i in range(20)]
+        self.assertEqual(production.build_parlays(many)[-1]["combined_odds"], "+332426")
+
+    def test_main_surfaces_parlay_only_and_straight_separately(self):
+        events = [
+            {"id": str(i), "home_team": "Home", "away_team": "Away",
+             "commence_time": "2026-12-21T12:00:00Z",
+             "bookmakers": [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
+                 {"name": "Over", "point": 2.5, "price": -250},
+                 {"name": "Over", "point": 3.5, "price": -150},
+             ]}]}]}
+            for i in range(4)
+        ]
+        stats = {"h_npxg": 1.8, "a_npxg": 1.8, "h_npxga": 1.8, "a_npxga": 1.8,
+                 "avg_npxg": 1.5, "avg_ppda": 11, "avg_deep": 6, "rest_days": 7}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(production, "RESULTS_DIR", Path(directory)), \
+                patch.object(production, "LEAGUES", [("sport", "League", "slug")]), \
+                patch.dict(production.os.environ, {"ODDS_API_KEY": "test"}), \
+                patch.object(production, "fetch_sharp_metrics", return_value={"home": stats, "away": stats}), \
+                patch.object(production, "get_events", return_value=events), \
+                patch.object(production, "get_alternates", return_value=[]), \
+                patch.object(production, "dixon_coles_half_goals", return_value=(0.65, 0.55)):
+            production.main()
+            slate = json.loads((Path(directory) / "soccer_slate.json").read_text())
+            self.assertEqual(len([p for p in slate["picks"] if p["decision"] == "PARLAY LEG"]), 4)
+            self.assertEqual(len([p for p in slate["picks"] if p["decision"] == "STRONG LEAN"]), 4)
+            self.assertEqual([len(par["legs"]) for par in slate["parlays"]], [2, 3, 4])
+            self.assertTrue(all(leg["target_line"] == "Over 2.5"
+                                for par in slate["parlays"] for leg in par["legs"]))
+            readme = (Path(directory) / "README.md").read_text()
+            self.assertIn("Parlay-Only", readme)
+            self.assertIn("Combined odds: **-104**", readme)
+            self.assertNotIn("Edge: +-", readme)
 
     def test_no_vig_and_main_line(self):
         self.assertAlmostEqual(production.no_vig_over(-110, None), 110 / 210 - 0.023)
@@ -144,8 +210,7 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(board["no_odds"]["fd_line"], "Odds Unavailable")
             self.assertEqual(next(p for p in slate["picks"] if p["event_id"] == "missing")["retail_book"], "DraftKings")
             self.assertEqual({pick["target_line"] for pick in slate["picks"]}, {"Over 2.5", "Over 3.5"})
-            self.assertEqual(len(slate["parlays"]), 1)
-            self.assertEqual(len({leg["event_id"] for leg in slate["parlays"][0]["legs"]}), 2)
+            self.assertEqual(slate["parlays"], [])
             readme = (Path(directory) / "README.md").read_text()
             self.assertIn("Full 96-Hour Match Board", readme)
             self.assertIn("| FD Line / Fallback | Verdict 2.5 | Verdict 3.5 |", readme)
