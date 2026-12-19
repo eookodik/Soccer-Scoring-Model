@@ -85,6 +85,42 @@ class ProductionTests(unittest.TestCase):
             self.assertIn("Combined odds: **+284**", readme)
             self.assertNotIn("Edge: +-", readme)
 
+    def test_qualifying_table_is_chronological_across_dates(self):
+        events = []
+        for event_id, kickoff, price in (
+            ("Monday", "2027-01-04T12:00:00Z", -110),
+            ("FridayLate", "2027-01-02T01:00:00Z", -110),
+            ("FridayEarly", "2027-01-01T23:00:00Z", -250),
+        ):
+            events.append({
+                "id": event_id, "home_team": "Home", "away_team": event_id,
+                "commence_time": kickoff,
+                "bookmakers": [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
+                    {"name": "Over", "point": 2.5, "price": price},
+                    {"name": "Over", "point": 3.5, "price": -150},
+                ]}]}],
+            })
+        stats = {"h_npxg": 1.8, "a_npxg": 1.8, "h_npxga": 1.8, "a_npxga": 1.8,
+                 "avg_npxg": 1.5, "avg_ppda": 11, "avg_deep": 6, "rest_days": 7}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(production, "RESULTS_DIR", Path(directory)), \
+                patch.object(production, "LEAGUES", [("sport", "League", "slug")]), \
+                patch.dict(production.os.environ, {"ODDS_API_KEY": "test"}), \
+                patch.object(production, "fetch_sharp_metrics", return_value={}), \
+                patch.object(production, "find_team", return_value=stats), \
+                patch.object(production, "get_events", return_value=events), \
+                patch.object(production, "get_alternates", return_value=[]), \
+                patch.object(production, "dixon_coles_half_goals", return_value=(0.68, 0.55)):
+            production.main()
+            readme = (Path(directory) / "README.md").read_text()
+            table = readme.split("## Qualifying Half-Goal Plays", 1)[1].split("## Parlays", 1)[0]
+            rows = [line.split("|") for line in table.splitlines() if line.startswith("| ")][1:]
+            self.assertEqual([row[1].strip() for row in rows], ["1", "2", "3", "4", "5", "6"])
+            self.assertEqual([row[4].strip() for row in rows],
+                             ["FridayEarly @ Home"] * 2 + ["FridayLate @ Home"] * 2 + ["Monday @ Home"] * 2)
+            self.assertEqual([row[2].strip() for row in rows],
+                             ["Fri 06:00 PM ET"] * 2 + ["Fri 08:00 PM ET"] * 2 + ["Mon 07:00 AM ET"] * 2)
+
     def test_no_vig_and_main_line(self):
         self.assertAlmostEqual(production.no_vig_over(-110, None), 110 / 210 - 0.023)
         self.assertAlmostEqual(production.no_vig_over(-110, -110), 0.5)

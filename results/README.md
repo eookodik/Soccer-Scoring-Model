@@ -4,19 +4,19 @@
 
 | Rank | Time (ET) | League | Matchup | Market O2.5 | Market O3.5 | Proj xG | Clearance Call | Edge | Decision |
 |---:|---|---|---|---|---|---:|---|---:|---|
-| 1 | Sat 12:30 PM ET | EPL | Tottenham Hotspur @ Liverpool | FanDuel -205 | FanDuel +128 | 3.15 | **CLEARS 2.5 (STRONG LEAN)** | -1.5% | **STRONG LEAN** |
-| 2 | Sun 02:45 PM ET | Serie A | Napoli @ Atalanta BC | FanDuel -215 | FanDuel +118 | 3.19 | **CLEARS 2.5 (STRONG LEAN)** | -1.5% | **STRONG LEAN** |
-| 3 | Sat 09:30 AM ET | Bundesliga | 1. FC Köln @ FSV Mainz 05 | FanDuel -205 | FanDuel +124 | 3.14 | **CLEARS 2.5 (STRONG LEAN)** | -1.6% | **STRONG LEAN** |
-| 4 | Sun 11:30 AM ET | EPL | Manchester United @ Arsenal | FanDuel -225 | FanDuel +116 | 3.24 | **CLEARS 2.5 (STRONG LEAN)** | -1.7% | **STRONG LEAN** |
-| 5 | Sun 11:30 AM ET | Bundesliga | TSG Hoffenheim @ Union Berlin | FanDuel -220 | FanDuel +116 | 3.20 | **CLEARS 2.5 (STRONG LEAN)** | -1.7% | **STRONG LEAN** |
-| 6 | Sat 10:00 AM ET | EPL | Hull City @ Manchester City | FanDuel -235 | FanDuel +112 | 3.24 | **CLEARS 2.5 (STRONG LEAN)** | -2.1% | **STRONG LEAN** |
+| 1 | Sat 09:30 AM ET | Bundesliga | 1. FC Köln @ FSV Mainz 05 | FanDuel -205 | FanDuel +124 | 3.14 | **CLEARS 2.5 (STRONG LEAN)** | -1.6% | **STRONG LEAN** |
+| 2 | Sat 09:30 AM ET | Bundesliga | Eintracht Frankfurt @ Bayer Leverkusen | FanDuel -500 | FanDuel -180 | 3.84 | **CLEARS 3.5 (STRONG LEAN)** | -3.6% | **STRONG LEAN** |
+| 3 | Sat 09:30 AM ET | Bundesliga | SC Paderborn @ Augsburg | FanDuel -310 | FanDuel -120 | 3.43 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -3.1% | **PARLAY LEG** |
+| 4 | Sat 09:30 AM ET | Bundesliga | Eintracht Frankfurt @ Bayer Leverkusen | FanDuel -500 | FanDuel -180 | 3.84 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -5.3% | **PARLAY LEG** |
+| 5 | Sat 10:00 AM ET | EPL | Hull City @ Manchester City | FanDuel -235 | FanDuel +112 | 3.24 | **CLEARS 2.5 (STRONG LEAN)** | -2.1% | **STRONG LEAN** |
+| 6 | Sat 12:30 PM ET | EPL | Tottenham Hotspur @ Liverpool | FanDuel -205 | FanDuel +128 | 3.15 | **CLEARS 2.5 (STRONG LEAN)** | -1.5% | **STRONG LEAN** |
 | 7 | Sat 12:30 PM ET | Bundesliga | Borussia Dortmund @ RB Leipzig | FanDuel -430 | FanDuel -168 | 3.77 | **CLEARS 3.5 (STRONG LEAN)** | -3.2% | **STRONG LEAN** |
-| 8 | Sat 09:30 AM ET | Bundesliga | Eintracht Frankfurt @ Bayer Leverkusen | FanDuel -500 | FanDuel -180 | 3.84 | **CLEARS 3.5 (STRONG LEAN)** | -3.6% | **STRONG LEAN** |
-| 9 | Sat 09:30 AM ET | Bundesliga | SC Paderborn @ Augsburg | FanDuel -310 | FanDuel -120 | 3.43 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -3.1% | **PARLAY LEG** |
-| 10 | Sun 03:00 PM ET | La Liga | Real Madrid @ Deportivo La Coruña | FanDuel -340 | FanDuel -128 | 3.48 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -3.6% | **PARLAY LEG** |
-| 11 | Sat 12:30 PM ET | Bundesliga | Borussia Dortmund @ RB Leipzig | FanDuel -430 | FanDuel -168 | 3.77 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -5.1% | **PARLAY LEG** |
-| 12 | Sat 09:30 AM ET | Bundesliga | Eintracht Frankfurt @ Bayer Leverkusen | FanDuel -500 | FanDuel -180 | 3.84 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -5.3% | **PARLAY LEG** |
-| 13 | Sat 03:00 PM ET | La Liga | Real Sociedad @ Barcelona | FanDuel -700 | FanDuel -245 | 4.11 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -5.6% | **PARLAY LEG** |
+| 8 | Sat 12:30 PM ET | Bundesliga | Borussia Dortmund @ RB Leipzig | FanDuel -430 | FanDuel -168 | 3.77 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -5.1% | **PARLAY LEG** |
+| 9 | Sat 03:00 PM ET | La Liga | Real Sociedad @ Barcelona | FanDuel -700 | FanDuel -245 | 4.11 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -5.6% | **PARLAY LEG** |
+| 10 | Sun 11:30 AM ET | EPL | Manchester United @ Arsenal | FanDuel -225 | FanDuel +116 | 3.24 | **CLEARS 2.5 (STRONG LEAN)** | -1.7% | **STRONG LEAN** |
+| 11 | Sun 11:30 AM ET | Bundesliga | TSG Hoffenheim @ Union Berlin | FanDuel -220 | FanDuel +116 | 3.20 | **CLEARS 2.5 (STRONG LEAN)** | -1.7% | **STRONG LEAN** |
+| 12 | Sun 02:45 PM ET | Serie A | Napoli @ Atalanta BC | FanDuel -215 | FanDuel +118 | 3.19 | **CLEARS 2.5 (STRONG LEAN)** | -1.5% | **STRONG LEAN** |
+| 13 | Sun 03:00 PM ET | La Liga | Real Madrid @ Deportivo La Coruña | FanDuel -340 | FanDuel -128 | 3.48 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -3.6% | **PARLAY LEG** |
 
 ## Parlays (No Duplicate Matches Per Ticket)
 

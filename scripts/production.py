@@ -457,7 +457,7 @@ def main():
             pools[lbl] = p
             ucl_pool.update(p)
 
-    qualifying, full_board = [], []
+    qualifying, full_board, kickoffs = [], [], {}
     now_et = datetime.now(ET)
 
     for sport, lbl, _ in LEAGUES:
@@ -465,6 +465,7 @@ def main():
             eid = ev["id"]
             ht, at = ev["home_team"], ev["away_team"]
             c_utc = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
+            kickoffs[eid] = c_utc.astimezone(timezone.utc)
             c_et = c_utc.astimezone(ET)
             books = ev.get("bookmakers", [])
 
@@ -627,7 +628,7 @@ def main():
             "| Rank | Time (ET) | League | Matchup | Market O2.5 | Market O3.5 | Proj xG | Clearance Call | Edge | Decision |",
             "|---:|---|---|---|---|---|---:|---|---:|---|",
         ])
-        for i, p in enumerate(qualifying, 1):
+        for i, p in enumerate(sorted(qualifying, key=lambda pick: kickoffs[pick["event_id"]]), 1):
             fs = f" ({', '.join(p['flags'])})" if p["flags"] else ""
             md.append(
                 f"| {i} | {p['time_et']} | {p['league']} | {p['matchup']}{fs} | "
