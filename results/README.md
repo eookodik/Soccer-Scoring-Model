@@ -1,5 +1,8 @@
 # Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-19 02:10 PM ET
 
+**Historical pre-upgrade slate:** the tickets below predate the current 3–4 leg,
+-350 to -185 parlay guardrail. Do not treat them as current recommendations.
+
 ## Qualifying Half-Goal Plays (Including Parlay-Only Legs)
 
 | Rank | Time (ET) | League | Matchup | Market O2.5 | Market O3.5 | Proj xG | Clearance Call | Edge | Decision |

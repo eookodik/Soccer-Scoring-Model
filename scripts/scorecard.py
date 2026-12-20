@@ -1,0 +1,225 @@
+"""Archive pre-kickoff recommendations and grade them against ESPN final scores."""
+
+import json
+import re
+import unicodedata
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+ET = ZoneInfo("America/New_York")
+ESPN_LEAGUES = {
+    "soccer_uefa_champs_league": "uefa.champions",
+    "soccer_epl": "eng.1",
+    "soccer_spain_la_liga": "esp.1",
+    "soccer_germany_bundesliga": "ger.1",
+    "soccer_italy_serie_a": "ita.1",
+}
+
+
+def timestamp(value):
+    result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if result.tzinfo is None:
+        raise ValueError(f"Timestamp lacks timezone: {value}")
+    return result
+
+
+def name_key(value):
+    value = unicodedata.normalize("NFKD", value.casefold())
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in value if not unicodedata.combining(c)))
+
+
+def scoreboard(sport, kickoff):
+    league = ESPN_LEAGUES[sport]
+    day = timestamp(kickoff).astimezone(ET).date()
+    dates = f"{day - timedelta(days=1):%Y%m%d}-{day + timedelta(days=1):%Y%m%d}"
+    response = requests.get(
+        f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard",
+        params={"dates": dates, "limit": 200}, timeout=20,
+    )
+    response.raise_for_status()
+    return response.json()["events"]
+
+
+def match_event(events, event):
+    expected = {"home": name_key(event["home_team"]), "away": name_key(event["away_team"])}
+    matches = []
+    for candidate in events:
+        if abs((timestamp(candidate["date"]) - timestamp(event["commence_time"])).total_seconds()) > 12 * 3600:
+            continue
+        competition = candidate["competitions"][0]
+        teams = {c["homeAway"]: c for c in competition["competitors"]}
+        if all(expected[side] in {
+            name_key(teams[side]["team"].get(field, ""))
+            for field in ("displayName", "shortDisplayName", "name")
+        } for side in ("home", "away")):
+            matches.append(candidate)
+    return matches[0] if len(matches) == 1 else None
+
+
+def final_score(event):
+    competition = event["competitions"][0]
+    status = competition["status"]
+    if not status["type"].get("completed"):
+        return None
+    # Do not mistake extra time or abandoned fixtures for a regulation result.
+    detail = status["type"].get("description", "").lower() + " " + status["type"].get("detail", "").lower()
+    if (status.get("period", 0) > 2
+            or any(term in detail for term in ("extra", "penalt", "shootout", "abandon", "cancel", "postpon", "forfeit", "awarded"))
+            or re.search(r"\b(aet|pens)\b", detail)):
+        return None
+    competitors = competition["competitors"]
+    if len(competitors) != 2:
+        raise ValueError("Invalid ESPN competitors")
+    scores = [int(c["score"]) for c in competitors]
+    if min(scores) < 0:
+        raise ValueError("Invalid ESPN score")
+    return sum(scores)
+
+
+def archive(path, issued, events, picks, parlays):
+    issued_dt = timestamp(issued)
+    future = {e["event_id"]: e for e in events if timestamp(e["commence_time"]) > issued_dt}
+    snapshot = {
+        "issued": issued,
+        "events": list(future.values()),
+        "picks": [p for p in picks if p["event_id"] in future],
+        "parlays": [p for p in parlays if all(leg["event_id"] in future for leg in p["legs"])],
+    }
+    if future:
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def load_history(path):
+    if not path.exists():
+        return {}, {}, []
+    latest, events, tickets = {}, {}, {}
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            snapshot = json.loads(line)
+            issued = timestamp(snapshot["issued"])
+            picks = defaultdict(list)
+            for pick in snapshot["picks"]:
+                picks[pick["event_id"]].append(pick)
+            for event in snapshot["events"]:
+                eid = event["event_id"]
+                if issued >= timestamp(event["commence_time"]):
+                    continue
+                if eid not in latest or issued > latest[eid][0]:
+                    latest[eid] = (issued, picks[eid])
+                    events[eid] = event
+            for ticket in snapshot["parlays"]:
+                legs = ticket["legs"]
+                if not legs or any(leg["event_id"] not in events or issued >= timestamp(events[leg["event_id"]]["commence_time"]) for leg in legs):
+                    continue
+                key = (issued.astimezone(ET).date(), tuple(sorted((leg["event_id"], leg["target_line"]) for leg in legs)))
+                if key not in tickets or issued < tickets[key][0]:
+                    tickets[key] = (issued, ticket)
+    return events, latest, list(tickets.values())
+
+
+def grade(pick, scores):
+    total = scores.get(pick["event_id"])
+    if total is None:
+        return "pending"
+    line = float(pick["target_line"].split()[-1])
+    return "win" if total > line else "loss" if total < line else "push"
+
+
+def profit(price):
+    price = int(price)
+    if -100 < price < 100:
+        raise ValueError(f"Invalid American odds: {price}")
+    return price / 100 if price > 0 else 100 / -price
+
+
+def stats(items):
+    counts = defaultdict(int)
+    net = 0.0
+    for result, payout in items:
+        counts[result] += 1
+        net += payout
+    decided = counts["win"] + counts["loss"]
+    settled = decided + counts["push"]
+    return (
+        f'{counts["win"]}-{counts["loss"]}-{counts["push"]}',
+        f'{100 * counts["win"] / decided:.1f}%' if decided else "N/A",
+        str(counts["pending"]),
+        f'{net:+.2f}',
+        f'{100 * net / settled:+.1f}%' if settled else "N/A",
+    )
+
+
+def update(results_dir, now):
+    events, latest, tickets = load_history(results_dir / "soccer_history.jsonl")
+    cache_path = results_dir / "soccer_scores.json"
+    scores = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
+    lookups = {}
+    for eid, event in events.items():
+        if eid in scores or timestamp(event["commence_time"]) > now:
+            continue
+        key = (event["sport"], timestamp(event["commence_time"]).astimezone(ET).date())
+        try:
+            if key not in lookups:
+                lookups[key] = scoreboard(event["sport"], event["commence_time"])
+            match = match_event(lookups[key], event)
+            total = final_score(match) if match else None
+            if total is not None:
+                scores[eid] = total
+            elif not match:
+                print(f"[WARN] No unique ESPN match for {event['matchup']}")
+        except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+            print(f"[WARN] ESPN score {event['matchup']}: {exc}")
+    cache_path.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    daily = defaultdict(lambda: {"Straight picks": [], "Published parlays": []})
+    for eid, (_, picks) in latest.items():
+        day = timestamp(events[eid]["commence_time"]).astimezone(ET).date().isoformat()
+        for pick in picks:
+            if pick["decision"] not in ("TOP PRIORITY", "STRONG LEAN"):
+                continue
+            result = grade(pick, scores)
+            net = profit(pick["selected_odds"]) if result == "win" else -1.0 if result == "loss" else 0.0
+            daily[day]["Straight picks"].append((result, net))
+    for issued, ticket in tickets:
+        day = issued.astimezone(ET).date().isoformat()
+        outcomes = [grade(leg, scores) for leg in ticket["legs"]]
+        if "loss" in outcomes:
+            result, net = "loss", -1.0
+        elif "pending" in outcomes:
+            result, net = "pending", 0.0
+        elif all(outcome == "push" for outcome in outcomes):
+            result, net = "push", 0.0
+        else:
+            decimal = 1.0
+            for leg, outcome in zip(ticket["legs"], outcomes):
+                if outcome == "win":
+                    decimal *= 1 + profit(leg["selected_odds"])
+            result, net = "win", decimal - 1
+        daily[day]["Published parlays"].append((result, net))
+
+    all_items = {category: [item for day in daily.values() for item in day[category]]
+                 for category in ("Straight picks", "Published parlays")}
+    lines = ["# Soccer Performance", "", f"As of {now.astimezone(ET):%Y-%m-%d %H:%M ET}. Score source: ESPN.",
+             "", "### Cumulative", "", "| Selection | W-L-P | Win / hit rate | Pending | Units | ROI |",
+             "|---|---:|---:|---:|---:|---:|"]
+    for category, items in all_items.items():
+        lines.append(f"| {category} | {' | '.join(stats(items))} |")
+    lines += ["", "### Daily", "", "| Date (ET) | Selection | W-L-P | Win / hit rate | Pending | Units | ROI |",
+              "|---|---|---:|---:|---:|---:|---:|"]
+    for day in sorted(daily, reverse=True):
+        for category, items in daily[day].items():
+            lines.append(f"| {day} | {category} | {' | '.join(stats(items))} |")
+    lines += ["", "Straight picks use the latest archived pre-kickoff issue per match, including later passes; "
+              "parlay-only legs are not straights. Straight dates are kickoff dates; parlay dates are publication dates. "
+              "Tickets published on the same ET date with identical matches and lines are deduplicated at first publication. "
+              "A loss settles a parlay; pushes remove legs; unresolved tickets are pending.",
+              "", "One unit is risked per recommendation. Win rate excludes pushes and pending; ROI divides net units "
+              "by settled stakes. Scores are regulation only; unmatched, abandoned, and extra-time games remain pending. "
+              "Historical market logs without reliable pre-kickoff timestamps and prior tickets are excluded. "
+              "Recommendations are not verified wagers; combined mixed-book prices are indicative.", ""]
+    (results_dir / "SOCCER_PERFORMANCE.md").write_text("\n".join(lines), encoding="utf-8")

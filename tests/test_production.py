@@ -10,13 +10,21 @@ from scripts import production
 
 
 class ProductionTests(unittest.TestCase):
+    def setUp(self):
+        network = patch.object(production.requests, "get", side_effect=AssertionError("Unexpected network access"))
+        network.start()
+        self.addCleanup(network.stop)
+        lineups = patch.object(production.tactical, "lineup_flags", return_value=["STARTING_XI_UNAVAILABLE"])
+        lineups.start()
+        self.addCleanup(lineups.stop)
+
     def test_verdict_thresholds_and_probability_gates(self):
         cases = [
             (2.5, 3.10, 0.61, -240, "STRONG LEAN"),
             (2.5, 3.35, 0.61, -240, "TOP PRIORITY"),
             (2.5, 3.10, 0.61, -241, "PARLAY LEG"),
-            (2.5, 3.10, 0.61, -750, "PARLAY LEG"),
-            (2.5, 3.10, 0.61, -751, "PASS"),
+            (2.5, 3.10, 0.61, -350, "PARLAY LEG"),
+            (2.5, 3.10, 0.61, -351, "PASS"),
             (2.5, 3.099, 0.61, -110, "PASS"),
             (2.5, 3.10, 0.609, -110, "PASS"),
             (3.5, 3.65, 0.55, -185, "STRONG LEAN"),
@@ -40,17 +48,25 @@ class ProductionTests(unittest.TestCase):
              "model_prob": 0.70 + i / 100, "proj_xg": 3.5, "edge_pct": -1.0, "selected_odds": -200}
             for i in range(6)
         ]
-        picks += [picks[0], {**picks[1], "target_line": "Over 3.5", "selected_odds": 100}]
+        picks += [picks[0], {**picks[1], "target_line": "Over 3.5", "selected_odds": -185}]
         tickets = production.build_parlays(picks)
-        self.assertEqual([len(ticket["legs"]) for ticket in tickets], [6, 5])
-        self.assertEqual([leg["event_id"] for leg in tickets[0]["legs"]], ["5", "4", "3", "2", "1", "0"])
-        self.assertEqual(tickets[0]["combined_odds"], "+1039")
-        self.assertEqual(next(p for p in tickets[1]["legs"] if p["event_id"] == "1")["target_line"], "Over 3.5")
-        self.assertEqual(len({leg["event_id"] for leg in tickets[1]["legs"]}), 5)
+        self.assertEqual([len(ticket["legs"]) for ticket in tickets], [4, 4])
+        self.assertEqual([leg["event_id"] for leg in tickets[0]["legs"]], ["5", "4", "3", "2"])
+        self.assertEqual(tickets[0]["combined_odds"], "+406")
+        self.assertEqual(len({leg["event_id"] for leg in tickets[1]["legs"]}), 4)
+        mixed = production.build_parlays([picks[1], picks[2], picks[3], picks[-1]])[1]
+        self.assertEqual(next(p for p in mixed["legs"] if p["event_id"] == "1")["target_line"], "Over 3.5")
         self.assertEqual(production.build_parlays(picks[:1]), [])
-        self.assertEqual([len(ticket["legs"]) for ticket in production.build_parlays(picks[1:3])], [2])
+        self.assertEqual(production.build_parlays(picks[1:3]), [])
         many = [{**picks[0], "event_id": str(i)} for i in range(20)]
-        self.assertEqual(production.build_parlays(many)[0]["combined_odds"], "+332426")
+        self.assertEqual(len(production.build_parlays(many)[0]["legs"]), 4)
+        prices = [-351, -350, -185, -184, -400]
+        priced = [{**picks[0], "event_id": str(i), "selected_odds": price}
+                  for i, price in enumerate(prices)]
+        self.assertEqual(production.build_parlays(priced), [])
+        priced.append({**picks[0], "event_id": "extra", "selected_odds": -200})
+        self.assertEqual({leg["selected_odds"] for leg in production.build_parlays(priced)[0]["legs"]},
+                         {-350, -200, -185})
 
     def test_main_surfaces_parlay_only_and_straight_separately(self):
         events = [
@@ -77,9 +93,8 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(len([p for p in slate["picks"] if p["decision"] == "PARLAY LEG"]), 4)
             self.assertEqual(len([p for p in slate["picks"] if p["decision"] == "STRONG LEAN"]), 4)
             self.assertTrue(all("ANTI_STALEMATE" in p["flags"] for p in slate["picks"]))
-            self.assertEqual([len(par["legs"]) for par in slate["parlays"]], [4, 4])
+            self.assertEqual([len(par["legs"]) for par in slate["parlays"]], [4])
             self.assertTrue(all(leg["target_line"] == "Over 2.5" for leg in slate["parlays"][0]["legs"]))
-            self.assertTrue(all(leg["target_line"] == "Over 3.5" for leg in slate["parlays"][1]["legs"]))
             readme = (Path(directory) / "README.md").read_text()
             self.assertIn("Parlay-Only", readme)
             self.assertIn("Combined odds: **+284**", readme)
@@ -116,7 +131,7 @@ class ProductionTests(unittest.TestCase):
             table = readme.split("## Qualifying Half-Goal Plays", 1)[1].split("## Parlays", 1)[0]
             rows = [line.split("|") for line in table.splitlines() if line.startswith("| ")][1:]
             self.assertEqual([row[1].strip() for row in rows], ["1", "2", "3", "4", "5", "6"])
-            self.assertEqual([row[4].strip() for row in rows],
+            self.assertEqual([row[4].strip().split(" (")[0] for row in rows],
                              ["FridayEarly @ Home"] * 2 + ["FridayLate @ Home"] * 2 + ["Monday @ Home"] * 2)
             self.assertEqual([row[2].strip() for row in rows],
                              ["Fri 06:00 PM ET"] * 2 + ["Fri 08:00 PM ET"] * 2 + ["Mon 07:00 AM ET"] * 2)
@@ -238,7 +253,7 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(slate["parlays"], [])
             readme = (Path(directory) / "README.md").read_text()
             self.assertIn("Full 96-Hour Match Board", readme)
-            self.assertIn("| FD Line / Fallback | Verdict 2.5 | Verdict 3.5 |", readme)
+            self.assertIn("| FD Line / Fallback | Verdict 2.5 | Verdict 3.5 | Flags |", readme)
             with (Path(directory) / "daily_market_log.csv").open() as handle:
                 self.assertEqual(len(list(csv.DictReader(handle))), 3)
             production.append_market_log(slate["picks"], datetime.now(production.ET))

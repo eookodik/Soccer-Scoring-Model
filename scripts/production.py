@@ -11,6 +11,12 @@ import pytz
 import requests
 from scipy.stats import poisson
 
+try:
+    from . import scorecard, tactical
+except ImportError:
+    import scorecard
+    import tactical
+
 ET = pytz.timezone("America/New_York")
 RESULTS_DIR = Path("results")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -96,8 +102,14 @@ def fetch_sharp_metrics(slug):
         print(f"[WARN] Understat {slug}: {exc}")
         return {}
 
+    try:
+        players = tactical.embedded_json(r.text, "playersData")
+    except (ValueError, KeyError, TypeError) as exc:
+        print(f"[WARN] Understat {slug} player data: {exc}")
+        players = []
+
     out = {}
-    for _, info in raw.items():
+    for team_id, info in raw.items():
         title, hist = info.get("title", ""), info.get("history", [])
         if not title or not hist:
             continue
@@ -132,6 +144,17 @@ def fetch_sharp_metrics(slug):
             except Exception:
                 pass
 
+        try:
+            matches = tactical.recent_matches(r.text, team_id, now)
+        except (ValueError, KeyError, TypeError) as exc:
+            print(f"[WARN] Understat {slug} match data: {exc}")
+            matches = []
+        stars = sorted(
+            (player for player in players
+             if clean_name(player.get("team_title", "")) == clean_name(title)
+             and int(player.get("goals", 0)) >= 3),
+            key=lambda player: (-int(player["goals"]), player["player_name"]),
+        )[:2]
         out[clean_name(title)] = {
             "h_npxg": blend(hm, "npxG", "xG", 1.35),
             "h_npxga": blend(hm, "npxGA", "xGA", 1.15),
@@ -141,6 +164,8 @@ def fetch_sharp_metrics(slug):
             "avg_deep": float(np.mean(all_deep[-8:])) if all_deep else 6.0,
             "avg_ppda": float(np.mean(all_ppda[-8:])) if all_ppda else 11.0,
             "rest_days": rest_days,
+            "recent_matches": matches,
+            "key_attackers": [player["player_name"] for player in stars],
         }
     return out
 
@@ -323,7 +348,7 @@ def evaluate_verdict(line, proj_xg, probability, edge, odds):
     if edge is None or odds is None:
         return "PASS — Odds Unavailable", "PASS"
     if line == 2.5 and proj_xg >= 3.10 and probability >= 0.61:
-        if -750 <= odds < -240:
+        if -350 <= odds < -240:
             return "PARLAY LEG (Over 2.5) — Parlay-Only", "PARLAY LEG"
         if odds >= -240:
             decision = "TOP PRIORITY" if proj_xg >= 3.35 else "STRONG LEAN"
@@ -336,7 +361,7 @@ def evaluate_verdict(line, proj_xg, probability, edge, odds):
 
 def build_parlays(picks):
     candidates = sorted(
-        picks,
+        (pick for pick in picks if -350 <= pick["selected_odds"] <= -185),
         key=lambda pick: (-pick["model_prob"], -pick["proj_xg"], -pick["edge_pct"], pick["event_id"]),
     )
     pure = []
@@ -359,13 +384,16 @@ def build_parlays(picks):
                 seen.add(leg["event_id"])
         return unique
 
-    pure = unique_matches(pure)
-    mixed = unique_matches(mixed_35 + mixed_25)
+    pure = unique_matches(pure)[:4]
+    mixed = sorted(
+        unique_matches(mixed_35 + mixed_25),
+        key=lambda pick: (-pick["model_prob"], -pick["proj_xg"], -pick["edge_pct"], pick["event_id"]),
+    )[:4]
 
     tickets = []
     for label, legs, minimum in (
         ("Pure Over 2.5 Slate Parlay", pure, 3),
-        ("Mixed Over 2.5 + Over 3.5 Best-Value Parlay", mixed, 2),
+        ("Mixed Over 2.5 + Over 3.5 Best-Value Parlay", mixed, 3),
     ):
         if len(legs) < minimum:
             continue
@@ -458,6 +486,7 @@ def main():
             ucl_pool.update(p)
 
     qualifying, full_board, kickoffs = [], [], {}
+    understat = tactical.Understat()
     now_et = datetime.now(ET)
 
     for sport, lbl, _ in LEAGUES:
@@ -495,6 +524,12 @@ def main():
             hs, as_ = find_team(ht, pool), find_team(at, pool)
 
             flags = []
+            event_info = {
+                "event_id": eid, "sport": sport, "home_team": ht, "away_team": at,
+                "matchup": f"{at} @ {ht}", "commence_time": ev["commence_time"],
+            }
+            flags.extend(tactical.lineup_flags(sport, event_info, (hs or {}).get("key_attackers", []),
+                                               (as_ or {}).get("key_attackers", []), now_et))
 
             if hs and as_:
                 if hs["avg_npxg"] < 1.05 and as_["avg_npxg"] < 1.05:
@@ -531,6 +566,16 @@ def main():
                 lh, la = max(0.75, lh - 0.125), max(0.75, la - 0.125)
                 flags.append("UCL_KNOCKOUT_FIRST_LEG")
 
+            home_tactics = understat.team(hs) if hs else None
+            away_tactics = understat.team(as_) if as_ else None
+            tactical_delta = tactical.adjustment(home_tactics, away_tactics)
+            if home_tactics is None or away_tactics is None:
+                flags.append("TACTICAL_DATA_UNAVAILABLE")
+            else:
+                scale = (lh + la + tactical_delta) / (lh + la)
+                lh, la = lh * scale, la * scale
+                proj_xg += tactical_delta
+
             dc_p25, dc_p35 = dixon_coles_half_goals(lh, la)
             sharp_weight = 0.65 if lbl == "UCL" else 0.55
             model_weight = 1.0 - sharp_weight
@@ -557,7 +602,7 @@ def main():
             fd_line = f"{BOOK_NAMES[main_book]} Over {main_point} ({main_over_price:+d})" if main_point is not None else "Odds Unavailable"
 
             row = {
-                "event_id": eid,
+                **event_info,
                 "time_et": c_et.strftime("%a %I:%M %p ET"),
                 "league": lbl,
                 "matchup": f"{at} @ {ht}",
@@ -570,6 +615,9 @@ def main():
                 "main_over_price": main_over_price,
                 "fd_line": fd_line,
                 "proj_xg": round(proj_xg, 2),
+                "tactical_xg_delta": round(tactical_delta, 3),
+                "home_tactical_proxies": home_tactics,
+                "away_tactical_proxies": away_tactics,
                 "p25_pct": round(true_p25 * 100.0, 1),
                 "p35_pct": round(true_p35 * 100.0, 1),
                 "verdict_25": verdict25,
@@ -640,6 +688,7 @@ def main():
 
     md.extend([
         "", "## Parlays (No Duplicate Matches Per Ticket)", "",
+        "Parlays require 3–4 qualifying legs priced from -350 to -185. "
         "Combined odds are indicative products of listed individual prices; "
         "mixed-book prices may not be available on a single ticket.", "",
     ])
@@ -663,21 +712,24 @@ def main():
         "",
         "## Full 96-Hour Match Board",
         "",
-        "| Time (ET) | League | Matchup | Proj xG | P(O2.5) | P(O3.5) | FD Line / Fallback | Verdict 2.5 | Verdict 3.5 |",
-        "|---|---|---|---:|---:|---:|---|---|---|",
+        "| Time (ET) | League | Matchup | Proj xG | P(O2.5) | P(O3.5) | FD Line / Fallback | Verdict 2.5 | Verdict 3.5 | Flags |",
+        "|---|---|---|---:|---:|---:|---|---|---|---|",
     ])
     if full_board:
         for match in full_board:
             md.append(
                 f"| {match['time_et']} | {match['league']} | {match['matchup']} | "
                 f"{match['proj_xg']:.2f} | {match['p25_pct']:.1f}% | {match['p35_pct']:.1f}% | "
-                f"{match['fd_line']} | {match['verdict_25']} | {match['verdict_35']} |"
+                f"{match['fd_line']} | {match['verdict_25']} | {match['verdict_35']} | {', '.join(match['flags']) or '—'} |"
             )
     else:
-        md.append("| — | — | No matches scheduled in the next 96 hours | — | — | — | — | — | — |")
+        md.append("| — | — | No matches scheduled in the next 96 hours | — | — | — | — | — | — | — |")
 
     (RESULTS_DIR / "README.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     append_market_log(qualifying, now_et)
+    scorecard.archive(RESULTS_DIR / "soccer_history.jsonl", datetime.now(timezone.utc).isoformat(),
+                      full_board, qualifying, parlays)
+    scorecard.update(RESULTS_DIR, datetime.now(timezone.utc))
 
 
 if __name__ == "__main__":
