@@ -4,20 +4,23 @@
 
 | Rank | Time (ET) | League | Matchup | Market O2.5 | Market O3.5 | Proj xG | Clearance Call | Edge | Decision |
 |---:|---|---|---|---|---|---:|---|---:|---|
-| 1 | Sun 11:30 AM ET | Bundesliga | TSG Hoffenheim @ Union Berlin (STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE) | FanDuel -220 | FanDuel +116 | 3.20 | **CLEARS 2.5 (STRONG LEAN)** | -1.8% | **STRONG LEAN** |
-| 2 | Sun 11:30 AM ET | EPL | Manchester United @ Arsenal (STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE) | FanDuel -220 | FanDuel +116 | 3.19 | **CLEARS 2.5 (STRONG LEAN)** | -2.0% | **STRONG LEAN** |
-| 3 | Sun 02:45 PM ET | Serie A | Napoli @ Atalanta BC (STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE) | FanDuel -215 | FanDuel +116 | 3.19 | **CLEARS 2.5 (STRONG LEAN)** | -1.5% | **STRONG LEAN** |
-| 4 | Sun 03:00 PM ET | La Liga | Real Madrid @ Deportivo La Coruña (STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE) | FanDuel -320 | FanDuel -122 | 3.47 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -2.6% | **PARLAY LEG** |
+| 1 | Sun 11:30 AM ET | Bundesliga | TSG Hoffenheim @ Union Berlin | FanDuel -220 | FanDuel +116 | 3.20 | **CLEARS 2.5 (STRONG LEAN)** | -1.8% | **STRONG LEAN** |
+| 2 | Sun 11:30 AM ET | EPL | Manchester United @ Arsenal | FanDuel -220 | FanDuel +116 | 3.19 | **CLEARS 2.5 (STRONG LEAN)** | -2.0% | **STRONG LEAN** |
+| 3 | Sun 02:45 PM ET | Serie A | Napoli @ Atalanta BC | FanDuel -215 | FanDuel +116 | 3.19 | **CLEARS 2.5 (STRONG LEAN)** | -1.5% | **STRONG LEAN** |
+| 4 | Sun 03:00 PM ET | La Liga | Real Madrid @ Deportivo La Coruña | FanDuel -320 | FanDuel -122 | 3.47 | **PARLAY LEG (Over 2.5) — Parlay-Only** | -2.6% | **PARLAY LEG** |
 
 ## Parlays (No Duplicate Matches Per Ticket)
 
-Parlays require 3–4 qualifying legs priced from -350 to -185. Combined odds are indicative products of listed individual prices; mixed-book prices may not be available on a single ticket.
+Parlays require 3–8 qualifying legs priced from -360 to -185. Combined odds are indicative products of listed individual prices; mixed-book prices may not be available on a single ticket.
 
-### Pure Over 2.5 Slate Parlay — Combined odds: **+307** | Est. Hit Prob: **17.9%** (fair +458)
-- **[La Liga]** Real Madrid @ Deportivo La Coruña (Sun 03:00 PM ET) — **PARLAY LEG (Over 2.5) — Parlay-Only** | FanDuel -320 | Proj xG: 3.47 | Edge: -2.6% (`PARLAY LEG`)
-- **[Bundesliga]** TSG Hoffenheim @ Union Berlin (Sun 11:30 AM ET) — **CLEARS 2.5 (STRONG LEAN)** | FanDuel -220 | Proj xG: 3.20 | Edge: -1.8% (`STRONG LEAN`)
-- **[Serie A]** Napoli @ Atalanta BC (Sun 02:45 PM ET) — **CLEARS 2.5 (STRONG LEAN)** | FanDuel -215 | Proj xG: 3.19 | Edge: -1.5% (`STRONG LEAN`)
-- **[EPL]** Manchester United @ Arsenal (Sun 11:30 AM ET) — **CLEARS 2.5 (STRONG LEAN)** | FanDuel -220 | Proj xG: 3.19 | Edge: -2.0% (`STRONG LEAN`)
+### Pure Over 2.5 Slate Parlay — Total Legs: **4** | Combined Odds: **+307** | Est. Hit Prob: **17.9%** (fair +458)
+
+| Leg # | Time (ET) | League | Matchup | Pick | Market Price | Proj xG |
+|---:|---|---|---|---|---|---:|
+| 1 | Sun 11:30 AM ET | Bundesliga | TSG Hoffenheim @ Union Berlin | Over 2.5 | FanDuel -220 | 3.20 |
+| 2 | Sun 11:30 AM ET | EPL | Manchester United @ Arsenal | Over 2.5 | FanDuel -220 | 3.19 |
+| 3 | Sun 02:45 PM ET | Serie A | Napoli @ Atalanta BC | Over 2.5 | FanDuel -215 | 3.19 |
+| 4 | Sun 03:00 PM ET | La Liga | Real Madrid @ Deportivo La Coruña | Over 2.5 | FanDuel -320 | 3.47 |
 
 
 ## Full 96-Hour Match Board

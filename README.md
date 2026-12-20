@@ -7,18 +7,19 @@ evaluated against an invented line. Alternate totals are fetched per event.
 
 Over 2.5 requires projected xG of at least 3.10 and probability of at least
 61%. At -240 or better it is a straight (top priority at 3.35 xG); prices
-from -241 to -350 are parlay-only; steeper prices are passed. Over 3.5 is a straight at -185 or better,
-3.65 xG and 55% probability, with top priority at 3.90 xG. Stalemate and
-sharp-under signals remain visible as risk flags, not automatic exclusions.
+from -241 to -360 are parlay-only; steeper prices are passed. Over 3.5 is a
+straight at -185 or better, 3.65 xG and 55% probability, with top priority at
+3.90 xG. Stalemate and sharp-under signals remain visible as risk flags, not
+automatic exclusions.
 
-The pure Over 2.5 parlay uses the top three or four qualifying matches. The
-mixed parlay uses qualifying Over 2.5 selections with at
-least 68% probability and qualifying Over 3.5 selections with at least 3.75
-xG, when at least three matches qualify. Both require leg prices from -350
-through -185, inclusive, and cap tickets at four distinct matches. The mixed
-parlay uses Over 3.5 when both lines from the same match qualify. Combined odds
-multiply listed prices; mixed-book prices are indicative and may not be
-available on a single ticket.
+The pure Over 2.5 parlay uses the top three to eight qualifying matches by
+projected xG, without adding passes as fillers. The mixed parlay uses qualifying
+Over 2.5 selections with at least 68% probability and qualifying Over 3.5
+selections with at least 3.75 xG, when at least three matches qualify. Both
+require leg prices from -360 through -185, inclusive, and cap tickets at eight
+distinct matches. The mixed parlay uses Over 3.5 when both lines from the same
+match qualify. Combined odds multiply listed prices; mixed-book prices are
+indicative and may not be available on a single ticket.
 
 ## Tactical and lineup checks
 

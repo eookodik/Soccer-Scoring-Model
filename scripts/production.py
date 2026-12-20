@@ -348,7 +348,7 @@ def evaluate_verdict(line, proj_xg, probability, edge, odds):
     if edge is None or odds is None:
         return "PASS — Odds Unavailable", "PASS"
     if line == 2.5 and proj_xg >= 3.10 and probability >= 0.61:
-        if -350 <= odds < -240:
+        if -360 <= odds < -240:
             return "PARLAY LEG (Over 2.5) — Parlay-Only", "PARLAY LEG"
         if odds >= -240:
             decision = "TOP PRIORITY" if proj_xg >= 3.35 else "STRONG LEAN"
@@ -360,9 +360,14 @@ def evaluate_verdict(line, proj_xg, probability, edge, odds):
 
 
 def build_parlays(picks):
+    def rank(pick):
+        return (-pick["proj_xg"], -pick["model_prob"], -pick["edge_pct"], pick["event_id"])
+
     candidates = sorted(
-        (pick for pick in picks if -350 <= pick["selected_odds"] <= -185),
-        key=lambda pick: (-pick["model_prob"], -pick["proj_xg"], -pick["edge_pct"], pick["event_id"]),
+        (pick for pick in picks
+         if pick["decision"] in ("TOP PRIORITY", "STRONG LEAN", "PARLAY LEG")
+         and -360 <= pick["selected_odds"] <= -185),
+        key=rank,
     )
     pure = []
     mixed_25 = []
@@ -384,11 +389,8 @@ def build_parlays(picks):
                 seen.add(leg["event_id"])
         return unique
 
-    pure = unique_matches(pure)[:4]
-    mixed = sorted(
-        unique_matches(mixed_35 + mixed_25),
-        key=lambda pick: (-pick["model_prob"], -pick["proj_xg"], -pick["edge_pct"], pick["event_id"]),
-    )[:4]
+    pure = unique_matches(pure)[:8]
+    mixed = sorted(unique_matches(mixed_35 + mixed_25), key=rank)[:8]
 
     tickets = []
     for label, legs, minimum in (
@@ -677,9 +679,8 @@ def main():
             "|---:|---|---|---|---|---|---:|---|---:|---|",
         ])
         for i, p in enumerate(sorted(qualifying, key=lambda pick: kickoffs[pick["event_id"]]), 1):
-            fs = f" ({', '.join(p['flags'])})" if p["flags"] else ""
             md.append(
-                f"| {i} | {p['time_et']} | {p['league']} | {p['matchup']}{fs} | "
+                f"| {i} | {p['time_et']} | {p['league']} | {p['matchup']} | "
                 f"{p['fd_o25']} | {p['fd_o35']} | {p['proj_xg']:.2f} | "
                 f"**{p['verdict']}** | {p['edge_pct']:+.1f}% | **{p['decision']}** |"
             )
@@ -688,21 +689,27 @@ def main():
 
     md.extend([
         "", "## Parlays (No Duplicate Matches Per Ticket)", "",
-        "Parlays require 3–4 qualifying legs priced from -350 to -185. "
+        "Parlays require 3–8 qualifying legs priced from -360 to -185. "
         "Combined odds are indicative products of listed individual prices; "
         "mixed-book prices may not be available on a single ticket.", "",
     ])
     if parlays:
         for par in parlays:
             md.append(
-                f"### {par['ticket']} — Combined odds: **{par['combined_odds']}** | "
+                f"### {par['ticket']} — Total Legs: **{len(par['legs'])}** | "
+                f"Combined Odds: **{par['combined_odds']}** | "
                 f"Est. Hit Prob: **{par['combined_prob']}%** (fair {par['fair_odds']})"
             )
-            for lg in par["legs"]:
+            md.extend([
+                "",
+                "| Leg # | Time (ET) | League | Matchup | Pick | Market Price | Proj xG |",
+                "|---:|---|---|---|---|---|---:|",
+            ])
+            for i, lg in enumerate(sorted(par["legs"], key=lambda leg: kickoffs[leg["event_id"]]), 1):
                 md.append(
-                    f"- **[{lg['league']}]** {lg['matchup']} ({lg['time_et']}) — "
-                    f"**{lg['verdict']}** | {lg['retail_book']} {lg['selected_odds']:+d} | "
-                    f"Proj xG: {lg['proj_xg']:.2f} | Edge: {lg['edge_pct']:+.1f}% (`{lg['decision']}`)"
+                    f"| {i} | {lg['time_et']} | {lg['league']} | {lg['matchup']} | "
+                    f"{lg['target_line']} | {lg['retail_book']} {lg['selected_odds']:+d} | "
+                    f"{lg['proj_xg']:.2f} |"
                 )
             md.append("")
     else:
