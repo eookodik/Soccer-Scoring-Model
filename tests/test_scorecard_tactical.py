@@ -92,7 +92,7 @@ class TacticalTests(unittest.TestCase):
             self.assertEqual(tactical.lineup_flags("soccer_epl", fixture, [], [], now),
                              ["STARTING_XI_UNAVAILABLE"])
 
-    def test_projection_applies_bounded_tactics_and_archives(self):
+    def test_projection_uses_goal_rates_and_archives(self):
         kickoff = datetime.now(timezone.utc) + timedelta(days=1)
         fixture = {"id": "future", "home_team": "Home", "away_team": "Away",
                    "commence_time": kickoff.isoformat(),
@@ -100,9 +100,10 @@ class TacticalTests(unittest.TestCase):
                        {"name": "Over", "point": 2.5, "price": -200},
                        {"name": "Under", "point": 2.5, "price": 170},
                    ]}]}]}
-        team_stats = {"h_npxg": 1.8, "a_npxg": 1.8, "h_npxga": 1.8, "a_npxga": 1.8,
-                      "avg_npxg": 1.5, "avg_ppda": 11, "avg_deep": 6, "rest_days": 7}
-        proxy = {"big_chances": 100, "box_shots": 100, "first_half_rate": 1, "matches": 5}
+        team_stats = {"home_goals_for": 1.8, "away_goals_for": 1.8,
+                      "home_goals_against": 1.8, "away_goals_against": 1.8,
+                      "recent_goals_for": 1.8, "recent_goals_against": 1.8,
+                      "season_goals_for": 1.8, "season_goals_against": 1.8}
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(production, "RESULTS_DIR", Path(directory)), \
                 patch.object(production, "LEAGUES", [("soccer_epl", "EPL", "EPL")]), \
@@ -110,14 +111,13 @@ class TacticalTests(unittest.TestCase):
                 patch.object(production, "fetch_sharp_metrics", return_value={"home": team_stats, "away": team_stats}), \
                 patch.object(production, "get_events", return_value=[fixture]), \
                 patch.object(production, "get_alternates", return_value=[]), \
-                patch.object(tactical.Understat, "team", return_value=proxy), \
                 patch.object(tactical, "lineup_flags", return_value=["STARTING_XI_UNAVAILABLE"]), \
                 patch.object(production, "dixon_coles_half_goals", return_value=(0.7, 0.4)) as poisson:
             production.main()
             board = json.loads((Path(directory) / "soccer_slate.json").read_text())["full_board"][0]
-            self.assertAlmostEqual(board["proj_xg"], 4.07)
-            self.assertAlmostEqual(board["tactical_xg_delta"], 0.25)
-            self.assertAlmostEqual(sum(poisson.call_args.args), 4.07)
+            self.assertAlmostEqual(board["proj_xg"], 3.6)
+            self.assertAlmostEqual(sum(poisson.call_args.args), 3.6)
+            self.assertNotIn("TACTICAL_DATA_UNAVAILABLE", board["flags"])
             self.assertIn("STARTING_XI_UNAVAILABLE", board["flags"])
             events, latest, _ = scorecard.load_history(Path(directory) / "soccer_history.jsonl")
             self.assertIn("future", events)

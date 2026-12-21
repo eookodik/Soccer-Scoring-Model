@@ -9,6 +9,16 @@ from unittest.mock import Mock, patch
 from scripts import production
 
 
+def team_stats(rate=1.8, season_for=None):
+    return {
+        "home_goals_for": rate, "home_goals_against": rate,
+        "away_goals_for": rate, "away_goals_against": rate,
+        "recent_goals_for": rate, "recent_goals_against": rate,
+        "season_goals_for": rate if season_for is None else season_for,
+        "season_goals_against": rate,
+    }
+
+
 class ProductionTests(unittest.TestCase):
     def setUp(self):
         network = patch.object(production.requests, "get", side_effect=AssertionError("Unexpected network access"))
@@ -18,6 +28,125 @@ class ProductionTests(unittest.TestCase):
         lineups.start()
         self.addCleanup(lineups.stop)
 
+    def test_espn_standings_and_completed_scoreboard_histories(self):
+        now = datetime(2026, 8, 20, tzinfo=timezone.utc)
+
+        class FixedDatetime(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return now
+
+        def entry(team_id, name, gf, ga):
+            return {"team": {"id": team_id, "displayName": name}, "stats": [
+                {"name": key, "value": value} for key, value in
+                (("pointsFor", gf), ("gamesPlayed", 7), ("pointsAgainst", ga))
+            ]}
+
+        standings = {"children": [{"standings": {"entries": [
+            entry("1", "Home FC", 21, 7), entry("2", "Away FC", 7, 21),
+        ]}}]}
+        games = []
+        for i in range(1, 8):
+            home_id, away_id = ("1", "2") if i % 2 else ("2", "1")
+            home_goals, away_goals = (i, 1) if i % 2 else (1, i)
+            games.append({"id": str(i), "date": f"2026-08-{i:02}T12:00:00Z",
+                          "competitions": [{
+                              "status": {"period": 2, "type": {"completed": True, "description": "Final"}},
+                              "competitors": [
+                                  {"homeAway": "home", "team": {"id": home_id}, "score": str(home_goals)},
+                                  {"homeAway": "away", "team": {"id": away_id}, "score": str(away_goals)},
+                              ],
+                          }]})
+        incomplete = {**games[0], "id": "future", "date": "2026-08-19T12:00:00Z",
+                      "competitions": [{**games[0]["competitions"][0],
+                                        "status": {"type": {"completed": False}}}]}
+        table_response, scores_response = Mock(), Mock()
+        table_response.json.return_value = standings
+        scores_response.json.return_value = {"events": games + [games[0], incomplete]}
+        for slug in ("eng.1", "esp.1", "ger.1", "ita.1", "uefa.champions"):
+            with self.subTest(slug=slug), patch.object(production, "datetime", FixedDatetime), \
+                    patch.object(production.requests, "get", side_effect=[table_response, scores_response]) as get:
+                pool = production.fetch_sharp_metrics(slug)
+            team = production.find_team("Home", pool)
+            self.assertEqual(team["season_goals_for"], 3)
+            self.assertEqual(team["season_goals_against"], 1)
+            self.assertEqual(team["home_goals_for"], 4)
+            self.assertEqual(team["away_goals_for"], 4)
+            self.assertEqual(team["recent_goals_for"], 4.5)
+            self.assertEqual(team["recent_goals_against"], 1)
+            self.assertIn(f"/soccer/{slug}/standings", get.call_args_list[0].args[0])
+            self.assertIn(f"/soccer/{slug}/scoreboard", get.call_args_list[1].args[0])
+            self.assertEqual(get.call_args_list[1].kwargs["params"]["dates"], "20260801-20260820")
+
+        scores_response.json.return_value = {"events": games[:5]}
+        with patch.object(production, "datetime", FixedDatetime), \
+                patch.object(production.requests, "get", side_effect=[table_response, scores_response]):
+            self.assertEqual(production.fetch_sharp_metrics("eng.1"), {})
+
+    def test_missing_and_failed_espn_data_is_not_fabricated(self):
+        with patch.object(production.requests, "get", side_effect=production.requests.Timeout("offline")):
+            self.assertEqual(production.fetch_sharp_metrics("eng.1"), {})
+        self.assertIsNone(production.find_team("United", {
+            "manchesterunited": team_stats(), "newcastleunited": team_stats()
+        }))
+
+        fixture = {"id": "missing", "home_team": "Home", "away_team": "Away",
+                   "commence_time": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat(),
+                   "bookmakers": [{"key": "fanduel", "markets": [{"key": "totals", "outcomes": [
+                       {"name": "Over", "point": 2.5, "price": -110},
+                       {"name": "Under", "point": 2.5, "price": -110},
+                   ]}]}]}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(production, "RESULTS_DIR", Path(directory)), \
+                patch.object(production, "LEAGUES", [("sport", "League", "eng.1")]), \
+                patch.dict(production.os.environ, {"ODDS_API_KEY": "test"}), \
+                patch.object(production, "fetch_sharp_metrics", return_value={"home": team_stats()}), \
+                patch.object(production, "get_events", return_value=[fixture]), \
+                patch.object(production, "get_alternates", return_value=[]), \
+                patch.object(production.scorecard, "update"):
+            production.main()
+            board = json.loads((Path(directory) / "soccer_slate.json").read_text())["full_board"][0]
+            self.assertIsNone(board["proj_xg"])
+            self.assertIsNone(board["p25_pct"])
+            self.assertIsNone(board["edge_25_pct"])
+            self.assertEqual(board["verdict_25"], "PASS — Tactical Data Unavailable")
+            self.assertIn("TACTICAL_DATA_UNAVAILABLE", board["flags"])
+            self.assertIn("Unavailable", (Path(directory) / "README.md").read_text())
+
+    def test_rates_and_probabilities_ignore_retail_and_sharp_prices(self):
+        fixture = {"id": "event", "home_team": "Home", "away_team": "Away",
+                   "commence_time": (datetime.now(timezone.utc) + timedelta(days=1)).isoformat(),
+                   "bookmakers": []}
+        home, away = team_stats(), team_stats()
+        home.update(home_goals_for=2, home_goals_against=1, recent_goals_for=3, recent_goals_against=2)
+        away.update(away_goals_for=2, away_goals_against=3, recent_goals_for=1, recent_goals_against=1)
+
+        def books(price):
+            return [{"key": key, "markets": [{"key": "totals", "outcomes": [
+                {"name": "Over", "point": 2.5, "price": price},
+                {"name": "Under", "point": 2.5, "price": -price},
+            ]}]} for key in ("fanduel", "pinnacle")]
+
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(production, "RESULTS_DIR", Path(directory)), \
+                patch.object(production, "LEAGUES", [("sport", "League", "eng.1")]), \
+                patch.dict(production.os.environ, {"ODDS_API_KEY": "test"}), \
+                patch.object(production, "fetch_sharp_metrics", return_value={"home": home, "away": away}), \
+                patch.object(production, "get_events", return_value=[fixture]), \
+                patch.object(production, "get_alternates", side_effect=[books(-110), books(-220)]), \
+                patch.object(production.scorecard, "update"):
+            production.main()
+            first = json.loads((Path(directory) / "soccer_slate.json").read_text())["full_board"][0]
+            production.main()
+            second = json.loads((Path(directory) / "soccer_slate.json").read_text())["full_board"][0]
+            self.assertEqual(first["proj_xg"], 3.8)
+            self.assertEqual([first[key] for key in ("proj_xg", "p25_pct", "p35_pct")],
+                             [second[key] for key in ("proj_xg", "p25_pct", "p35_pct")])
+            self.assertNotEqual(first["edge_25_pct"], second["edge_25_pct"])
+            self.assertIn("STARTING_XI_UNAVAILABLE", first["flags"])
+            self.assertIn("CLEARS 2.5", first["verdict_25"])
+            self.assertIn("CLEARS 3.5", first["verdict_35"])
+
     def test_verdict_thresholds_and_probability_gates(self):
         cases = [
             (2.5, 3.10, 0.61, -240, "STRONG LEAN"),
@@ -25,13 +154,15 @@ class ProductionTests(unittest.TestCase):
             (2.5, 3.10, 0.61, -241, "PARLAY LEG"),
             (2.5, 3.10, 0.61, -360, "PARLAY LEG"),
             (2.5, 3.10, 0.61, -361, "PASS"),
-            (2.5, 3.099, 0.61, -110, "PASS"),
-            (2.5, 3.10, 0.609, -110, "PASS"),
+            (2.5, 2.949, 0.61, -110, "PASS"),
+            (2.5, 2.95, 0.599, -110, "PASS"),
+            (2.5, 2.95, 0.60, -110, "STRONG LEAN"),
             (3.5, 3.65, 0.55, -185, "STRONG LEAN"),
             (3.5, 3.90, 0.55, -185, "TOP PRIORITY"),
             (3.5, 3.90, 0.55, -186, "PASS"),
-            (3.5, 3.649, 0.55, 100, "PASS"),
-            (3.5, 3.65, 0.549, 100, "PASS"),
+            (3.5, 3.399, 0.55, 100, "PASS"),
+            (3.5, 3.40, 0.499, 100, "PASS"),
+            (3.5, 3.40, 0.50, 100, "STRONG LEAN"),
         ]
         for line, xg, probability, odds, expected in cases:
             with self.subTest(line=line, xg=xg, probability=probability, odds=odds):
@@ -39,7 +170,7 @@ class ProductionTests(unittest.TestCase):
                 self.assertEqual(decision, expected)
                 if expected == "PARLAY LEG":
                     self.assertIn("Parlay-Only", verdict)
-        self.assertEqual(production.evaluate_verdict(2.5, 4, 0.8, None, None), ("PASS — Odds Unavailable", "PASS"))
+        self.assertEqual(production.evaluate_verdict(2.5, 4, 0.8, None, None), ("CLEARS 2.5 — Odds Unavailable", "PASS"))
 
     def test_parlays_include_straights_and_prefer_35_for_same_match(self):
         picks = [
@@ -94,8 +225,7 @@ class ProductionTests(unittest.TestCase):
              ]}]}]}
             for i in range(4)
         ]
-        stats = {"h_npxg": 1.8, "a_npxg": 1.8, "h_npxga": 1.8, "a_npxga": 1.8,
-                 "avg_npxg": 0.95, "avg_ppda": 11, "avg_deep": 6, "rest_days": 7}
+        stats = team_stats(1.8, 0.95)
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(production, "RESULTS_DIR", Path(directory)), \
                 patch.object(production, "LEAGUES", [("sport", "League", "slug")]), \
@@ -131,8 +261,7 @@ class ProductionTests(unittest.TestCase):
                     {"name": "Over", "point": 3.5, "price": -150},
                 ]}]}],
             })
-        stats = {"h_npxg": 1.8, "a_npxg": 1.8, "h_npxga": 1.8, "a_npxga": 1.8,
-                 "avg_npxg": 1.5, "avg_ppda": 11, "avg_deep": 6, "rest_days": 7}
+        stats = team_stats()
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(production, "RESULTS_DIR", Path(directory)), \
                 patch.object(production, "LEAGUES", [("sport", "League", "slug")]), \
@@ -246,10 +375,7 @@ class ProductionTests(unittest.TestCase):
             ]}],
         }
         no_odds = {**event, "id": "no_odds", "bookmakers": []}
-        stats = {
-            "h_npxg": 1.72, "a_npxg": 1.72, "h_npxga": 1.72, "a_npxga": 1.72,
-            "avg_npxg": 1.5, "avg_ppda": 11, "avg_deep": 6, "rest_days": 7,
-        }
+        stats = team_stats(1.72)
         alt = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
             {"name": "Over", "point": 2.5, "price": -110},
             {"name": "Under", "point": 2.5, "price": -110},
@@ -274,9 +400,9 @@ class ProductionTests(unittest.TestCase):
             self.assertIn("STRONG LEAN", board["both"]["verdict_35"])
             self.assertEqual(board["missing"]["fd_line"], "DraftKings Over 2.5 (+100)")
             self.assertIn("CLEARS 2.5", board["missing"]["verdict_25"])
-            self.assertEqual(board["missing"]["verdict_35"], "PASS — Odds Unavailable")
-            self.assertEqual(board["no_odds"]["verdict_25"], "PASS — Odds Unavailable")
-            self.assertEqual(board["no_odds"]["verdict_35"], "PASS — Odds Unavailable")
+            self.assertEqual(board["missing"]["verdict_35"], "CLEARS 3.5 — Odds Unavailable")
+            self.assertEqual(board["no_odds"]["verdict_25"], "CLEARS 2.5 — Odds Unavailable")
+            self.assertEqual(board["no_odds"]["verdict_35"], "CLEARS 3.5 — Odds Unavailable")
             self.assertEqual(board["no_odds"]["fd_line"], "Odds Unavailable")
             self.assertEqual(next(p for p in slate["picks"] if p["event_id"] == "missing")["retail_book"], "DraftKings")
             self.assertEqual({pick["target_line"] for pick in slate["picks"]}, {"Over 2.5", "Over 3.5"})
