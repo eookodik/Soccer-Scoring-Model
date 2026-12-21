@@ -1,4 +1,4 @@
-# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-21 02:41 PM ET
+# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-21 04:23 PM ET
 
 ## Qualifying Half-Goal Plays (Including Parlay-Only Legs)
 
@@ -14,5 +14,4 @@ Parlays require 3–8 qualifying legs priced from -360 to -185. Combined odds ar
 
 | Time (ET) | League | Matchup | Proj xG | P(O2.5) | P(O3.5) | FD Line / Fallback | Verdict 2.5 | Verdict 3.5 | Flags |
 |---|---|---|---:|---:|---:|---|---|---|---|
-| Mon 03:00 PM ET | EPL | Aston Villa @ Chelsea | 3.02 | 59.2% | 37.6% | FanDuel Over 2.5 (-178) | PASS (-2.0%) | PASS (-1.7%) | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
-| Mon 03:00 PM ET | La Liga | Real Betis @ Athletic Bilbao | 3.02 | 59.3% | 37.6% | FanDuel Over 3.5 (+140) | PASS (-1.7%) | PASS (-2.2%) | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
+| — | — | No matches scheduled in the next 96 hours | — | — | — | — | — | — | — |
