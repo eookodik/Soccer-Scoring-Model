@@ -2,6 +2,8 @@ import csv
 import json
 import os
 import re
+import unicodedata
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -22,11 +24,11 @@ RESULTS_DIR = Path("results")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 LEAGUES = [
-    ("soccer_uefa_champs_league", "UCL", None),
-    ("soccer_epl", "EPL", "EPL"),
-    ("soccer_spain_la_liga", "La Liga", "La_liga"),
-    ("soccer_germany_bundesliga", "Bundesliga", "Bundesliga"),
-    ("soccer_italy_serie_a", "Serie A", "Serie_A"),
+    ("soccer_uefa_champs_league", "UCL", "uefa.champions"),
+    ("soccer_epl", "EPL", "eng.1"),
+    ("soccer_spain_la_liga", "La Liga", "esp.1"),
+    ("soccer_germany_bundesliga", "Bundesliga", "ger.1"),
+    ("soccer_italy_serie_a", "Serie A", "ita.1"),
 ]
 
 RETAIL_BOOKS = ["fanduel", "draftkings", "betmgm", "pinnacle"]
@@ -79,103 +81,114 @@ def american_odds(prob):
     return f"+{round(((1.0 - prob) / prob) * 100)}"
 
 def clean_name(name):
-    s = name.lower().strip()
+    s = unicodedata.normalize("NFKD", name.casefold())
+    s = "".join(c for c in s if not unicodedata.combining(c))
     for t in ["fc", "cf", "afc", "sc", "ac", "as", "ssc", "vfl", "vfb", "rb", "1.", "de", "real", "club"]:
         s = re.sub(rf"\b{re.escape(t)}\b", "", s)
-    return re.sub(r"[^a-z0-9]", "", s)
+    key = re.sub(r"[^a-z0-9]", "", s)
+    return {
+        "intermilan": "internazionale",
+        "parissaintgermain": "psg",
+        "wolverhamptonwanderers": "wolves",
+        "manchesterunited": "manunited",
+        "manchestercity": "mancity",
+        "bayernmunich": "bayernmunchen",
+    }.get(key, key)
 
 def fetch_sharp_metrics(slug):
-    if not slug:
-        return {}
+    """Combine ESPN's season table with completed league scores."""
     now = datetime.now(timezone.utc)
-    yr = now.year if now.month >= 8 else now.year - 1
-    base = "https://" + "understat" + ".com"
-    url = f"{base}/league/{slug}/{yr}"
+    season = now.year if now.month >= 8 else now.year - 1
+    base = "https://site.api.espn.com/apis"
     try:
-        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25)
-        r.raise_for_status()
-        m = re.search(r"teamsData\s*=\s*JSON\.parse\('([^']+)'\)", r.text)
-        if not m:
-            return {}
-        raw = json.loads(m.group(1).encode("utf-8").decode("unicode_escape"))
-    except Exception as exc:
-        print(f"[WARN] Understat {slug}: {exc}")
+        response = requests.get(f"{base}/v2/sports/soccer/{slug}/standings",
+                                params={"season": season}, timeout=25)
+        response.raise_for_status()
+        table = response.json()
+        entries = []
+
+        def collect(node):
+            entries.extend(node.get("standings", {}).get("entries", []))
+            for child in node.get("children", []):
+                collect(child)
+
+        collect(table)
+        histories = defaultdict(list)
+        seen = set()
+        start = datetime(season, 8, 1, tzinfo=timezone.utc)
+        while start <= now:
+            end = min(start + timedelta(days=30), now)
+            response = requests.get(
+                f"{base}/site/v2/sports/soccer/{slug}/scoreboard",
+                params={"dates": f"{start:%Y%m%d}-{end:%Y%m%d}", "limit": 1000}, timeout=25)
+            response.raise_for_status()
+            for event in response.json()["events"]:
+                if event["id"] in seen:
+                    continue
+                seen.add(event["id"])
+                when = scorecard.timestamp(event["date"])
+                competition = event["competitions"][0]
+                if when >= now or scorecard.final_score(event) is None:
+                    continue
+                sides = {c["homeAway"]: c for c in competition["competitors"]}
+                home, away = sides["home"], sides["away"]
+                hg, ag = int(home["score"]), int(away["score"])
+                histories[str(home["team"]["id"])].append((when, "home", hg, ag))
+                histories[str(away["team"]["id"])].append((when, "away", ag, hg))
+            start = end + timedelta(days=1)
+    except (requests.RequestException, ValueError, KeyError, TypeError, IndexError) as exc:
+        print(f"[WARN] ESPN {slug} tactical data: {exc}")
         return {}
 
-    try:
-        players = tactical.embedded_json(r.text, "playersData")
-    except (ValueError, KeyError, TypeError) as exc:
-        print(f"[WARN] Understat {slug} player data: {exc}")
-        players = []
-
-    out = {}
-    for team_id, info in raw.items():
-        title, hist = info.get("title", ""), info.get("history", [])
-        if not title or not hist:
-            continue
-        hm = [x for x in hist if x.get("h_a") == "h"]
-        am = [x for x in hist if x.get("h_a") == "a"]
-
-        def blend(rows, key, alt_key, default=1.25):
-            if not rows:
-                return default
-            vals = [float(x.get(key, x.get(alt_key, default))) for x in rows]
-            rec = vals[-6:]
-            w = np.exp(np.linspace(-1.0, 0.0, len(rec)))
-            w /= w.sum()
-            return 0.60 * float(np.mean(vals)) + 0.40 * float(np.dot(rec, w))
-
-        def ppda_val(row):
-            p = row.get("ppda", {})
-            if isinstance(p, dict) and float(p.get("def", 0)) > 0:
-                return float(p.get("att", 10.0)) / float(p.get("def", 1.0))
-            return 11.0
-
-        all_npxg = [float(x.get("npxG", x.get("xG", 1.25))) for x in hist]
-        all_deep = [float(x.get("deep", 6.0)) for x in hist]
-        all_ppda = [ppda_val(x) for x in hist]
-
-        rest_days = 7.0
-        last_dt_str = hist[-1].get("date", "")
-        if last_dt_str:
-            try:
-                last_dt = datetime.strptime(last_dt_str[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-                rest_days = max(2.0, (now - last_dt).total_seconds() / 86400.0)
-            except Exception:
-                pass
-
+    out, ambiguous = {}, set()
+    for entry in entries:
+        team = entry.get("team", {})
+        stats = {s.get("name"): s.get("value") for s in entry.get("stats", [])}
         try:
-            matches = tactical.recent_matches(r.text, team_id, now)
-        except (ValueError, KeyError, TypeError) as exc:
-            print(f"[WARN] Understat {slug} match data: {exc}")
-            matches = []
-        stars = sorted(
-            (player for player in players
-             if clean_name(player.get("team_title", "")) == clean_name(title)
-             and int(player.get("goals", 0)) >= 3),
-            key=lambda player: (-int(player["goals"]), player["player_name"]),
-        )[:2]
-        out[clean_name(title)] = {
-            "h_npxg": blend(hm, "npxG", "xG", 1.35),
-            "h_npxga": blend(hm, "npxGA", "xGA", 1.15),
-            "a_npxg": blend(am, "npxG", "xG", 1.10),
-            "a_npxga": blend(am, "npxGA", "xGA", 1.35),
-            "avg_npxg": float(np.mean(all_npxg)) if all_npxg else 1.25,
-            "avg_deep": float(np.mean(all_deep[-8:])) if all_deep else 6.0,
-            "avg_ppda": float(np.mean(all_ppda[-8:])) if all_ppda else 11.0,
-            "rest_days": rest_days,
-            "recent_matches": matches,
-            "key_attackers": [player["player_name"] for player in stars],
-        }
+            played = int(stats["gamesPlayed"])
+            gf, ga = float(stats["pointsFor"]), float(stats["pointsAgainst"])
+            matches = sorted(histories[str(team["id"])], reverse=True)
+            if played <= 0 or len(matches) < played:
+                print(f"[WARN] ESPN {slug} incomplete match history for {team.get('displayName', team.get('id', '?'))}")
+                continue
+            recent = matches[:6]
+            season_for, season_against = gf / played, ga / played
+
+            def venue_rate(venue, index, overall):
+                rows = [match[index] for match in matches if match[1] == venue]
+                return sum(rows) / len(rows) if rows else overall
+
+            recent_for = sum(m[2] for m in recent) / len(recent)
+            recent_against = sum(m[3] for m in recent) / len(recent)
+            data = {
+                "season_goals_for": season_for, "season_goals_against": season_against,
+                "recent_goals_for": recent_for, "recent_goals_against": recent_against,
+                "home_goals_for": venue_rate("home", 2, season_for),
+                "home_goals_against": venue_rate("home", 3, season_against),
+                "away_goals_for": venue_rate("away", 2, season_for),
+                "away_goals_against": venue_rate("away", 3, season_against),
+            }
+            for field in ("displayName", "shortDisplayName", "name"):
+                if team.get(field):
+                    key = clean_name(team[field])
+                    if key in ambiguous:
+                        continue
+                    if key in out and out[key] is not data:
+                        del out[key]
+                        ambiguous.add(key)
+                    elif key:
+                        out[key] = data
+        except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
+            print(f"[WARN] ESPN {slug} invalid standings entry: {exc}")
     return out
 
 def find_team(name, pool):
     n = clean_name(name)
     if n in pool:
         return pool[n]
-    for k, v in pool.items():
-        if n and (n in k or k in n):
-            return v
+    matches = {id(v): v for k, v in pool.items() if n and k and (n in k or k in n)}
+    if len(matches) == 1:
+        return next(iter(matches.values()))
     return None
 
 def dixon_coles_half_goals(lh, la, rho=-0.11):
@@ -198,18 +211,6 @@ def dixon_coles_half_goals(lh, la, rho=-0.11):
     p2 = mat[2, 0] + mat[1, 1] + mat[0, 2]
     p3 = mat[3, 0] + mat[2, 1] + mat[1, 2] + mat[0, 3]
     return float(1.0 - (p0 + p1 + p2)), float(1.0 - (p0 + p1 + p2 + p3))
-
-
-def total_xg_from_over25(probability):
-    probability = max(0.001, min(0.999, probability))
-    low, high = 0.1, 8.0
-    for _ in range(60):
-        middle = (low + high) / 2.0
-        if 1.0 - poisson.cdf(2, middle) < probability:
-            low = middle
-        else:
-            high = middle
-    return (low + high) / 2.0
 
 
 def is_ucl_knockout_first_leg(event, commence_et):
@@ -345,18 +346,24 @@ def extract_main_total(book):
 
 
 def evaluate_verdict(line, proj_xg, probability, edge, odds):
+    if proj_xg is None or probability is None:
+        return "PASS — Tactical Data Unavailable", "PASS"
+    clears = ((line == 2.5 and proj_xg >= 2.95 and probability >= 0.60)
+              or (line == 3.5 and proj_xg >= 3.40 and probability >= 0.50))
+    if not clears:
+        return (f"PASS ({edge:+.1f}%)" if edge is not None else "PASS — Odds Unavailable"), "PASS"
     if edge is None or odds is None:
-        return "PASS — Odds Unavailable", "PASS"
-    if line == 2.5 and proj_xg >= 3.10 and probability >= 0.61:
+        return f"CLEARS {line:.1f} — Odds Unavailable", "PASS"
+    if line == 2.5:
         if -360 <= odds < -240:
-            return "PARLAY LEG (Over 2.5) — Parlay-Only", "PARLAY LEG"
+            return "CLEARS 2.5 (PARLAY LEG — Parlay-Only)", "PARLAY LEG"
         if odds >= -240:
             decision = "TOP PRIORITY" if proj_xg >= 3.35 else "STRONG LEAN"
             return f"CLEARS 2.5 ({decision})", decision
-    if line == 3.5 and proj_xg >= 3.65 and probability >= 0.55 and odds >= -185:
+    if line == 3.5 and odds >= -185:
         decision = "TOP PRIORITY" if proj_xg >= 3.90 else "STRONG LEAN"
         return f"CLEARS 3.5 ({decision})", decision
-    return f"PASS ({edge:+.1f}%)", "PASS"
+    return f"CLEARS {line:.1f} — PASS (Price)", "PASS"
 
 
 def build_parlays(picks):
@@ -480,15 +487,12 @@ def main():
     if not api_key:
         raise RuntimeError("Missing ODDS_API_KEY secret")
 
-    pools, ucl_pool = {}, {}
+    pools = {}
     for _, lbl, slug in LEAGUES:
         if slug:
-            p = fetch_sharp_metrics(slug)
-            pools[lbl] = p
-            ucl_pool.update(p)
+            pools[lbl] = fetch_sharp_metrics(slug)
 
     qualifying, full_board, kickoffs = [], [], {}
-    understat = tactical.Understat()
     now_et = datetime.now(ET)
 
     for sport, lbl, _ in LEAGUES:
@@ -500,29 +504,14 @@ def main():
             c_et = c_utc.astimezone(ET)
             books = ev.get("bookmakers", [])
 
-            retail_bk = find_book(books, RETAIL_BOOKS)
             event_books = get_alternates(api_key, sport, eid)
             main_point, main_over_price, main_book = select_main_total(books, event_books)
-
-            h_ml = a_ml = None
-            for m in (retail_bk or {}).get("markets", []):
-                if m.get("key") == "h2h":
-                    for o in m.get("outcomes", []):
-                        if o.get("name") == ht:
-                            h_ml = int(o["price"])
-                        elif o.get("name") == at:
-                            a_ml = int(o["price"])
 
             o25, u25, book25 = select_total(books, event_books, 2.5)
             o35, u35, book35 = select_total(books, event_books, 3.5)
             sh_o25, sh_u25, _ = select_total(books, event_books, 2.5, SHARP_BOOKS)
-            sh_o35, sh_u35, _ = select_total(books, event_books, 3.5, SHARP_BOOKS)
-
             sharp_p25 = no_vig_over(sh_o25, sh_u25)
-            sharp_p35 = no_vig_over(sh_o35, sh_u35)
-            ref_p25 = sharp_p25 if sharp_p25 is not None else no_vig_over(o25, u25)
-            mkt_total_est = total_xg_from_over25(ref_p25) if ref_p25 is not None else None
-            pool = ucl_pool if lbl == "UCL" else pools.get(lbl, {})
+            pool = pools.get(lbl, {})
             hs, as_ = find_team(ht, pool), find_team(at, pool)
 
             flags = []
@@ -534,61 +523,28 @@ def main():
                                                (as_ or {}).get("key_attackers", []), now_et))
 
             if hs and as_:
-                if hs["avg_npxg"] < 1.05 and as_["avg_npxg"] < 1.05:
+                if hs["season_goals_for"] < 1.05 and as_["season_goals_for"] < 1.05:
                     flags.append("ANTI_STALEMATE")
-
-                rl_h = 0.5 * (hs["h_npxg"] + as_["a_npxga"]) + 0.11
-                rl_a = 0.5 * (as_["a_npxg"] + hs["h_npxga"]) + 0.11
-                tactical_xg = rl_h + rl_a
-
-                if hs["avg_ppda"] < 10.5 and as_["avg_ppda"] < 10.5 and (hs["avg_deep"] + as_["avg_deep"]) >= 14.5:
-                    tactical_xg += 0.22
-                    flags.append("HIGH_PRESS_SHOOTOUT")
-
-                if hs["rest_days"] <= 3.5 or as_["rest_days"] <= 3.5:
-                    tactical_xg -= 0.15
-                    flags.append("CONGESTION_FATIGUE")
-
-                if ((h_ml is not None and h_ml <= -260 and as_["avg_ppda"] > 13.0) or
-                        (a_ml is not None and a_ml <= -260 and hs["avg_ppda"] > 13.0)):
-                    tactical_xg -= 0.22
-                    flags.append("BUS_PARKING_RISK")
-
-                proj_xg = tactical_xg
-                sr = rl_h / max(0.25, (rl_h + rl_a))
-                lh, la = proj_xg * sr, proj_xg * (1.0 - sr)
+                home_attack = 0.6 * hs["home_goals_for"] + 0.4 * hs["recent_goals_for"]
+                home_defense = 0.6 * hs["home_goals_against"] + 0.4 * hs["recent_goals_against"]
+                away_attack = 0.6 * as_["away_goals_for"] + 0.4 * as_["recent_goals_for"]
+                away_defense = 0.6 * as_["away_goals_against"] + 0.4 * as_["recent_goals_against"]
+                lh = (home_attack + away_defense) / 2
+                la = (away_attack + home_defense) / 2
+                proj_xg = lh + la
+                true_p25, true_p35 = dixon_coles_half_goals(lh, la)
             else:
-                proj_xg = 0.75 * mkt_total_est + 0.25 * 2.75 if mkt_total_est is not None else 2.75
-                if mkt_total_est is None:
-                    flags.append("NO_MARKET_BASELINE")
-                lh, la = proj_xg * 0.54, proj_xg * 0.46
+                proj_xg = true_p25 = true_p35 = None
+                flags.append("TACTICAL_DATA_UNAVAILABLE")
 
             if lbl == "UCL" and is_ucl_knockout_first_leg(ev, c_et):
-                proj_xg = max(1.50, proj_xg - 0.25)
-                lh, la = max(0.75, lh - 0.125), max(0.75, la - 0.125)
                 flags.append("UCL_KNOCKOUT_FIRST_LEG")
-
-            home_tactics = understat.team(hs) if hs else None
-            away_tactics = understat.team(as_) if as_ else None
-            tactical_delta = tactical.adjustment(home_tactics, away_tactics)
-            if home_tactics is None or away_tactics is None:
-                flags.append("TACTICAL_DATA_UNAVAILABLE")
-            else:
-                scale = (lh + la + tactical_delta) / (lh + la)
-                lh, la = lh * scale, la * scale
-                proj_xg += tactical_delta
-
-            dc_p25, dc_p35 = dixon_coles_half_goals(lh, la)
-            sharp_weight = 0.65 if lbl == "UCL" else 0.55
-            model_weight = 1.0 - sharp_weight
-            true_p25 = (sharp_weight * sharp_p25 + model_weight * dc_p25) if sharp_p25 is not None else dc_p25
-            true_p35 = (sharp_weight * sharp_p35 + model_weight * dc_p35) if sharp_p35 is not None else dc_p35
 
             retail_p25 = no_vig_over(o25, u25)
             retail_p35 = no_vig_over(o35, u35)
 
-            edge25 = (true_p25 - retail_p25) * 100.0 if retail_p25 is not None else None
-            edge35 = (true_p35 - retail_p35) * 100.0 if retail_p35 is not None else None
+            edge25 = (true_p25 - retail_p25) * 100.0 if true_p25 is not None and retail_p25 is not None else None
+            edge35 = (true_p35 - retail_p35) * 100.0 if true_p35 is not None and retail_p35 is not None else None
 
             if sharp_p25 is not None and retail_p25 is not None:
                 if (sharp_p25 - retail_p25) >= 0.025:
@@ -616,12 +572,11 @@ def main():
                 "main_point": main_point,
                 "main_over_price": main_over_price,
                 "fd_line": fd_line,
-                "proj_xg": round(proj_xg, 2),
-                "tactical_xg_delta": round(tactical_delta, 3),
-                "home_tactical_proxies": home_tactics,
-                "away_tactical_proxies": away_tactics,
-                "p25_pct": round(true_p25 * 100.0, 1),
-                "p35_pct": round(true_p35 * 100.0, 1),
+                "proj_xg": round(proj_xg, 2) if proj_xg is not None else None,
+                "home_tactical_proxies": hs,
+                "away_tactical_proxies": as_,
+                "p25_pct": round(true_p25 * 100.0, 1) if true_p25 is not None else None,
+                "p35_pct": round(true_p35 * 100.0, 1) if true_p35 is not None else None,
                 "verdict_25": verdict25,
                 "verdict_35": verdict35,
                 "edge_25_pct": round(edge25, 1) if edge25 is not None else None,
@@ -648,7 +603,7 @@ def main():
 
     rank_map = {"TOP PRIORITY": 0, "STRONG LEAN": 1, "PARLAY LEG": 2}
     qualifying.sort(key=lambda x: (rank_map.get(x["decision"], 9), -x["edge_pct"]))
-    full_board.sort(key=lambda x: -x["proj_xg"])
+    full_board.sort(key=lambda x: (x["proj_xg"] is None, -(x["proj_xg"] or 0)))
 
     parlays = build_parlays(qualifying)
 
@@ -724,9 +679,12 @@ def main():
     ])
     if full_board:
         for match in full_board:
+            xg = f"{match['proj_xg']:.2f}" if match["proj_xg"] is not None else "Unavailable"
+            p25 = f"{match['p25_pct']:.1f}%" if match["p25_pct"] is not None else "Unavailable"
+            p35 = f"{match['p35_pct']:.1f}%" if match["p35_pct"] is not None else "Unavailable"
             md.append(
                 f"| {match['time_et']} | {match['league']} | {match['matchup']} | "
-                f"{match['proj_xg']:.2f} | {match['p25_pct']:.1f}% | {match['p35_pct']:.1f}% | "
+                f"{xg} | {p25} | {p35} | "
                 f"{match['fd_line']} | {match['verdict_25']} | {match['verdict_35']} | {', '.join(match['flags']) or '—'} |"
             )
     else:
