@@ -1,4 +1,4 @@
-# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-21 04:23 PM ET
+# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-22 06:55 AM ET
 
 ## Qualifying Half-Goal Plays (Including Parlay-Only Legs)
 
