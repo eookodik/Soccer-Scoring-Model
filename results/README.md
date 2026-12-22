@@ -1,4 +1,4 @@
-# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-22 06:55 AM ET
+# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-22 11:59 AM ET
 
 ## Qualifying Half-Goal Plays (Including Parlay-Only Legs)
 
@@ -14,4 +14,8 @@ Parlays require 3–8 qualifying legs priced from -360 to -185. Combined odds ar
 
 | Time (ET) | League | Matchup | Proj xG | P(O2.5) | P(O3.5) | FD Line / Fallback | Verdict 2.5 | Verdict 3.5 | Flags |
 |---|---|---|---:|---:|---:|---|---|---|---|
-| — | — | No matches scheduled in the next 96 hours | — | — | — | — | — | — | — |
+| Sat 07:30 AM ET | EPL | Leeds United @ Aston Villa | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-114) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
+| Sat 10:00 AM ET | EPL | Bournemouth @ Tottenham Hotspur | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-134) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
+| Sat 10:00 AM ET | EPL | Brentford @ Ipswich Town | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-164) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
+| Sat 10:00 AM ET | EPL | Brighton and Hove Albion @ Fulham | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-132) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
+| Sat 10:00 AM ET | EPL | Sunderland @ Everton | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (+110) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
