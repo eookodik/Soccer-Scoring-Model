@@ -35,3 +35,8 @@ jobs:
             git commit -m "Update soccer overs slate [skip ci]"
             git push
           fi
+      - name: Notify cross-sport parlay builder
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/workflows/scripts/dispatch-model-updated.sh

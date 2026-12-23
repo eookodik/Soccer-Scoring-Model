@@ -44,6 +44,12 @@ workflow runs three times daily and does not guarantee a final XI check for
 every kickoff. Its 19:15 UTC run is 2:15 PM Eastern in standard time and
 3:15 PM Eastern during daylight saving time.
 
+After publishing, the workflow sends a `model-updated` repository dispatch to
+Cross-Sport-Parlay-Builder. Configure the `GH_PAT` Actions secret with access to
+that repository and its contents (write) permission. The default `GITHUB_TOKEN`
+is normally limited to this repository; if it cannot dispatch and `GH_PAT` is
+absent, the workflow warns. A failed dispatch with `GH_PAT` fails the workflow.
+
 ## Performance
 
 Each successful run appends timestamped pre-kickoff snapshots to
