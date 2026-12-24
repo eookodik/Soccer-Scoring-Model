@@ -1,6 +1,6 @@
 # Soccer Performance
 
-As of 2026-12-23 18:43 ET. Score source: ESPN.
+As of 2026-12-24 12:46 ET. Score source: ESPN.
 
 ### Cumulative
 

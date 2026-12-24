@@ -1,4 +1,4 @@
-# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-23 06:43 PM ET
+# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-24 12:46 PM ET
 
 ## Qualifying Half-Goal Plays (Including Parlay-Only Legs)
 
@@ -20,7 +20,7 @@ Parlays require 3–8 qualifying legs priced from -360 to -185. Combined odds ar
 | Sat 10:00 AM ET | EPL | Brighton and Hove Albion @ Fulham | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-124) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
 | Sat 10:00 AM ET | EPL | Sunderland @ Everton | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (+116) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
 | Sat 12:30 PM ET | EPL | Liverpool @ Hull City | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-176) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
-| Sat 03:00 PM ET | EPL | Manchester City @ Newcastle United | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-196) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
+| Sat 03:00 PM ET | EPL | Manchester City @ Newcastle United | Unavailable | Unavailable | Unavailable | FanDuel Over 3.5 (+136) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
 | Sun 09:00 AM ET | EPL | Chelsea @ Coventry City | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-192) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
 | Sun 11:30 AM ET | EPL | Nottingham Forest @ Manchester United | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-164) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
-| Sun 02:00 PM ET | EPL | Arsenal @ Crystal Palace | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-176) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
+| Sun 02:00 PM ET | EPL | Arsenal @ Crystal Palace | Unavailable | Unavailable | Unavailable | FanDuel Over 2.5 (-172) | PASS — Tactical Data Unavailable | PASS — Tactical Data Unavailable | STARTING_XI_UNAVAILABLE, TACTICAL_DATA_UNAVAILABLE |
