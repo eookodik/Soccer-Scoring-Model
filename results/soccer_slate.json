@@ -1,5 +1,5 @@
 {
-  "generated_at_et": "2026-12-25 10:20 PM ET",
+  "generated_at_et": "2026-12-25 10:24 PM ET",
   "pick_count": 3,
   "slate_count": 13,
   "picks": [
@@ -31,7 +31,7 @@
         "away_goals_for": 0.625,
         "away_goals_against": 2.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.875,
@@ -43,7 +43,7 @@
         "away_goals_for": 1.5714285714285714,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 69.7,
       "p35_pct": 48.5,
@@ -92,7 +92,7 @@
         "away_goals_for": 0.8888888888888888,
         "away_goals_against": 2.111111111111111,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.0625,
@@ -104,7 +104,7 @@
         "away_goals_for": 1.125,
         "away_goals_against": 1.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 66.5,
       "p35_pct": 44.7,
@@ -153,7 +153,7 @@
         "away_goals_for": 1.2222222222222223,
         "away_goals_against": 2.3333333333333335,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.75,
@@ -165,7 +165,7 @@
         "away_goals_for": 1.125,
         "away_goals_against": 0.875,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 65.2,
       "p35_pct": 43.3,
@@ -216,7 +216,7 @@
         "away_goals_for": 0.625,
         "away_goals_against": 2.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.875,
@@ -228,7 +228,7 @@
         "away_goals_for": 1.5714285714285714,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 69.7,
       "p35_pct": 48.5,
@@ -270,7 +270,7 @@
         "away_goals_for": 0.8888888888888888,
         "away_goals_against": 2.111111111111111,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.0625,
@@ -282,7 +282,7 @@
         "away_goals_for": 1.125,
         "away_goals_against": 1.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 66.5,
       "p35_pct": 44.7,
@@ -324,7 +324,7 @@
         "away_goals_for": 1.2222222222222223,
         "away_goals_against": 2.3333333333333335,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.75,
@@ -336,7 +336,7 @@
         "away_goals_for": 1.125,
         "away_goals_against": 0.875,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 65.2,
       "p35_pct": 43.3,
@@ -378,7 +378,7 @@
         "away_goals_for": 0.7777777777777778,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 2.0,
@@ -390,7 +390,7 @@
         "away_goals_for": 1.8571428571428572,
         "away_goals_against": 1.2857142857142858,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 58.5,
       "p35_pct": 36.1,
@@ -432,7 +432,7 @@
         "away_goals_for": 1.1111111111111112,
         "away_goals_against": 2.5555555555555554,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.8125,
@@ -444,7 +444,7 @@
         "away_goals_for": 1.7142857142857142,
         "away_goals_against": 1.1428571428571428,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 56.6,
       "p35_pct": 34.3,
@@ -486,7 +486,7 @@
         "away_goals_for": 1.875,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 2.0,
@@ -498,7 +498,7 @@
         "away_goals_for": 1.8571428571428572,
         "away_goals_against": 1.2857142857142858,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 56.1,
       "p35_pct": 33.7,
@@ -540,7 +540,7 @@
         "away_goals_for": 0.7777777777777778,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 0.875,
@@ -552,7 +552,7 @@
         "away_goals_for": 1.0,
         "away_goals_against": 1.875,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 53.9,
       "p35_pct": 31.6,
@@ -594,7 +594,7 @@
         "away_goals_for": 0.75,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.375,
@@ -606,7 +606,7 @@
         "away_goals_for": 1.7142857142857142,
         "away_goals_against": 2.142857142857143,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 52.8,
       "p35_pct": 30.6,
@@ -648,7 +648,7 @@
         "away_goals_for": 2.25,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.375,
@@ -660,7 +660,7 @@
         "away_goals_for": 0.875,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 49.8,
       "p35_pct": 27.9,
@@ -702,7 +702,7 @@
         "away_goals_for": 1.25,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.4375,
@@ -714,7 +714,7 @@
         "away_goals_for": 1.5714285714285714,
         "away_goals_against": 1.1428571428571428,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 45.3,
       "p35_pct": 24.0,
@@ -756,7 +756,7 @@
         "away_goals_for": 0.7777777777777778,
         "away_goals_against": 1.2222222222222223,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 2.0,
@@ -768,7 +768,7 @@
         "away_goals_for": 1.375,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 44.3,
       "p35_pct": 23.2,
@@ -810,7 +810,7 @@
         "away_goals_for": 1.25,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.375,
@@ -822,7 +822,7 @@
         "away_goals_for": 0.875,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 38.7,
       "p35_pct": 18.8,
@@ -864,7 +864,7 @@
         "away_goals_for": 0.75,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 2.0,
@@ -876,7 +876,7 @@
         "away_goals_for": 1.375,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-26T03:20:12.703356+00:00"
+        "observed_at": "2026-12-26T03:24:30.968442+00:00"
       },
       "p25_pct": 37.3,
       "p35_pct": 17.8,
