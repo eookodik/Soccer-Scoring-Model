@@ -81,6 +81,15 @@ def match_event(events, event):
     return matches[0] if len(matches) == 1 else None
 
 
+def goals(value):
+    if isinstance(value, dict):
+        value = value.get("value", value.get("displayValue"))
+    number = float(value)
+    if not number.is_integer() or number < 0:
+        raise ValueError("Invalid ESPN score")
+    return int(number)
+
+
 def final_score(event):
     competition = event["competitions"][0]
     status = competition["status"]
@@ -95,9 +104,7 @@ def final_score(event):
     competitors = competition["competitors"]
     if len(competitors) != 2:
         raise ValueError("Invalid ESPN competitors")
-    scores = [int(c["score"]) for c in competitors]
-    if min(scores) < 0:
-        raise ValueError("Invalid ESPN score")
+    scores = [goals(c["score"]) for c in competitors]
     return sum(scores)
 
 

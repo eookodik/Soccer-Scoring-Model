@@ -152,7 +152,8 @@ def fetch_sharp_metrics(slug):
                     sides = event["competitions"][0]["competitors"]
                     own = next(c for c in sides if str(c["team"]["id"]) == str(team["id"]))
                     other = next(c for c in sides if str(c["team"]["id"]) != str(team["id"]))
-                    matches.append((when, own["homeAway"], int(own["score"]), int(other["score"])))
+                    matches.append((when, own["homeAway"], scorecard.goals(own["score"]),
+                                    scorecard.goals(other["score"])))
             except (requests.RequestException, ValueError, KeyError, TypeError, IndexError, StopIteration) as exc:
                 print(f"[WARN] ESPN {slug} schedule {team.get('displayName')}: {exc}; using season averages")
             matches.sort(reverse=True)

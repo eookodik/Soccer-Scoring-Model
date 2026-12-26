@@ -59,7 +59,8 @@ class ProductionTests(unittest.TestCase):
                           "competitions": [{
                               "status": {"period": 2, "type": {"completed": True, "description": "Final"}},
                               "competitors": [
-                                  {"homeAway": "home", "team": {"id": home_id}, "score": str(home_goals)},
+                                  {"homeAway": "home", "team": {"id": home_id},
+                                   "score": {"value": home_goals, "displayValue": str(home_goals)}},
                                   {"homeAway": "away", "team": {"id": away_id}, "score": str(away_goals)},
                               ],
                           }]})

@@ -168,6 +168,12 @@ class ScorecardTests(unittest.TestCase):
 
     def test_score_matching_regulation_and_report(self):
         self.assertEqual(scorecard.final_score(espn()), 3)
+        structured = espn()
+        structured["competitions"][0]["competitors"][0]["score"] = {"displayValue": "2"}
+        self.assertEqual(scorecard.final_score(structured), 3)
+        structured["competitions"][0]["competitors"][0]["score"] = {"value": 1.5}
+        with self.assertRaises(ValueError):
+            scorecard.final_score(structured)
         fixture = event("1")
         self.assertIsNotNone(scorecard.match_event([espn()], fixture))
         self.assertIsNone(scorecard.match_event([espn(), espn("2")], fixture))
