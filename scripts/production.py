@@ -1,9 +1,7 @@
 import csv
 import json
+import math
 import os
-import re
-import unicodedata
-from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -11,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pytz
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from scipy.stats import poisson
 
 try:
@@ -81,85 +81,91 @@ def american_odds(prob):
     return f"+{round(((1.0 - prob) / prob) * 100)}"
 
 def clean_name(name):
-    s = unicodedata.normalize("NFKD", name.casefold())
-    s = "".join(c for c in s if not unicodedata.combining(c))
-    for t in ["fc", "cf", "afc", "sc", "ac", "as", "ssc", "vfl", "vfb", "rb", "1.", "de", "real", "club"]:
-        s = re.sub(rf"\b{re.escape(t)}\b", "", s)
-    key = re.sub(r"[^a-z0-9]", "", s)
-    return {
-        "intermilan": "internazionale",
-        "parissaintgermain": "psg",
-        "wolverhamptonwanderers": "wolves",
-        "manchesterunited": "manunited",
-        "manchestercity": "mancity",
-        "bayernmunich": "bayernmunchen",
-    }.get(key, key)
+    return scorecard.team_key(name)
+
+def stats_get(url, **kwargs):
+    """Retry transient provider failures, respecting Retry-After."""
+    with requests.Session() as session:
+        session.headers.update({"User-Agent": "Soccer-Scoring-Model/1.0",
+                                "Accept": "application/json,text/html"})
+        session.mount("https://", HTTPAdapter(max_retries=Retry(
+            total=2, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET",), respect_retry_after_header=True)))
+        return session.get(url, **kwargs)
+
 
 def fetch_sharp_metrics(slug):
-    """Combine ESPN's season table with completed league scores."""
+    """Keep season standings usable even when individual schedules fail."""
     now = datetime.now(timezone.utc)
     season = now.year if now.month >= 8 else now.year - 1
     base = "https://site.api.espn.com/apis"
     try:
-        response = requests.get(f"{base}/v2/sports/soccer/{slug}/standings",
+        response = stats_get(f"{base}/v2/sports/soccer/{slug}/standings",
                                 params={"season": season}, timeout=25)
         response.raise_for_status()
         table = response.json()
         entries = []
 
         def collect(node):
-            entries.extend(node.get("standings", {}).get("entries", []))
+            if not isinstance(node, dict):
+                raise ValueError("Invalid ESPN standings object")
+            standings = node.get("standings", {})
+            if not isinstance(standings, dict) or not isinstance(standings.get("entries", []), list):
+                raise ValueError("Invalid ESPN standings table")
+            entries.extend(standings.get("entries", []))
             for child in node.get("children", []):
                 collect(child)
 
         collect(table)
-        histories = defaultdict(list)
-        seen = set()
-        start = datetime(season, 8, 1, tzinfo=timezone.utc)
-        while start <= now:
-            end = min(start + timedelta(days=30), now)
-            response = requests.get(
-                f"{base}/site/v2/sports/soccer/{slug}/scoreboard",
-                params={"dates": f"{start:%Y%m%d}-{end:%Y%m%d}", "limit": 1000}, timeout=25)
-            response.raise_for_status()
-            for event in response.json()["events"]:
-                if event["id"] in seen:
-                    continue
-                seen.add(event["id"])
-                when = scorecard.timestamp(event["date"])
-                competition = event["competitions"][0]
-                if when >= now or scorecard.final_score(event) is None:
-                    continue
-                sides = {c["homeAway"]: c for c in competition["competitors"]}
-                home, away = sides["home"], sides["away"]
-                hg, ag = int(home["score"]), int(away["score"])
-                histories[str(home["team"]["id"])].append((when, "home", hg, ag))
-                histories[str(away["team"]["id"])].append((when, "away", ag, hg))
-            start = end + timedelta(days=1)
     except (requests.RequestException, ValueError, KeyError, TypeError, IndexError) as exc:
         print(f"[WARN] ESPN {slug} tactical data: {exc}")
         return {}
 
     out, ambiguous = {}, set()
     for entry in entries:
-        team = entry.get("team", {})
-        stats = {s.get("name"): s.get("value") for s in entry.get("stats", [])}
         try:
+            if not isinstance(entry, dict):
+                raise ValueError("Invalid ESPN standings entry")
+            team = entry.get("team", {})
+            if not isinstance(team, dict):
+                raise ValueError("Invalid ESPN team")
+            stats = {s["name"]: s["value"] for s in entry.get("stats", [])}
             played = int(stats["gamesPlayed"])
             gf, ga = float(stats["pointsFor"]), float(stats["pointsAgainst"])
-            matches = sorted(histories[str(team["id"])], reverse=True)
-            if played <= 0 or len(matches) < played:
-                print(f"[WARN] ESPN {slug} incomplete match history for {team.get('displayName', team.get('id', '?'))}")
+            if played <= 0 or not all(math.isfinite(v) and v >= 0 for v in (gf, ga)):
+                print(f"[WARN] ESPN {slug} no valid season totals for {team.get('displayName')}")
                 continue
-            recent = matches[:6]
             season_for, season_against = gf / played, ga / played
+            matches = []
+            try:
+                response = stats_get(
+                    f"{base}/site/v2/sports/soccer/{slug}/teams/{team['id']}/schedule",
+                    params={"season": season}, timeout=25)
+                response.raise_for_status()
+                seen = set()
+                for event in response.json()["events"]:
+                    when = scorecard.timestamp(event["date"])
+                    if event["id"] in seen or when >= now or scorecard.final_score(event) is None:
+                        continue
+                    seen.add(event["id"])
+                    sides = event["competitions"][0]["competitors"]
+                    own = next(c for c in sides if str(c["team"]["id"]) == str(team["id"]))
+                    other = next(c for c in sides if str(c["team"]["id"]) != str(team["id"]))
+                    matches.append((when, own["homeAway"], int(own["score"]), int(other["score"])))
+            except (requests.RequestException, ValueError, KeyError, TypeError, IndexError, StopIteration) as exc:
+                print(f"[WARN] ESPN {slug} schedule {team.get('displayName')}: {exc}; using season averages")
+            matches.sort(reverse=True)
+            complete = len(matches) >= played
+            if not complete:
+                print(f"[WARN] ESPN {slug} incomplete schedule for {team.get('displayName')}; using season averages")
+            recent = matches[:5] if complete else []
 
             def venue_rate(venue, index, overall):
-                rows = [match[index] for match in matches if match[1] == venue]
+                rows = [match[index] for match in matches if complete and match[1] == venue]
                 return sum(rows) / len(rows) if rows else overall
 
-            recent_for = sum(m[2] for m in recent) / len(recent)
-            recent_against = sum(m[3] for m in recent) / len(recent)
+            recent_for = sum(m[2] for m in recent) / len(recent) if recent else season_for
+            recent_against = sum(m[3] for m in recent) / len(recent) if recent else season_against
             data = {
                 "season_goals_for": season_for, "season_goals_against": season_against,
                 "recent_goals_for": recent_for, "recent_goals_against": recent_against,
@@ -167,6 +173,8 @@ def fetch_sharp_metrics(slug):
                 "home_goals_against": venue_rate("home", 3, season_against),
                 "away_goals_for": venue_rate("away", 2, season_for),
                 "away_goals_against": venue_rate("away", 3, season_against),
+                "source": "ESPN_GOALS" if complete else "ESPN_SEASON_GOALS",
+                "observed_at": now.isoformat(),
             }
             for field in ("displayName", "shortDisplayName", "name"):
                 if team.get(field):
@@ -181,6 +189,80 @@ def fetch_sharp_metrics(slug):
         except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
             print(f"[WARN] ESPN {slug} invalid standings entry: {exc}")
     return out
+
+
+def team_metrics(slug):
+    """Merge live teams with last-known-good data, never invent missing teams."""
+    now = datetime.now(timezone.utc)
+    season = now.year if now.month >= 8 else now.year - 1
+    path = RESULTS_DIR / "soccer_tactical_cache.json"
+    cache = {}
+    if path.exists():
+        try:
+            cache = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(cache, dict):
+                raise ValueError("cache must be an object")
+        except (OSError, ValueError) as exc:
+            print(f"[WARN] Tactical cache unreadable: {exc}")
+            cache = {}
+    stored = cache.get(slug, {})
+    cached = {}
+    if (isinstance(stored, dict) and stored.get("season") == season
+            and isinstance(stored.get("teams"), dict)):
+        for name, data in stored["teams"].items():
+            try:
+                if not isinstance(data, dict) or not isinstance(data.get("observed_at"), str):
+                    raise ValueError("Invalid cached timestamp")
+                age = now - scorecard.timestamp(data["observed_at"])
+                if timedelta(0) <= age <= timedelta(days=30) and valid_metrics(data):
+                    cached[clean_name(name)] = data
+                else:
+                    print(f"[WARN] Ignoring expired or invalid tactical cache team {name}")
+            except (KeyError, TypeError, ValueError) as exc:
+                print(f"[WARN] Invalid tactical cache team {name}: {exc}")
+    live = dict(fetch_sharp_metrics(slug))
+    xg = tactical.league_xg(slug, season, now, stats_get)
+    for name, data in xg.items():
+        key = clean_name(name)
+        goals = find_team(name, live) or find_team(name, cached)
+        live[key] = {**(goals or {}), **data}
+    result = {name: {**data, "cache_fallback": True} for name, data in cached.items()}
+    snapshot = dict(cached)
+    for name, data in live.items():
+        if not valid_metrics(data):
+            print(f"[WARN] Invalid live tactical metrics for {name}; retaining cache")
+            continue
+        key = clean_name(name)
+        old = find_team(name, cached)
+        if old and (data.get("source") == "ESPN_SEASON_GOALS"
+                    or (old.get("source") == "UNDERSTAT_XG" and data.get("source") != "UNDERSTAT_XG")):
+            data = {**old, "season_goals_for": data["season_goals_for"],
+                    "season_goals_against": data["season_goals_against"], "cache_fallback": True}
+        else:
+            data = {**data, "observed_at": data.get("observed_at", now.isoformat())}
+        result[key] = data
+        snapshot[key] = {k: v for k, v in data.items() if k != "cache_fallback"}
+    if snapshot:
+        cache[slug] = {"season": season, "teams": snapshot}
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(cache, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        temporary.replace(path)
+    if any(data.get("cache_fallback") for data in result.values()):
+        print(f"[WARN] {slug}: using last-known-good tactical metrics (maximum age 30 days)")
+    return result
+
+
+def valid_metrics(data):
+    fields = ["season_goals_for", "season_goals_against",
+              "home_goals_for", "home_goals_against", "away_goals_for", "away_goals_against",
+              "recent_goals_for", "recent_goals_against"]
+    if isinstance(data, dict) and data.get("source") == "UNDERSTAT_XG":
+        fields += [f"{period}_xg_{side}" for period in ("season", "recent", "home", "away")
+                   for side in ("for", "against")]
+    return isinstance(data, dict) and all(
+        isinstance(data.get(field), (int, float)) and not isinstance(data[field], bool)
+        and math.isfinite(data[field]) and data[field] >= 0
+        for field in fields)
 
 def find_team(name, pool):
     n = clean_name(name)
@@ -490,7 +572,7 @@ def main():
     pools = {}
     for _, lbl, slug in LEAGUES:
         if slug:
-            pools[lbl] = fetch_sharp_metrics(slug)
+            pools[lbl] = team_metrics(slug)
 
     qualifying, full_board, kickoffs = [], [], {}
     now_et = datetime.now(ET)
@@ -523,12 +605,21 @@ def main():
                                                (as_ or {}).get("key_attackers", []), now_et))
 
             if hs and as_:
+                for side, stats in (("HOME", hs), ("AWAY", as_)):
+                    if stats.get("cache_fallback"):
+                        flags.append(f"{side}_TACTICAL_CACHE_FALLBACK")
+                    if stats.get("source") != "UNDERSTAT_XG":
+                        flags.append(f"{side}_GOALS_BASED_ESTIMATE")
+                    if stats.get("source") == "ESPN_SEASON_GOALS":
+                        flags.append(f"{side}_SEASON_AVERAGES_FALLBACK")
                 if hs["season_goals_for"] < 1.05 and as_["season_goals_for"] < 1.05:
                     flags.append("ANTI_STALEMATE")
-                home_attack = 0.6 * hs["home_goals_for"] + 0.4 * hs["recent_goals_for"]
-                home_defense = 0.6 * hs["home_goals_against"] + 0.4 * hs["recent_goals_against"]
-                away_attack = 0.6 * as_["away_goals_for"] + 0.4 * as_["recent_goals_for"]
-                away_defense = 0.6 * as_["away_goals_against"] + 0.4 * as_["recent_goals_against"]
+                home_rate = "xg" if hs.get("source") == "UNDERSTAT_XG" else "goals"
+                away_rate = "xg" if as_.get("source") == "UNDERSTAT_XG" else "goals"
+                home_attack = 0.6 * hs[f"home_{home_rate}_for"] + 0.4 * hs[f"recent_{home_rate}_for"]
+                home_defense = 0.6 * hs[f"home_{home_rate}_against"] + 0.4 * hs[f"recent_{home_rate}_against"]
+                away_attack = 0.6 * as_[f"away_{away_rate}_for"] + 0.4 * as_[f"recent_{away_rate}_for"]
+                away_defense = 0.6 * as_[f"away_{away_rate}_against"] + 0.4 * as_[f"recent_{away_rate}_against"]
                 lh = (home_attack + away_defense) / 2
                 la = (away_attack + home_defense) / 2
                 proj_xg = lh + la

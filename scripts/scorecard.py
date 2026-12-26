@@ -32,20 +32,41 @@ def name_key(value):
     return re.sub(r"[^a-z0-9]", "", "".join(c for c in value if not unicodedata.combining(c)))
 
 
+def team_key(value):
+    value = unicodedata.normalize("NFKD", value.casefold())
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    for token in ("fc", "cf", "afc", "sc", "ac", "as", "ssc", "vfl", "vfb", "rb", "1.", "de", "real", "club"):
+        value = re.sub(rf"\b{re.escape(token)}\b", "", value)
+    key = name_key(value)
+    return {
+        "intermilan": "internazionale", "parissaintgermain": "psg",
+        "wolverhamptonwanderers": "wolves", "manchesterunited": "manunited",
+        "manchestercity": "mancity", "bayernmunich": "bayernmunchen",
+        "manutd": "manunited", "manchesterutd": "manunited",
+        "ipswich": "ipswichtown", "hull": "hullcity", "coventry": "coventrycity",
+        "brighton": "brightonhovealbion", "brightonandhovealbion": "brightonhovealbion",
+        "tottenham": "tottenhamhotspur", "newcastle": "newcastleunited",
+        "leeds": "leedsunited", "nottmforest": "nottinghamforest",
+    }.get(key, key)
+
+
 def scoreboard(sport, kickoff):
     league = ESPN_LEAGUES[sport]
     day = timestamp(kickoff).astimezone(ET).date()
-    dates = f"{day - timedelta(days=1):%Y%m%d}-{day + timedelta(days=1):%Y%m%d}"
-    response = requests.get(
-        f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard",
-        params={"dates": dates, "limit": 200}, timeout=20,
-    )
-    response.raise_for_status()
-    return response.json()["events"]
+    events = {}
+    for offset in (-1, 0, 1):
+        response = requests.get(
+            f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard",
+            params={"dates": f"{day + timedelta(days=offset):%Y%m%d}", "limit": 200}, timeout=20,
+        )
+        response.raise_for_status()
+        for event in response.json()["events"]:
+            events[event["id"]] = event
+    return list(events.values())
 
 
 def match_event(events, event):
-    expected = {"home": name_key(event["home_team"]), "away": name_key(event["away_team"])}
+    expected = {"home": team_key(event["home_team"]), "away": team_key(event["away_team"])}
     matches = []
     for candidate in events:
         if abs((timestamp(candidate["date"]) - timestamp(event["commence_time"])).total_seconds()) > 12 * 3600:
@@ -53,7 +74,7 @@ def match_event(events, event):
         competition = candidate["competitions"][0]
         teams = {c["homeAway"]: c for c in competition["competitors"]}
         if all(expected[side] in {
-            name_key(teams[side]["team"].get(field, ""))
+            team_key(teams[side]["team"].get(field, ""))
             for field in ("displayName", "shortDisplayName", "name")
         } for side in ("home", "away")):
             matches.append(candidate)

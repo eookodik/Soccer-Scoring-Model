@@ -1,6 +1,7 @@
 """Optional Understat shot proxies and ESPN pre-kickoff lineup checks."""
 
 import json
+import math
 import re
 from datetime import datetime, timezone
 
@@ -13,10 +14,58 @@ except ImportError:
 
 
 def embedded_json(html, name):
-    match = re.search(rf"{name}\s*=\s*JSON\.parse\('([^']+)'\)", html)
+    match = re.search(rf"\b{re.escape(name)}\s*=\s*JSON\.parse\(\s*(['\"])((?:\\.|(?!\1).)*)\1\s*\)",
+                      html, re.DOTALL)
     if not match:
         raise ValueError(f"Understat {name} missing")
-    return json.loads(match.group(1).encode("utf-8").decode("unicode_escape"))
+    return json.loads(match.group(2).encode("utf-8").decode("unicode_escape"))
+
+
+def league_xg(slug, season, now, get):
+    """Understat season and last-five shot-derived xG; optional for projections."""
+    league = {"eng.1": "EPL", "esp.1": "La_liga", "ger.1": "Bundesliga",
+              "ita.1": "Serie_A"}.get(slug)
+    if not league:
+        return {}
+    try:
+        response = get(f"https://understat.com/league/{league}/{season}", timeout=25)
+        response.raise_for_status()
+        teams = embedded_json(response.text, "teamsData")
+        if not isinstance(teams, dict):
+            raise ValueError("Understat teamsData must be an object")
+    except (requests.RequestException, ValueError, TypeError) as exc:
+        print(f"[WARN] Understat {league} xG: {exc}; using ESPN goals or cached metrics")
+        return {}
+    result = {}
+    for team in teams.values():
+        try:
+            rows = [row for row in team["history"]
+                    if datetime.fromisoformat(row["date"]).replace(tzinfo=timezone.utc) < now]
+            rows.sort(key=lambda row: row["date"], reverse=True)
+            if not rows:
+                continue
+            for row in rows:
+                for field in ("xG", "xGA", "scored", "missed"):
+                    if not math.isfinite(float(row[field])) or float(row[field]) < 0:
+                        raise ValueError(f"Invalid {field}")
+                if row["h_a"] not in ("h", "a"):
+                    raise ValueError("Invalid venue")
+
+            def average(field, subset):
+                return sum(float(row[field]) for row in subset) / len(subset)
+
+            data = {"source": "UNDERSTAT_XG", "observed_at": now.isoformat()}
+            for label, field in (("goals_for", "scored"), ("goals_against", "missed"),
+                                 ("xg_for", "xG"), ("xg_against", "xGA")):
+                data[f"season_{label}"] = average(field, rows)
+                data[f"recent_{label}"] = average(field, rows[:5])
+                for venue, side in (("home", "h"), ("away", "a")):
+                    subset = [row for row in rows if row["h_a"] == side] or rows
+                    data[f"{venue}_{label}"] = average(field, subset)
+            result[team["title"]] = data
+        except (KeyError, ValueError, TypeError, ZeroDivisionError) as exc:
+            print(f"[WARN] Understat invalid team metrics: {exc}")
+    return result
 
 
 def recent_matches(html, team, now):

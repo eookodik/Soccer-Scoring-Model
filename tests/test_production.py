@@ -24,6 +24,12 @@ class ProductionTests(unittest.TestCase):
         network = patch.object(production.requests, "get", side_effect=AssertionError("Unexpected network access"))
         network.start()
         self.addCleanup(network.stop)
+        stats = patch.object(production, "stats_get", side_effect=AssertionError("Unexpected stats network access"))
+        stats.start()
+        self.addCleanup(stats.stop)
+        xg = patch.object(production.tactical, "league_xg", return_value={})
+        xg.start()
+        self.addCleanup(xg.stop)
         lineups = patch.object(production.tactical, "lineup_flags", return_value=["STARTING_XI_UNAVAILABLE"])
         lineups.start()
         self.addCleanup(lineups.stop)
@@ -65,26 +71,28 @@ class ProductionTests(unittest.TestCase):
         scores_response.json.return_value = {"events": games + [games[0], incomplete]}
         for slug in ("eng.1", "esp.1", "ger.1", "ita.1", "uefa.champions"):
             with self.subTest(slug=slug), patch.object(production, "datetime", FixedDatetime), \
-                    patch.object(production.requests, "get", side_effect=[table_response, scores_response]) as get:
+                    patch.object(production, "stats_get", side_effect=[table_response, scores_response, scores_response]) as get:
                 pool = production.fetch_sharp_metrics(slug)
             team = production.find_team("Home", pool)
             self.assertEqual(team["season_goals_for"], 3)
             self.assertEqual(team["season_goals_against"], 1)
             self.assertEqual(team["home_goals_for"], 4)
             self.assertEqual(team["away_goals_for"], 4)
-            self.assertEqual(team["recent_goals_for"], 4.5)
+            self.assertEqual(team["recent_goals_for"], 5)
             self.assertEqual(team["recent_goals_against"], 1)
             self.assertIn(f"/soccer/{slug}/standings", get.call_args_list[0].args[0])
-            self.assertIn(f"/soccer/{slug}/scoreboard", get.call_args_list[1].args[0])
-            self.assertEqual(get.call_args_list[1].kwargs["params"]["dates"], "20260801-20260820")
+            self.assertIn(f"/soccer/{slug}/teams/1/schedule", get.call_args_list[1].args[0])
+            self.assertEqual(get.call_args_list[1].kwargs["params"]["season"], 2026)
 
         scores_response.json.return_value = {"events": games[:5]}
         with patch.object(production, "datetime", FixedDatetime), \
-                patch.object(production.requests, "get", side_effect=[table_response, scores_response]):
-            self.assertEqual(production.fetch_sharp_metrics("eng.1"), {})
+                patch.object(production, "stats_get", side_effect=[table_response, scores_response, scores_response]):
+            pool = production.fetch_sharp_metrics("eng.1")
+            self.assertEqual(pool["home"]["recent_goals_for"], 3)
+            self.assertEqual(pool["home"]["source"], "ESPN_SEASON_GOALS")
 
     def test_missing_and_failed_espn_data_is_not_fabricated(self):
-        with patch.object(production.requests, "get", side_effect=production.requests.Timeout("offline")):
+        with patch.object(production, "stats_get", side_effect=production.requests.Timeout("offline")):
             self.assertEqual(production.fetch_sharp_metrics("eng.1"), {})
         self.assertIsNone(production.find_team("United", {
             "manchesterunited": team_stats(), "newcastleunited": team_stats()
@@ -112,6 +120,94 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(board["verdict_25"], "PASS — Tactical Data Unavailable")
             self.assertIn("TACTICAL_DATA_UNAVAILABLE", board["flags"])
             self.assertIn("Unavailable", (Path(directory) / "README.md").read_text())
+
+    def test_cache_survives_outage_partial_data_and_does_not_refresh_age(self):
+        now = datetime.now(timezone.utc)
+        old = {**team_stats(), "source": "ESPN_GOALS",
+               "observed_at": (now - timedelta(days=2)).isoformat()}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(production, "RESULTS_DIR", Path(directory)), \
+                patch.object(production, "fetch_sharp_metrics", return_value={"manunited": old, "hullcity": old}) as live:
+            first = production.team_metrics("eng.1")
+            self.assertFalse(first["manunited"].get("cache_fallback", False))
+            live.return_value = {}
+            fallback = production.team_metrics("eng.1")
+            self.assertEqual(fallback["manunited"]["observed_at"], old["observed_at"])
+            self.assertTrue(fallback["hullcity"]["cache_fallback"])
+            live.return_value = {"manunited": {**team_stats(1.2), "source": "ESPN_SEASON_GOALS"},
+                                 "hullcity": {"season_goals_for": float("nan")}}
+            partial = production.team_metrics("eng.1")
+            self.assertEqual(partial["manunited"]["season_goals_for"], 1.2)
+            self.assertEqual(partial["manunited"]["recent_goals_for"], 1.8)
+            self.assertEqual(partial["manunited"]["observed_at"], old["observed_at"])
+            self.assertTrue(partial["hullcity"]["cache_fallback"])
+            path = Path(directory) / "soccer_tactical_cache.json"
+            cache = json.loads(path.read_text())
+            for data in cache["eng.1"]["teams"].values():
+                data["observed_at"] = (now - timedelta(days=31)).isoformat()
+            path.write_text(json.dumps(cache))
+            live.return_value = {}
+            self.assertEqual(production.team_metrics("eng.1"), {})
+            path.write_text("{invalid")
+            self.assertEqual(production.team_metrics("eng.1"), {})
+
+    def test_team_aliases_match_provider_and_scorecard(self):
+        for odds, provider in (("Man United", "Manchester United"), ("Man City", "Manchester City"),
+                               ("Ipswich", "Ipswich Town"), ("Hull City", "Hull"),
+                               ("Coventry", "Coventry City"), ("Sunderland", "Sunderland AFC")):
+            with self.subTest(odds=odds):
+                stats = team_stats()
+                self.assertIs(production.find_team(odds, {production.clean_name(provider): stats}), stats)
+                self.assertEqual(production.scorecard.team_key(odds), production.scorecard.team_key(provider))
+
+    def test_http_failure_in_schedule_keeps_season_standings(self):
+        standings = Mock()
+        standings.json.return_value = {"standings": {"entries": [{
+            "team": {"id": "1", "displayName": "Man United"},
+            "stats": [{"name": key, "value": value} for key, value in
+                      (("gamesPlayed", 10), ("pointsFor", 20), ("pointsAgainst", 12))]
+        }]}}
+        for code in (400, 403, 429):
+            failure = Mock()
+            failure.raise_for_status.side_effect = production.requests.HTTPError(str(code))
+            with self.subTest(code=code), patch.object(production, "stats_get", side_effect=[standings, failure]):
+                stats = production.fetch_sharp_metrics("eng.1")["manunited"]
+                self.assertEqual(stats["home_goals_for"], 2)
+                self.assertEqual(stats["recent_goals_against"], 1.2)
+                self.assertEqual(stats["source"], "ESPN_SEASON_GOALS")
+
+    def test_live_xg_then_cached_xg_publish_picks_without_confirmed_lineups(self):
+        goals = {**team_stats(0.8), "source": "ESPN_GOALS"}
+        xg = {**goals, "source": "UNDERSTAT_XG",
+              **{f"{period}_xg_{side}": 2.0 for period in ("season", "recent", "home", "away")
+                 for side in ("for", "against")}}
+        fixtures = [{"id": str(i), "home_team": "Man United", "away_team": "Hull City",
+                     "commence_time": (datetime.now(timezone.utc) + timedelta(days=1, hours=i)).isoformat(),
+                     "bookmakers": [{"key": "fanduel", "markets": [{"key": "totals", "outcomes": [
+                         {"name": "Over", "point": 2.5, "price": -200},
+                         {"name": "Under", "point": 2.5, "price": 170},
+                     ]}]}]} for i in range(3)]
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(production, "RESULTS_DIR", Path(directory)), \
+                patch.object(production, "LEAGUES", [("soccer_epl", "EPL", "eng.1")]), \
+                patch.dict(production.os.environ, {"ODDS_API_KEY": "test"}), \
+                patch.object(production, "fetch_sharp_metrics", return_value={"manunited": goals, "hullcity": goals}), \
+                patch.object(production.tactical, "league_xg", side_effect=[
+                    {"Manchester United": xg, "Hull City": xg}, {}]), \
+                patch.object(production, "get_events", return_value=fixtures), \
+                patch.object(production, "get_alternates", return_value=[]), \
+                patch.object(production.scorecard, "update"):
+            for cached in (False, True):
+                production.main()
+                slate = json.loads((Path(directory) / "soccer_slate.json").read_text())
+                self.assertEqual(slate["pick_count"], 3)
+                self.assertEqual(len(slate["parlays"]), 2)
+                for row in slate["full_board"]:
+                    self.assertEqual(row["proj_xg"], 4.0)
+                    self.assertGreater(row["p25_pct"], 60)
+                    self.assertIn("STARTING_XI_UNAVAILABLE", row["flags"])
+                    self.assertNotIn("TACTICAL_DATA_UNAVAILABLE", row["flags"])
+                    self.assertEqual("HOME_TACTICAL_CACHE_FALLBACK" in row["flags"], cached)
 
     def test_rates_and_probabilities_ignore_retail_and_sharp_prices(self):
         fixture = {"id": "event", "home_team": "Home", "away_team": "Away",

@@ -24,16 +24,25 @@ indicative and may not be available on a single ticket.
 
 ## Tactical and lineup checks
 
-ESPN standings provide season goals for and against; completed ESPN scoreboard
-matches provide home/away rates and the most recent six matches (or all matches
-when fewer than six have been played). Each venue-specific attacking and
+Understat provides shot-derived season and last-five xG/xGA when available.
+ESPN standings provide season goals for and against; completed ESPN team
+schedules provide home/away rates and the most recent five matches (or all matches
+when fewer than five have been played). Each venue-specific attacking and
 defensive rate is blended 60% season venue rate and 40% recent overall rate.
 If a team has not yet played at that venue, its overall season rate is used.
-The home and away goal expectations are the averages of the corresponding
+Incomplete or failed schedules use season standings averages instead of
+discarding the team. The home and away goal expectations are the averages of the corresponding
 attack and opposing defense rates. Dixon-Coles probabilities use those rates
-without bookmaker input. The displayed `Proj xG` is a goals-based expected
-total, not shot-derived xG. Missing or incomplete team data yields unavailable
-projections, a pass, and `TACTICAL_DATA_UNAVAILABLE`, not a market estimate.
+without bookmaker input. `Proj xG` uses Understat xG when available, otherwise a
+goals-based expected total explicitly flagged `GOALS_BASED_ESTIMATE`.
+Successful team metrics are saved atomically in `results/soccer_tactical_cache.json`
+and committed with each slate. Live failures and missing teams fall back to
+same-season cached metrics up to 30 days old, flagged `TACTICAL_CACHE_FALLBACK`;
+invalid or expired entries are not used. Season-only refreshes retain cached
+rolling/venue metrics without renewing their age. With no valid live, season,
+or cached data, projections remain unavailable rather than being invented.
+Transient HTTP 429/5xx failures receive bounded retries respecting Retry-After;
+HTTP 403 and malformed responses fall back without attempting to bypass blocks.
 
 Within two hours of kickoff, ESPN's match summary is checked for 11 starters
 per team. ESPN standings do not provide individual top scorers, so key-attacker
@@ -43,6 +52,10 @@ lineup flags never change xG or automatically exclude a pick. The scheduled
 workflow runs three times daily and does not guarantee a final XI check for
 every kickoff. Its 19:15 UTC run is 2:15 PM Eastern in standard time and
 3:15 PM Eastern during daylight saving time.
+
+Use Actions -> Soccer Production Slate -> Run workflow (or
+`gh workflow run bootstrap.yml`) for an immediate refresh. Confirmed XIs are
+not required: team-level season/rolling metrics are used before lineups appear.
 
 After publishing, the workflow sends a `model-updated` repository dispatch to
 Cross-Sport-Parlay-Builder. Configure the `GH_PAT` Actions secret with access to

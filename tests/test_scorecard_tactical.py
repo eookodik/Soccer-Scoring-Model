@@ -72,6 +72,24 @@ class TacticalTests(unittest.TestCase):
         with patch.object(tactical.requests, "get", side_effect=tactical.requests.Timeout("offline")):
             self.assertIsNone(tactical.Understat().team({"recent_matches": [("12", "h")]}))
 
+    def test_understat_league_xg_and_partial_invalid_teams(self):
+        now = datetime(2026, 12, 26, tzinfo=timezone.utc)
+        rows = [{"date": f"2026-12-{i:02} 12:00:00", "h_a": "h" if i % 2 else "a",
+                 "xG": i, "xGA": 1, "scored": 2, "missed": 1} for i in range(1, 7)]
+        response = Mock()
+        response.text = encoded("teamsData", {"1": {"title": "Manchester United", "history": rows},
+                                             "2": {"title": "Bad Team", "history": [{**rows[0], "xG": "nan"}]}})
+        get = Mock(return_value=response)
+        data = tactical.league_xg("eng.1", 2026, now, get)["Manchester United"]
+        self.assertEqual(data["season_xg_for"], 3.5)
+        self.assertEqual(data["recent_xg_for"], 4)
+        self.assertEqual(data["home_xg_for"], 3)
+        self.assertEqual(data["away_xg_for"], 4)
+        self.assertEqual(data["source"], "UNDERSTAT_XG")
+        response.text = "<html>blocked</html>"
+        self.assertEqual(tactical.league_xg("eng.1", 2026, now, get), {})
+        self.assertEqual(tactical.embedded_json('teamsData = JSON.parse("{\\\"id\\\": 1}")', "teamsData"), {"id": 1})
+
     def test_starting_xi_flags_and_missing_lineups(self):
         fixture = event("1")
         now = datetime(2026, 12, 19, 14, tzinfo=timezone.utc)
@@ -109,6 +127,7 @@ class TacticalTests(unittest.TestCase):
                 patch.object(production, "LEAGUES", [("soccer_epl", "EPL", "EPL")]), \
                 patch.dict(production.os.environ, {"ODDS_API_KEY": "test"}), \
                 patch.object(production, "fetch_sharp_metrics", return_value={"home": team_stats, "away": team_stats}), \
+                patch.object(tactical, "league_xg", return_value={}), \
                 patch.object(production, "get_events", return_value=[fixture]), \
                 patch.object(production, "get_alternates", return_value=[]), \
                 patch.object(tactical, "lineup_flags", return_value=["STARTING_XI_UNAVAILABLE"]), \
@@ -197,7 +216,8 @@ class ScorecardTests(unittest.TestCase):
             with patch.object(scorecard.requests, "get", return_value=response) as get:
                 scorecard.update(root, datetime(2026, 12, 20, tzinfo=timezone.utc))
             self.assertIn("/soccer/eng.1/scoreboard", get.call_args.args[0])
-            self.assertEqual(get.call_args.kwargs["params"]["dates"], "20261218-20261220")
+            self.assertEqual(get.call_count, 3)
+            self.assertEqual(get.call_args.kwargs["params"]["dates"], "20261220")
             self.assertEqual(json.loads((root / "soccer_scores.json").read_text()), {"1": 3})
             # setUp rejects any network call: settled scores survive later outages.
             scorecard.update(root, datetime(2026, 12, 21, tzinfo=timezone.utc))
