@@ -166,6 +166,7 @@ class ProductionTests(unittest.TestCase):
             "team": {"id": "1", "displayName": "Man United"},
             "stats": [{"name": key, "value": value} for key, value in
                       (("gamesPlayed", 10), ("pointsFor", 20), ("pointsAgainst", 12))]
+                     + [{"name": "summary", "displayValue": "6-2-2"}]
         }]}}
         for code in (400, 403, 429):
             failure = Mock()

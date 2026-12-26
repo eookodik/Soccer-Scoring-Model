@@ -129,7 +129,8 @@ def fetch_sharp_metrics(slug):
             team = entry.get("team", {})
             if not isinstance(team, dict):
                 raise ValueError("Invalid ESPN team")
-            stats = {s["name"]: s["value"] for s in entry.get("stats", [])}
+            stats = {s["name"]: s.get("value", s.get("displayValue"))
+                     for s in entry.get("stats", [])}
             played = int(stats["gamesPlayed"])
             gf, ga = float(stats["pointsFor"]), float(stats["pointsAgainst"])
             if played <= 0 or not all(math.isfinite(v) and v >= 0 for v in (gf, ga)):
