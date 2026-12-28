@@ -1,7 +1,7 @@
 {
-  "generated_at_et": "2026-12-27 05:52 PM ET",
+  "generated_at_et": "2026-12-28 04:32 PM ET",
   "pick_count": 2,
-  "slate_count": 10,
+  "slate_count": 11,
   "picks": [
     {
       "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
@@ -15,11 +15,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -154",
-      "fd_o35": "FanDuel +168",
+      "fd_o25": "FanDuel -158",
+      "fd_o35": "FanDuel +160",
       "main_point": 2.5,
-      "main_over_price": -154,
-      "fd_line": "FanDuel Over 2.5 (-154)",
+      "main_over_price": -158,
+      "fd_line": "FanDuel Over 2.5 (-158)",
       "proj_xg": 3.29,
       "home_tactical_proxies": {
         "season_goals_for": 1.3529411764705883,
@@ -31,7 +31,7 @@
         "away_goals_for": 1.2222222222222223,
         "away_goals_against": 2.3333333333333335,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.2941176470588236,
@@ -43,14 +43,14 @@
         "away_goals_for": 1.5,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 64.0,
       "p35_pct": 41.9,
       "verdict_25": "CLEARS 2.5 (STRONG LEAN)",
-      "verdict_35": "PASS (+6.3%)",
-      "edge_25_pct": 6.1,
-      "edge_35_pct": 6.3,
+      "verdict_35": "PASS (+5.3%)",
+      "edge_25_pct": 5.7,
+      "edge_35_pct": 5.3,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
         "HOME_GOALS_BASED_ESTIMATE",
@@ -60,8 +60,8 @@
       "verdict": "CLEARS 2.5 (STRONG LEAN)",
       "model_prob": 0.6396,
       "mixed_parlay_eligible": false,
-      "edge_pct": 6.1,
-      "selected_odds": -154,
+      "edge_pct": 5.7,
+      "selected_odds": -158,
       "decision": "STRONG LEAN"
     },
     {
@@ -76,11 +76,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -158",
+      "fd_o25": "FanDuel -160",
       "fd_o35": "FanDuel +168",
       "main_point": 2.5,
-      "main_over_price": -158,
-      "fd_line": "FanDuel Over 2.5 (-158)",
+      "main_over_price": -160,
+      "fd_line": "FanDuel Over 2.5 (-160)",
       "proj_xg": 3.24,
       "home_tactical_proxies": {
         "season_goals_for": 1.3529411764705883,
@@ -92,7 +92,7 @@
         "away_goals_for": 0.8888888888888888,
         "away_goals_against": 2.111111111111111,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 0.9411764705882353,
@@ -104,13 +104,13 @@
         "away_goals_for": 1.1111111111111112,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 62.8,
       "p35_pct": 40.5,
       "verdict_25": "CLEARS 2.5 (STRONG LEAN)",
       "verdict_35": "PASS (+5.0%)",
-      "edge_25_pct": 4.5,
+      "edge_25_pct": 4.2,
       "edge_35_pct": 5.0,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
@@ -121,8 +121,8 @@
       "verdict": "CLEARS 2.5 (STRONG LEAN)",
       "model_prob": 0.6275,
       "mixed_parlay_eligible": false,
-      "edge_pct": 4.5,
-      "selected_odds": -158,
+      "edge_pct": 4.2,
+      "selected_odds": -160,
       "decision": "STRONG LEAN"
     }
   ],
@@ -139,11 +139,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -154",
-      "fd_o35": "FanDuel +168",
+      "fd_o25": "FanDuel -158",
+      "fd_o35": "FanDuel +160",
       "main_point": 2.5,
-      "main_over_price": -154,
-      "fd_line": "FanDuel Over 2.5 (-154)",
+      "main_over_price": -158,
+      "fd_line": "FanDuel Over 2.5 (-158)",
       "proj_xg": 3.29,
       "home_tactical_proxies": {
         "season_goals_for": 1.3529411764705883,
@@ -155,7 +155,7 @@
         "away_goals_for": 1.2222222222222223,
         "away_goals_against": 2.3333333333333335,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.2941176470588236,
@@ -167,14 +167,14 @@
         "away_goals_for": 1.5,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 64.0,
       "p35_pct": 41.9,
       "verdict_25": "CLEARS 2.5 (STRONG LEAN)",
-      "verdict_35": "PASS (+6.3%)",
-      "edge_25_pct": 6.1,
-      "edge_35_pct": 6.3,
+      "verdict_35": "PASS (+5.3%)",
+      "edge_25_pct": 5.7,
+      "edge_35_pct": 5.3,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
         "HOME_GOALS_BASED_ESTIMATE",
@@ -193,11 +193,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -158",
+      "fd_o25": "FanDuel -160",
       "fd_o35": "FanDuel +168",
       "main_point": 2.5,
-      "main_over_price": -158,
-      "fd_line": "FanDuel Over 2.5 (-158)",
+      "main_over_price": -160,
+      "fd_line": "FanDuel Over 2.5 (-160)",
       "proj_xg": 3.24,
       "home_tactical_proxies": {
         "season_goals_for": 1.3529411764705883,
@@ -209,7 +209,7 @@
         "away_goals_for": 0.8888888888888888,
         "away_goals_against": 2.111111111111111,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 0.9411764705882353,
@@ -221,13 +221,13 @@
         "away_goals_for": 1.1111111111111112,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 62.8,
       "p35_pct": 40.5,
       "verdict_25": "CLEARS 2.5 (STRONG LEAN)",
       "verdict_35": "PASS (+5.0%)",
-      "edge_25_pct": 4.5,
+      "edge_25_pct": 4.2,
       "edge_35_pct": 5.0,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
@@ -247,11 +247,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -178",
-      "fd_o35": "FanDuel +142",
+      "fd_o25": "FanDuel -188",
+      "fd_o35": "FanDuel +136",
       "main_point": 2.5,
-      "main_over_price": -178,
-      "fd_line": "FanDuel Over 2.5 (-178)",
+      "main_over_price": -188,
+      "fd_line": "FanDuel Over 2.5 (-188)",
       "proj_xg": 3.04,
       "home_tactical_proxies": {
         "season_goals_for": 1.0588235294117647,
@@ -263,7 +263,7 @@
         "away_goals_for": 1.1111111111111112,
         "away_goals_against": 2.5555555555555554,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.9411764705882353,
@@ -275,14 +275,14 @@
         "away_goals_for": 1.75,
         "away_goals_against": 1.875,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 58.5,
       "p35_pct": 36.1,
-      "verdict_25": "PASS (-2.5%)",
-      "verdict_35": "PASS (-3.2%)",
-      "edge_25_pct": -2.5,
-      "edge_35_pct": -3.2,
+      "verdict_25": "PASS (-3.7%)",
+      "verdict_35": "PASS (-4.2%)",
+      "edge_25_pct": -3.7,
+      "edge_35_pct": -4.2,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
         "HOME_GOALS_BASED_ESTIMATE",
@@ -317,7 +317,7 @@
         "away_goals_for": 0.625,
         "away_goals_against": 2.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.7058823529411764,
@@ -329,7 +329,7 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 57.9,
       "p35_pct": 35.5,
@@ -355,11 +355,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -164",
-      "fd_o35": "FanDuel +158",
+      "fd_o25": "FanDuel -176",
+      "fd_o35": "FanDuel +148",
       "main_point": 2.5,
-      "main_over_price": -164,
-      "fd_line": "FanDuel Over 2.5 (-164)",
+      "main_over_price": -176,
+      "fd_line": "FanDuel Over 2.5 (-176)",
       "proj_xg": 2.96,
       "home_tactical_proxies": {
         "season_goals_for": 1.0588235294117647,
@@ -371,7 +371,7 @@
         "away_goals_for": 0.7777777777777778,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 2.0,
@@ -383,14 +383,14 @@
         "away_goals_for": 1.875,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 56.9,
       "p35_pct": 34.5,
-      "verdict_25": "PASS (-2.4%)",
-      "verdict_35": "PASS (-2.4%)",
-      "edge_25_pct": -2.4,
-      "edge_35_pct": -2.4,
+      "verdict_25": "PASS (-3.8%)",
+      "verdict_35": "PASS (-3.9%)",
+      "edge_25_pct": -3.8,
+      "edge_35_pct": -3.9,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
         "HOME_GOALS_BASED_ESTIMATE",
@@ -409,11 +409,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -245",
-      "fd_o35": "FanDuel +106",
+      "fd_o25": "FanDuel -230",
+      "fd_o35": "FanDuel +116",
       "main_point": 3.5,
-      "main_over_price": 106,
-      "fd_line": "FanDuel Over 3.5 (+106)",
+      "main_over_price": 116,
+      "fd_line": "FanDuel Over 3.5 (+116)",
       "proj_xg": 2.79,
       "home_tactical_proxies": {
         "season_goals_for": 1.8235294117647058,
@@ -425,7 +425,7 @@
         "away_goals_for": 2.25,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.411764705882353,
@@ -437,14 +437,14 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 52.8,
       "p35_pct": 30.5,
-      "verdict_25": "PASS (-14.9%)",
-      "verdict_35": "PASS (-15.7%)",
-      "edge_25_pct": -14.9,
-      "edge_35_pct": -15.7,
+      "verdict_25": "PASS (-13.7%)",
+      "verdict_35": "PASS (-13.6%)",
+      "edge_25_pct": -13.7,
+      "edge_35_pct": -13.6,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
         "HOME_GOALS_BASED_ESTIMATE",
@@ -463,11 +463,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -140",
-      "fd_o35": "FanDuel +186",
-      "main_point": 3.5,
-      "main_over_price": 186,
-      "fd_line": "FanDuel Over 3.5 (+186)",
+      "fd_o25": "FanDuel -132",
+      "fd_o35": "FanDuel +194",
+      "main_point": 2.5,
+      "main_over_price": -132,
+      "fd_line": "FanDuel Over 2.5 (-132)",
       "proj_xg": 2.74,
       "home_tactical_proxies": {
         "season_goals_for": 0.8823529411764706,
@@ -479,7 +479,7 @@
         "away_goals_for": 0.7777777777777778,
         "away_goals_against": 1.2222222222222223,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.7058823529411764,
@@ -491,14 +491,14 @@
         "away_goals_for": 1.1111111111111112,
         "away_goals_against": 0.8888888888888888,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 51.6,
       "p35_pct": 29.5,
-      "verdict_25": "PASS (-3.9%)",
-      "verdict_35": "PASS (-3.8%)",
-      "edge_25_pct": -3.9,
-      "edge_35_pct": -3.8,
+      "verdict_25": "PASS (-2.6%)",
+      "verdict_35": "PASS (-2.9%)",
+      "edge_25_pct": -2.6,
+      "edge_35_pct": -2.9,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
         "HOME_GOALS_BASED_ESTIMATE",
@@ -517,11 +517,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -122",
+      "fd_o25": "FanDuel -120",
       "fd_o35": "FanDuel +210",
       "main_point": 2.5,
-      "main_over_price": -122,
-      "fd_line": "FanDuel Over 2.5 (-122)",
+      "main_over_price": -120,
+      "fd_line": "FanDuel Over 2.5 (-120)",
       "proj_xg": 2.67,
       "home_tactical_proxies": {
         "season_goals_for": 1.5294117647058822,
@@ -533,7 +533,7 @@
         "away_goals_for": 1.875,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.0,
@@ -545,14 +545,68 @@
         "away_goals_for": 1.0,
         "away_goals_against": 1.7777777777777777,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 50.0,
       "p35_pct": 28.0,
-      "verdict_25": "PASS (-2.4%)",
+      "verdict_25": "PASS (-1.9%)",
       "verdict_35": "PASS (-2.8%)",
-      "edge_25_pct": -2.4,
+      "edge_25_pct": -1.9,
       "edge_35_pct": -2.8,
+      "flags": [
+        "STARTING_XI_UNAVAILABLE",
+        "HOME_GOALS_BASED_ESTIMATE",
+        "AWAY_GOALS_BASED_ESTIMATE"
+      ]
+    },
+    {
+      "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
+      "sport": "soccer_epl",
+      "home_team": "Leeds United",
+      "away_team": "Everton",
+      "matchup": "Everton @ Leeds United",
+      "commence_time": "2027-01-01T20:00:00Z",
+      "time_et": "Fri 03:00 PM ET",
+      "league": "EPL",
+      "retail_book": "FanDuel",
+      "book_25": "FanDuel",
+      "book_35": "FanDuel",
+      "fd_o25": "FanDuel +110",
+      "fd_o35": "FanDuel +290",
+      "main_point": 2.5,
+      "main_over_price": 110,
+      "fd_line": "FanDuel Over 2.5 (+110)",
+      "proj_xg": 2.45,
+      "home_tactical_proxies": {
+        "season_goals_for": 1.2941176470588236,
+        "season_goals_against": 0.8235294117647058,
+        "recent_goals_for": 1.0,
+        "recent_goals_against": 1.0,
+        "home_goals_for": 1.875,
+        "home_goals_against": 0.5,
+        "away_goals_for": 0.7777777777777778,
+        "away_goals_against": 1.1111111111111112,
+        "source": "ESPN_GOALS",
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
+      },
+      "away_tactical_proxies": {
+        "season_goals_for": 1.0588235294117647,
+        "season_goals_against": 1.4705882352941178,
+        "recent_goals_for": 1.0,
+        "recent_goals_against": 2.0,
+        "home_goals_for": 1.375,
+        "home_goals_against": 1.25,
+        "away_goals_for": 0.7777777777777778,
+        "away_goals_against": 1.6666666666666667,
+        "source": "ESPN_GOALS",
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
+      },
+      "p25_pct": 44.2,
+      "p35_pct": 23.1,
+      "verdict_25": "PASS (-1.2%)",
+      "verdict_35": "PASS (-1.3%)",
+      "edge_25_pct": -1.2,
+      "edge_35_pct": -1.3,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
         "HOME_GOALS_BASED_ESTIMATE",
@@ -571,11 +625,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel -130",
-      "fd_o35": "FanDuel +198",
+      "fd_o25": "FanDuel -120",
+      "fd_o35": "FanDuel +210",
       "main_point": 2.5,
-      "main_over_price": -130,
-      "fd_line": "FanDuel Over 2.5 (-130)",
+      "main_over_price": -120,
+      "fd_line": "FanDuel Over 2.5 (-120)",
       "proj_xg": 2.27,
       "home_tactical_proxies": {
         "season_goals_for": 1.0588235294117647,
@@ -587,7 +641,7 @@
         "away_goals_for": 0.75,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 2.1176470588235294,
@@ -599,14 +653,14 @@
         "away_goals_for": 1.6666666666666667,
         "away_goals_against": 0.8888888888888888,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 39.7,
       "p35_pct": 19.5,
-      "verdict_25": "PASS (-14.1%)",
-      "verdict_35": "PASS (-12.4%)",
-      "edge_25_pct": -14.1,
-      "edge_35_pct": -12.4,
+      "verdict_25": "PASS (-12.2%)",
+      "verdict_35": "PASS (-11.2%)",
+      "edge_25_pct": -12.2,
+      "edge_35_pct": -11.2,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
         "HOME_GOALS_BASED_ESTIMATE",
@@ -625,11 +679,11 @@
       "retail_book": "FanDuel",
       "book_25": "FanDuel",
       "book_35": "FanDuel",
-      "fd_o25": "FanDuel +110",
-      "fd_o35": "FanDuel +280",
+      "fd_o25": "FanDuel +114",
+      "fd_o35": "FanDuel +290",
       "main_point": 2.5,
-      "main_over_price": 110,
-      "fd_line": "FanDuel Over 2.5 (+110)",
+      "main_over_price": 114,
+      "fd_line": "FanDuel Over 2.5 (+114)",
       "proj_xg": 2.07,
       "home_tactical_proxies": {
         "season_goals_for": 1.3529411764705883,
@@ -641,7 +695,7 @@
         "away_goals_for": 1.25,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "away_tactical_proxies": {
         "season_goals_for": 1.2941176470588236,
@@ -653,14 +707,14 @@
         "away_goals_for": 0.7777777777777778,
         "away_goals_against": 1.1111111111111112,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-27T22:52:18.713977+00:00"
+        "observed_at": "2026-12-28T21:32:07.835963+00:00"
       },
       "p25_pct": 34.3,
       "p35_pct": 15.6,
-      "verdict_25": "PASS (-11.1%)",
-      "verdict_35": "PASS (-9.4%)",
-      "edge_25_pct": -11.1,
-      "edge_35_pct": -9.4,
+      "verdict_25": "PASS (-10.2%)",
+      "verdict_35": "PASS (-8.8%)",
+      "edge_25_pct": -10.2,
+      "edge_35_pct": -8.8,
       "flags": [
         "STARTING_XI_UNAVAILABLE",
         "HOME_GOALS_BASED_ESTIMATE",
