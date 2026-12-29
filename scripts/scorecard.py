@@ -1,5 +1,6 @@
 """Archive pre-kickoff recommendations and grade them against ESPN final scores."""
 
+import csv
 import json
 import re
 import unicodedata
@@ -17,6 +18,8 @@ ESPN_LEAGUES = {
     "soccer_spain_la_liga": "esp.1",
     "soccer_germany_bundesliga": "ger.1",
     "soccer_italy_serie_a": "ita.1",
+    "soccer_france_ligue_one": "fra.1",
+    "soccer_portugal_primeira_liga": "por.1",
 }
 
 
@@ -155,7 +158,10 @@ def grade(pick, scores):
     if total is None:
         return "pending"
     line = float(pick["target_line"].split()[-1])
-    return "win" if total > line else "loss" if total < line else "push"
+    if total == line:
+        return "push"
+    wins = total < line if pick["target_line"].startswith("Under") else total > line
+    return "win" if wins else "loss"
 
 
 def profit(price):
@@ -242,12 +248,88 @@ def update(results_dir, now):
     for day in sorted(daily, reverse=True):
         for category, items in daily[day].items():
             lines.append(f"| {day} | {category} | {' | '.join(stats(items))} |")
-    lines += ["", "Straight picks use the latest archived pre-kickoff issue per match, including later passes; "
-              "parlay-only legs are not straights. Straight dates are kickoff dates; parlay dates are publication dates. "
-              "Tickets published on the same ET date with identical matches and lines are deduplicated at first publication. "
-              "A loss settles a parlay; pushes remove legs; unresolved tickets are pending.",
-              "", "One unit is risked per recommendation. Win rate excludes pushes and pending; ROI divides net units "
-              "by settled stakes. Scores are regulation only; unmatched, abandoned, and extra-time games remain pending. "
-              "Historical market logs without reliable pre-kickoff timestamps and prior tickets are excluded. "
-              "Recommendations are not verified wagers; combined mixed-book prices are indicative.", ""]
+    lines += ["", "[Grading methodology](../docs/RULES.md#performance)", ""]
     (results_dir / "SOCCER_PERFORMANCE.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+HISTORY_FIELDS = [
+    "issued", "data_source", "event_id", "sport", "commence_time", "home_team", "away_team", "league", "matchup",
+    "target_line", "selected_odds", "retail_book", "model_prob", "edge_pct", "tier", "decision",
+    "blocked", "proj_xg", "lambda_home", "lambda_away", "reason",
+]
+
+
+def seed_history(results_dir):
+    """Migrate only timestamped pre-match 2.5 evaluations, without regrading tiers."""
+    events, latest, _ = load_history(results_dir / "soccer_history.jsonl")
+    rows = []
+    for eid, (issued, picks) in latest.items():
+        event = events[eid]
+        candidates = [p for p in picks if p["target_line"] in ("Over 2.5", "Under 2.5")]
+        if not any(p["target_line"] == "Over 2.5" for p in candidates):
+            price = re.search(r"([+-]\d+)\s*$", event.get("fd_o25", ""))
+            candidates.append({"target_line": "Over 2.5", "selected_odds": int(price[1]) if price else None,
+                               "decision": "PASS", "model_prob": (event["p25_pct"] / 100)
+                               if event.get("p25_pct") is not None else None,
+                               "edge_pct": event.get("edge_25_pct")})
+        for pick in candidates:
+            tier = pick["decision"]
+            rows.append({**event, **pick, "issued": issued.isoformat(), "data_source": "historical_snapshot", "tier": tier,
+                         "decision": "PLAY" if tier in ("TOP PRIORITY", "STRONG LEAN", "PARLAY LEG") else "PASS",
+                         "blocked": False, "reason": "Historical pre-kickoff snapshot"})
+    return rows
+
+
+def append_history(results_dir, rows):
+    path = results_dir / "history_log.csv"
+    if not path.exists():
+        rows = seed_history(results_dir) + rows
+        existing = set()
+    else:
+        with path.open(newline="", encoding="utf-8") as handle:
+            existing = {(r["issued"], r["event_id"], r["target_line"]) for r in csv.DictReader(handle)}
+    needs_header = not path.exists()
+    with path.open("a", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=HISTORY_FIELDS, extrasaction="ignore")
+        if needs_header:
+            writer.writeheader()
+        for row in rows:
+            key = (row["issued"], row["event_id"], row["target_line"])
+            if key not in existing:
+                writer.writerow(row)
+                existing.add(key)
+
+
+def performance(results_dir):
+    """Latest pre-kickoff evaluation per event/side, using regulation score cache."""
+    path = results_dir / "history_log.csv"
+    latest = {}
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                issued = timestamp(row["issued"])
+                if issued >= timestamp(row["commence_time"]):
+                    continue
+                key = (row["event_id"], row["target_line"])
+                if key not in latest or timestamp(latest[key]["issued"]) < issued:
+                    latest[key] = row
+    scores_path = results_dir / "soccer_scores.json"
+    scores = json.loads(scores_path.read_text(encoding="utf-8")) if scores_path.exists() else {}
+    groups = {"PLAY": [], "PASS": []}
+    unpriced = {"PLAY": 0, "PASS": 0}
+    for row in latest.values():
+        if row.get("blocked") in ("True", "true", "1"):
+            continue
+        decision = row["decision"]
+        if not row.get("selected_odds"):
+            unpriced[decision] += 1
+            continue
+        result = grade(row, scores)
+        net = profit(row["selected_odds"]) if result == "win" else -1.0 if result == "loss" else 0.0
+        groups[decision].append((result, net))
+    lines = ["## PLAY vs. PASS Performance Scorecard", "",
+             "| Decision | W-L-P | Win % | Pending | Units | ROI | Unpriced |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    for decision, items in groups.items():
+        lines.append(f"| {decision} | {' | '.join(stats(items))} | {unpriced[decision]} |")
+    return lines

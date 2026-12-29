@@ -1,30 +1,38 @@
-# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-28 09:24 PM ET
+## PLAY vs. PASS Performance Scorecard
 
-## Qualifying Half-Goal Plays (Including Parlay-Only Legs)
+| Decision | W-L-P | Win % | Pending | Units | ROI | Unpriced |
+|---|---:|---:|---:|---:|---:|---:|
+| PLAY | 3-2-0 | 60.0% | 2 | -0.59 | -11.8% | 0 |
+| PASS | 10-11-0 | 47.6% | 12 | -3.42 | -16.3% | 11 |
 
-| Rank | Time (ET) | League | Matchup | Market O2.5 | Market O3.5 | Proj xG | Clearance Call | Edge | Decision |
-|---:|---|---|---|---|---|---:|---|---:|---|
-| 1 | Wed 02:30 PM ET | EPL | Bournemouth @ Crystal Palace | FanDuel -158 | FanDuel +168 | 3.29 | **CLEARS 2.5 (STRONG LEAN)** | +5.7% | **STRONG LEAN** |
-| 2 | Wed 02:30 PM ET | EPL | Sunderland @ Manchester United | FanDuel -160 | FanDuel +168 | 3.24 | **CLEARS 2.5 (STRONG LEAN)** | +4.2% | **STRONG LEAN** |
+## Table 1: Over 2.5 Totals
 
-## Parlays (No Duplicate Matches Per Ticket)
+| Start ET | League | Matchup | Proj (A-H) | Pick / Odds | Edge | Win % | Tier | Decision | Reason |
+|---|---|---|---:|---|---:|---:|---|---|---|
+| 2026-12-29 02:30 PM | EPL | Brighton and Hove Albion @ Tottenham Hotspur | 1.43-0.90 | Over 2.5 / FanDuel -120 | -13.2% | 41.3% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 2.34 proj xG (1.43-0.90), -13.2% edge |
+| 2026-12-29 02:30 PM | EPL | Leeds United @ Hull City | 0.94-1.20 | Over 2.5 / FanDuel +110 | -11.7% | 35.9% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 2.13 proj xG (0.94-1.20), -11.7% edge |
+| 2026-12-29 03:15 PM | EPL | Manchester City @ Everton | 1.71-1.22 | Over 2.5 / FanDuel -178 | -7.8% | 56.2% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 2.94 proj xG (1.71-1.22), -7.8% edge |
+| 2026-12-30 02:30 PM | EPL | Bournemouth @ Crystal Palace | 1.68-1.60 | Over 2.5 / FanDuel -158 | +2.6% | 63.8% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 3.29 proj xG (1.68-1.60), +2.6% edge |
+| 2026-12-30 02:30 PM | EPL | Sunderland @ Manchester United | 1.54-1.59 | Over 2.5 / FanDuel -160 | -1.0% | 60.6% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 3.13 proj xG (1.54-1.59), -1.0% edge |
+| 2026-12-30 02:30 PM | EPL | Brentford @ Coventry City | 1.88-1.13 | Over 2.5 / FanDuel -170 | -5.0% | 58.0% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 3.01 proj xG (1.88-1.13), -5.0% edge |
+| 2026-12-30 02:30 PM | EPL | Arsenal @ Fulham | 1.72-0.92 | Over 2.5 / FanDuel -132 | -7.8% | 49.1% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 2.64 proj xG (1.72-0.92), -7.8% edge |
+| 2026-12-30 02:30 PM | EPL | Nottingham Forest @ Newcastle United | 1.16-1.50 | Over 2.5 / FanDuel -120 | -4.8% | 49.7% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 2.66 proj xG (1.16-1.50), -4.8% edge |
+| 2026-12-30 03:15 PM | EPL | Chelsea @ Ipswich Town | 1.88-1.29 | Over 2.5 / FanDuel -170 | -1.4% | 61.5% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 3.18 proj xG (1.88-1.29), -1.4% edge |
+| 2026-12-30 03:15 PM | EPL | Liverpool @ Aston Villa | 1.28-1.49 | Over 2.5 / FanDuel -230 | -17.5% | 52.2% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 2.76 proj xG (1.28-1.49), -17.5% edge |
+| 2027-01-01 03:00 PM | EPL | Everton @ Leeds United | 0.82-1.58 | Over 2.5 / FanDuel +110 | -4.4% | 43.2% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: 2.41 proj xG (0.82-1.58), -4.4% edge |
 
-Parlays require 3–8 qualifying legs priced from -360 to -185. Combined odds are indicative products of listed individual prices; mixed-book prices may not be available on a single ticket.
+## Table 2: Under 2.5 Totals
 
-*Not enough qualifying selections for a parlay.*
-
-## Full 96-Hour Match Board
-
-| Time (ET) | League | Matchup | Proj xG | P(O2.5) | P(O3.5) | FD Line / Fallback | Verdict 2.5 | Verdict 3.5 | Flags |
-|---|---|---|---:|---:|---:|---|---|---|---|
-| Wed 02:30 PM ET | EPL | Bournemouth @ Crystal Palace | 3.29 | 64.0% | 41.9% | FanDuel Over 2.5 (-158) | CLEARS 2.5 (STRONG LEAN) | PASS (+6.3%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Wed 02:30 PM ET | EPL | Sunderland @ Manchester United | 3.24 | 62.8% | 40.5% | FanDuel Over 2.5 (-160) | CLEARS 2.5 (STRONG LEAN) | PASS (+5.0%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Wed 03:15 PM ET | EPL | Chelsea @ Ipswich Town | 3.04 | 58.5% | 36.1% | FanDuel Over 2.5 (-170) | PASS (-1.5%) | PASS (-1.7%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Wed 02:30 PM ET | EPL | Brentford @ Coventry City | 3.01 | 57.9% | 35.5% | FanDuel Over 2.5 (-170) | PASS (-2.1%) | PASS (-2.3%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Tue 03:15 PM ET | EPL | Manchester City @ Everton | 2.96 | 56.9% | 34.5% | FanDuel Over 2.5 (-178) | PASS (-4.1%) | PASS (-4.8%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Wed 03:15 PM ET | EPL | Liverpool @ Aston Villa | 2.79 | 52.8% | 30.5% | FanDuel Over 3.5 (+116) | PASS (-13.7%) | PASS (-13.6%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Wed 02:30 PM ET | EPL | Arsenal @ Fulham | 2.74 | 51.6% | 29.5% | FanDuel Over 2.5 (-132) | PASS (-2.6%) | PASS (-2.9%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Wed 02:30 PM ET | EPL | Nottingham Forest @ Newcastle United | 2.67 | 50.0% | 28.0% | FanDuel Over 2.5 (-120) | PASS (-1.9%) | PASS (-2.8%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Fri 03:00 PM ET | EPL | Everton @ Leeds United | 2.45 | 44.2% | 23.1% | FanDuel Over 2.5 (+110) | PASS (-1.2%) | PASS (-1.3%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Tue 02:30 PM ET | EPL | Brighton and Hove Albion @ Tottenham Hotspur | 2.27 | 39.7% | 19.5% | FanDuel Over 2.5 (-120) | PASS (-12.2%) | PASS (-11.2%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Tue 02:30 PM ET | EPL | Leeds United @ Hull City | 2.07 | 34.3% | 15.6% | FanDuel Over 2.5 (+110) | PASS (-11.1%) | PASS (-9.1%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
+| Start ET | League | Matchup | Proj (A-H) | Pick / Odds | Edge | Win % | Tier | Decision | Reason |
+|---|---|---|---:|---|---:|---:|---|---|---|
+| 2026-12-29 02:30 PM | EPL | Brighton and Hove Albion @ Tottenham Hotspur | 1.43-0.90 | Under 2.5 / Odds unavailable | N/A | 58.7% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 2.34 proj xG (1.43-0.90) |
+| 2026-12-29 02:30 PM | EPL | Leeds United @ Hull City | 0.94-1.20 | Under 2.5 / Odds unavailable | N/A | 64.1% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 2.13 proj xG (0.94-1.20) |
+| 2026-12-29 03:15 PM | EPL | Manchester City @ Everton | 1.71-1.22 | Under 2.5 / Odds unavailable | N/A | 43.8% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 2.94 proj xG (1.71-1.22) |
+| 2026-12-30 02:30 PM | EPL | Bournemouth @ Crystal Palace | 1.68-1.60 | Under 2.5 / Odds unavailable | N/A | 36.2% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 3.29 proj xG (1.68-1.60) |
+| 2026-12-30 02:30 PM | EPL | Sunderland @ Manchester United | 1.54-1.59 | Under 2.5 / Odds unavailable | N/A | 39.4% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 3.13 proj xG (1.54-1.59) |
+| 2026-12-30 02:30 PM | EPL | Brentford @ Coventry City | 1.88-1.13 | Under 2.5 / Odds unavailable | N/A | 42.0% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 3.01 proj xG (1.88-1.13) |
+| 2026-12-30 02:30 PM | EPL | Arsenal @ Fulham | 1.72-0.92 | Under 2.5 / Odds unavailable | N/A | 50.9% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 2.64 proj xG (1.72-0.92) |
+| 2026-12-30 02:30 PM | EPL | Nottingham Forest @ Newcastle United | 1.16-1.50 | Under 2.5 / Odds unavailable | N/A | 50.3% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 2.66 proj xG (1.16-1.50) |
+| 2026-12-30 03:15 PM | EPL | Chelsea @ Ipswich Town | 1.88-1.29 | Under 2.5 / Odds unavailable | N/A | 38.5% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 3.18 proj xG (1.88-1.29) |
+| 2026-12-30 03:15 PM | EPL | Liverpool @ Aston Villa | 1.28-1.49 | Under 2.5 / Odds unavailable | N/A | 47.8% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 2.76 proj xG (1.28-1.49) |
+| 2027-01-01 03:00 PM | EPL | Everton @ Leeds United | 0.82-1.58 | Under 2.5 / Odds unavailable | N/A | 56.8% | PASS | PASS | Saved snapshot; Squad data incomplete; style unavailable; goals-based estimate; Passed: odds unavailable; 2.41 proj xG (0.82-1.58) |

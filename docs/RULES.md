@@ -1,0 +1,203 @@
+# Model rules and data contracts
+
+## Structured feeds only
+
+No HTML pages, embedded JavaScript, scraping, or Understat requests are used.
+The historical scraper entry point delegates to the same production pipeline.
+
+The Odds API supplies the next 96 hours of fixtures and totals. Both bulk and
+per-event alternate queries specify **`bookmakers=fanduel,draftkings`**. FanDuel
+is preferred per side, then DraftKings; a missing Under price can use DraftKings
+even when FanDuel has an Over price. No synthetic price, de-vig adjustment,
+sharp-book input, or bookmaker-derived goal expectation is used.
+
+FPL `https://fantasy.premierleague.com/api/bootstrap-static/` supplies every EPL
+squad player's status, next-round chance, minutes, starts, xG/90, xA/90, xGI/90,
+xGA/90, saves and actual goals conceded. Save fraction is saves divided by saves
+plus actual goals conceded when both exist and the denominator is nonzero.
+Next-round chance is retained for audit; the explicit status weights below
+govern the adjustment, not an invented injury probability.
+
+ESPN public JSON standings, teams, schedules, scoreboards, rosters, athlete
+statistics and match summaries cover EPL, La Liga, Bundesliga, Serie A, Ligue 1,
+Primeira Liga and Champions League. Athlete statistics references are followed
+only on ESPN API hosts; otherwise the public athlete stats endpoint is queried.
+All roster players, including unavailable players, are retained. Goalkeeper
+save percentage is taken from the feed or calculated from saves/goals conceded.
+Per-90 rates are read directly or calculated from explicit totals and minutes.
+Missing fields are `null`, **never zero-filled or relabeled goals/assists as xG/xA**.
+
+**Coverage limitation:** these public ESPN feeds do not guarantee injuries,
+player xG/xGA, expected goals for every historic match, or pressing/low-block
+statistics for every league. An adapter cannot manufacture that coverage.
+Unavailable squad/player/style data is flagged in JSON; its adjustment is
+neutral where the necessary comparison cannot be made. A roster's omission
+of an injury is not evidence that the squad is fully fit.
+
+ESPN match summaries supply expected goals where published; completed-match
+team statistics are cached in `results/match_metrics.json` to avoid repeatedly
+fetching an entire season. Standings and completed schedules supply an
+explicitly flagged `GOALS_BASED_ESTIMATE` when complete shot-derived xG history
+is unavailable. Future, non-final and extra-time games are excluded from form.
+If schedule history is incomplete, season standings remain usable and
+`HORIZON_DATA_INCOMPLETE` is flagged. If a venue has no matches, the season's
+overall rate is used. Missing last-10 fields in older caches use season rates,
+not the last-five sample masquerading as ten games.
+
+Successful team rates are cached by league/season for at most 30 days.
+Season-only refreshes do not renew the timestamp of cached rolling rates.
+Old scraped xG caches are not accepted. Squad data is fetched fresh each run;
+the previous snapshot is used only to detect returns, not to claim current
+availability. Transient 429/5xx errors receive bounded retries respecting
+Retry-After; failures warn without bypassing restrictions. Bulk odds failures
+abort publication rather than publishing an apparently successful empty slate.
+
+## Continuous goal expectations
+
+For each team and each direction (creation/concession), the base rate is:
+
+`0.45 * season venue rate + 0.35 * last-10 overall rate + 0.20 * last-5 overall rate`.
+
+Short seasons use all completed matches available in the respective windows.
+Home base lambda averages home creation with away concession; away base lambda
+averages away creation with home concession.
+
+Regular starters are inferred by starts then minutes in a 1/4/4/2 positional
+allocation unless explicitly identified as regular starters. ESPN's structured
+XI, when available within two hours of kickoff, identifies incoming players.
+Replacements are matched one-to-one within position, preferring explicit
+replacement IDs, confirmed incoming starters, specific role, then starts/minutes.
+Another regular starter is not also counted as a replacement. Without a
+confirmed XI the replacement is a **projection**, not an asserted team-sheet fact.
+An unlogged or zero-minute incoming youth player's rates use the squad's
+minutes-weighted position baseline. The baseline and missing comparisons are
+flagged and exported.
+
+For forwards/creators, the adjustment is the sum of
+`weight * (replacement xGI/90 - starter xGI/90)`, bounded per team to
+**[-0.45, +0.10] goals**. Injured/out and suspended players weigh 1.0; doubtful
+players weigh 0.5. Explicitly unavailable players also weigh 1.0. Unknown status
+does not imply an absence.
+
+For defenders, the opponent's adjustment is
+`weight * 0.25 * (replacement xGA/90 - starter xGA/90)`.
+The 0.25 share prevents treating a defender's team-level concession rate as an
+entire independent team defense. Goalkeepers combine this component and
+`4 * (starter save fraction - replacement save fraction)` with equal weight
+when both exist (use the available component otherwise). Four is the reference
+shots-on-target exposure, not a measured match-specific shot count.
+The aggregate defensive adjustment is bounded to **[-0.25, +0.35] goals**.
+Returning starters reverse the comparison, improving or worsening the
+opposition's expectation according to their relative ability. Returns require
+a previous unavailable status observed within seven days and remain marked
+for seven days; historical rates are not claimed to be causal injury effects.
+
+The tactical multiplier is `exp(interaction)`, with:
+
+- creation `c = tanh((attack rate - 1.4) / 1.4)` and opposing vulnerability
+  `v = tanh((opponent concession rate - 1.4) / 1.4)`;
+- open-play signal `o = tanh((open-play chances/90 - 8) / 8)`;
+- each pressing signal `p = tanh(published pressing intensity)`;
+- opposing low-block signal `b` constrained to [0, 1];
+- `interaction = 0.06*c*v + 0.04*o*v + 0.04*p*opposing_p
+  - 0.08*b*(1 + max(0, -attacking replacement delta))`.
+
+Missing published style signals contribute zero, with a coverage flag.
+Thus high creation against vulnerability and mutual pressing can boost rates,
+while a low block suppresses a depleted attack. These are transparent heuristic
+coefficients, not claimed fitted/calibrated effects.
+
+Final lambda is base lambda times the tactical multiplier, plus own attacking
+and opposing defensive replacement deltas, with a numerical floor of 0.01.
+**Only postponed/cancelled fixtures are hard-blocked.** Missing XIs, weak attacks,
+competition stage, price, style and injuries are never binary kill switches.
+An event without sufficient team rates stays exported with null probabilities
+and a PASS, rather than inventing a model. Match status is flagged unverified
+when a unique ESPN fixture cannot be matched.
+
+## Dixon-Coles probabilities and decisions
+
+The joint score distribution is the product of the two Poisson probabilities
+with the standard Dixon-Coles corrections at 0-0, 0-1, 1-0 and 1-1, using rho
+-0.11 constrained to its nonnegative-probability range for the current lambdas.
+Under 2.5 is the exact sum of the six scores with total at most two;
+Over 2.5 is its complement. There is no truncated grid or lost-tail
+renormalization. Standard Dixon-Coles corrections cancel for 2.5 totals
+(all four corrected cells are below the line). This is a Dixon-Coles
+low-score dependence model, not an additional shared-goal bivariate parameter.
+
+`edge_pct = 100 * (model probability - raw American-odds implied probability)`.
+Thresholds use full precision, not rounded table values:
+
+| Tier | Minimum edge | Minimum win probability | Decision |
+|---|---:|---:|---|
+| TOP PRIORITY | +6.0 percentage points | 60.0% | PLAY |
+| STRONG LEAN | +3.0 percentage points | 56.0% | PLAY |
+| PASS | Below either qualifying conjunction, or unpriced/unmodeled | - | PASS |
+
+Over and Under are evaluated independently with their own quoted prices.
+Cancelled/postponed markets remain visible but are PASS and excluded from ROI.
+There are no xG clearance gates, price cutoffs, or parlay-only overrides.
+The new report replaces the old Over 3.5/parlay presentation; no new parlay
+tickets are published. Previously published tickets remain in the legacy report.
+
+## Performance
+
+`results/history_log.csv` is append-only, with both sides of **every** evaluation,
+including PASS, missing prices, missing team data and blocked events.
+The first run seeds it from the latest reliably timestamped pre-kickoff
+`soccer_history.jsonl` snapshots. Historical 2.5 recommendations keep their
+original classification (including published parlay legs as PLAY); events
+without a 2.5 recommendation become historical Over 2.5 PASS observations.
+No historical Under price is invented, no old recommendation is reclassified
+using today's thresholds, and records without reliable publication times from
+`daily_market_log.csv` are not fabricated into graded history.
+
+Scorecards select the latest pre-kickoff evaluation per event/side. Historical
+and new models are combined, so historical performance is **not** a backtest
+of the upgraded model. Scores come from ESPN regulation results cached in
+`soccer_scores.json`. Missing/ambiguous results, extra time and abandoned games
+remain pending. PLAY and PASS use one-unit hypothetical stakes per priced
+evaluation; PASS units/ROI are counterfactual, not placed bets. Unpriced entries
+are counted separately and excluded from win rate and ROI. Win rate excludes
+pending/pushes; ROI divides net units by settled stakes. A cancelled/postponed
+evaluation is excluded from settlement. Refreshes cannot double-count a market.
+
+The existing `soccer_history.jsonl`, score cache and legacy
+`SOCCER_PERFORMANCE.md` remain available; the latter also retains prior
+Over 3.5 picks and published parlays. The legacy report treats only TOP PRIORITY
+and STRONG LEAN selections as straights, grouped by kickoff ET date, with
+parlay-only legs excluded from its straight bucket. Published tickets are
+deduplicated at first publication by ET publication date and event/line legs.
+A loss settles a ticket; pushes remove legs; unresolved tickets stay pending.
+Listed mixed-book ticket prices are indicative products, not verified wagers.
+
+## Output
+
+`results/README.md` contains only the performance scorecard, Table 1 (Over 2.5)
+and Table 2 (Under 2.5), in that order. Rows are chronological by timezone-aware
+kickoff (including ET dates and daylight saving time). Every row is a single
+physical Markdown line, with no HTML breaks, pipes inside cells, embedded
+newlines or methodology paragraphs. Reasons contain a short squad/style signal
+and a numerical projection/edge conclusion.
+
+`results/daily_slate.json` schema version 2 contains:
+
+- `generated_at` (UTC), `generated_at_et`, `slate_count` and `pick_count`;
+- `matches`: all evaluated matches, with lambdas, status, flags, squads, raw
+  team metrics, replacement audit details, tactical multipliers and both markets;
+- `evaluations`: exactly two market records per match, with `target_line`,
+  `selected_odds`, `model_prob` (fraction), `win_pct`, `edge_pct` (percentage
+  points), `tier`, `decision` (`PLAY` or `PASS`), `blocked` and `reason`;
+- `picks`: PLAY markets, with legacy `decision` tier labels for existing consumers;
+- `full_board`: compatibility alias of `matches`; `parlays`: empty for new runs.
+
+The same payload is written atomically to the legacy `soccer_slate.json` path.
+JSON retains unrounded numbers and uses `null`, never NaN.
+Each evaluation and history row records its `data_source` (`live_run`,
+`historical_snapshot` or `saved_snapshot_reevaluation`).
+The checked-in initial export is a re-evaluation of the repository's saved
+pre-upgrade snapshot, **not a live refresh**: it cannot supply unavailable
+Under prices, squad rates or last-10 observations. Its provenance and coverage
+flags identify those gaps. A production run with `ODDS_API_KEY` and network
+access replaces it with fresh structured feeds.
