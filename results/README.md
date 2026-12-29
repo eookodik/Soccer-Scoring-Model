@@ -1,4 +1,4 @@
-# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-28 07:38 PM ET
+# Soccer Sharp Overs Slate (2.5 / 3.5) — 2026-12-28 09:24 PM ET
 
 ## Qualifying Half-Goal Plays (Including Parlay-Only Legs)
 
@@ -27,4 +27,4 @@ Parlays require 3–8 qualifying legs priced from -360 to -185. Combined odds ar
 | Wed 02:30 PM ET | EPL | Nottingham Forest @ Newcastle United | 2.67 | 50.0% | 28.0% | FanDuel Over 2.5 (-120) | PASS (-1.9%) | PASS (-2.8%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
 | Fri 03:00 PM ET | EPL | Everton @ Leeds United | 2.45 | 44.2% | 23.1% | FanDuel Over 2.5 (+110) | PASS (-1.2%) | PASS (-1.3%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
 | Tue 02:30 PM ET | EPL | Brighton and Hove Albion @ Tottenham Hotspur | 2.27 | 39.7% | 19.5% | FanDuel Over 2.5 (-120) | PASS (-12.2%) | PASS (-11.2%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
-| Tue 02:30 PM ET | EPL | Leeds United @ Hull City | 2.07 | 34.3% | 15.6% | FanDuel Over 2.5 (+114) | PASS (-10.2%) | PASS (-8.8%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
+| Tue 02:30 PM ET | EPL | Leeds United @ Hull City | 2.07 | 34.3% | 15.6% | FanDuel Over 2.5 (+110) | PASS (-11.1%) | PASS (-9.1%) | STARTING_XI_UNAVAILABLE, HOME_GOALS_BASED_ESTIMATE, AWAY_GOALS_BASED_ESTIMATE |
