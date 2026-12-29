@@ -3,14 +3,14 @@
 | Decision | W-L-P | Win % | Pending | Units | ROI | Unpriced |
 |---|---:|---:|---:|---:|---:|---:|
 | PLAY | 3-2-0 | 60.0% | 10 | -0.59 | -11.8% | 0 |
-| PASS | 10-11-0 | 47.6% | 39 | -3.42 | -16.3% | 6 |
+| PASS | 10-11-0 | 47.6% | 41 | -3.42 | -16.3% | 6 |
 
 ## Table 1: Over 2.5 Totals
 
 | Start ET | League | Matchup | Proj (A-H) | Pick / Odds | Edge | Win % | Tier | Decision | Reason |
 |---|---|---|---:|---|---:|---:|---|---|---|
 | 2026-12-29 01:45 PM | Primeira Liga | Famalicão @ Casa Pia | 1.80-1.25 | Over 2.5 / Odds unavailable | N/A | 58.7% | PASS | PASS | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 3.04 proj xG (1.80-1.25) |
-| 2026-12-29 02:30 PM | EPL | Brighton and Hove Albion @ Tottenham Hotspur | 1.24-0.92 | Over 2.5 / FanDuel -134 | -20.6% | 36.7% | PASS | PASS | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.16 proj xG (1.24-0.92), -20.6% edge |
+| 2026-12-29 02:30 PM | EPL | Brighton and Hove Albion @ Tottenham Hotspur | 1.24-0.92 | Over 2.5 / FanDuel -140 | -21.7% | 36.7% | PASS | PASS | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.16 proj xG (1.24-0.92), -21.7% edge |
 | 2026-12-29 02:30 PM | EPL | Leeds United @ Hull City | 1.23-1.00 | Over 2.5 / FanDuel +104 | -10.5% | 38.5% | PASS | PASS | Nobel Mendy DOUBT, Lewie Coyle OUT; net atk -0.22/+0.00, def +0.29/+0.00; style unavailable; goals-based estimate; Passed: 2.23 proj xG (1.23-1.00), -10.5% edge |
 | 2026-12-29 03:15 PM | EPL | Manchester City @ Everton | 1.68-1.35 | Over 2.5 / FanDuel -178 | -5.6% | 58.4% | PASS | PASS | Norberto Bercique Gomes Betu OUT; net atk +0.10/+0.00, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 3.03 proj xG (1.68-1.35), -5.6% edge |
 | 2026-12-29 03:45 PM | Primeira Liga | Sporting Lisbon @ Benfica | 1.58-1.88 | Over 2.5 / Odds unavailable | N/A | 67.0% | PASS | PASS | Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 3.45 proj xG (1.58-1.88) |
@@ -35,13 +35,14 @@
 | 2027-01-02 10:00 AM | EPL | Hull City @ Sunderland | 1.06-0.89 | Over 2.5 / FanDuel +130 | -12.6% | 30.9% | PASS | PASS | Enzo Le Fée DOUBT, Nilson Angulo SUSP; net atk -0.45/-0.22, def +0.00/+0.29; style unavailable; goals-based estimate; Passed: 1.95 proj xG (1.06-0.89), -12.6% edge |
 | 2027-01-02 10:15 AM | La Liga | Valencia @ Levante | 1.65-1.35 | Over 2.5 / FanDuel -106 | +6.3% | 57.8% | STRONG LEAN | PLAY | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.00 proj xG (1.65-1.35), +6.3% edge |
 | 2027-01-02 11:00 AM | Ligue 1 | Marseille @ Brest | 1.51-1.32 | Over 2.5 / FanDuel -150 | -6.2% | 53.8% | PASS | PASS | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.83 proj xG (1.51-1.32), -6.2% edge |
+| 2027-01-02 12:00 PM | Serie A | Frosinone @ AS Roma | 1.74-2.63 | Over 2.5 / FanDuel -500 | -2.3% | 81.1% | PASS | PASS | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 4.36 proj xG (1.74-2.63), -2.3% edge |
 
 ## Table 2: Under 2.5 Totals
 
 | Start ET | League | Matchup | Proj (A-H) | Pick / Odds | Edge | Win % | Tier | Decision | Reason |
 |---|---|---|---:|---|---:|---:|---|---|---|
 | 2026-12-29 01:45 PM | Primeira Liga | Famalicão @ Casa Pia | 1.80-1.25 | Under 2.5 / Odds unavailable | N/A | 41.3% | PASS | PASS | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 3.04 proj xG (1.80-1.25) |
-| 2026-12-29 02:30 PM | EPL | Brighton and Hove Albion @ Tottenham Hotspur | 1.24-0.92 | Under 2.5 / FanDuel +110 | +15.7% | 63.3% | TOP PRIORITY | PLAY | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 2.16 proj xG (1.24-0.92), +15.7% edge |
+| 2026-12-29 02:30 PM | EPL | Brighton and Hove Albion @ Tottenham Hotspur | 1.24-0.92 | Under 2.5 / FanDuel +114 | +16.6% | 63.3% | TOP PRIORITY | PLAY | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 2.16 proj xG (1.24-0.92), +16.6% edge |
 | 2026-12-29 02:30 PM | EPL | Leeds United @ Hull City | 1.23-1.00 | Under 2.5 / FanDuel -128 | +5.4% | 61.5% | STRONG LEAN | PLAY | Nobel Mendy DOUBT, Lewie Coyle OUT; net atk -0.22/+0.00, def +0.29/+0.00; style unavailable; goals-based estimate; Play: 2.23 proj xG (1.23-1.00), +5.4% edge |
 | 2026-12-29 03:15 PM | EPL | Manchester City @ Everton | 1.68-1.35 | Under 2.5 / FanDuel +142 | +0.3% | 41.6% | PASS | PASS | Norberto Bercique Gomes Betu OUT; net atk +0.10/+0.00, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 3.03 proj xG (1.68-1.35), +0.3% edge |
 | 2026-12-29 03:45 PM | Primeira Liga | Sporting Lisbon @ Benfica | 1.58-1.88 | Under 2.5 / Odds unavailable | N/A | 33.0% | PASS | PASS | Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 3.45 proj xG (1.58-1.88) |
@@ -66,3 +67,4 @@
 | 2027-01-02 10:00 AM | EPL | Hull City @ Sunderland | 1.06-0.89 | Under 2.5 / FanDuel -158 | +7.9% | 69.1% | TOP PRIORITY | PLAY | Enzo Le Fée DOUBT, Nilson Angulo SUSP; net atk -0.45/-0.22, def +0.00/+0.29; style unavailable; goals-based estimate; Play: 1.95 proj xG (1.06-0.89), +7.9% edge |
 | 2027-01-02 10:15 AM | La Liga | Valencia @ Levante | 1.65-1.35 | Under 2.5 / FanDuel -114 | -11.0% | 42.2% | PASS | PASS | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.00 proj xG (1.65-1.35), -11.0% edge |
 | 2027-01-02 11:00 AM | Ligue 1 | Marseille @ Brest | 1.51-1.32 | Under 2.5 / FanDuel +118 | +0.3% | 46.2% | PASS | PASS | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.83 proj xG (1.51-1.32), +0.3% edge |
+| 2027-01-02 12:00 PM | Serie A | Frosinone @ AS Roma | 1.74-2.63 | Under 2.5 / FanDuel +340 | -3.8% | 18.9% | PASS | PASS | No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 4.36 proj xG (1.74-2.63), -3.8% edge |
