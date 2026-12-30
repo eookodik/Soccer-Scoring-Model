@@ -528,7 +528,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:1",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:2": {
       "players": [
@@ -1202,7 +1202,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:2",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:3": {
       "players": [
@@ -1732,7 +1732,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:3",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:4": {
       "players": [
@@ -2262,7 +2262,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:4",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:5": {
       "players": [
@@ -2327,8 +2327,8 @@
             "Boscagli"
           ],
           "position": "DEF",
-          "status": "a",
-          "chance_of_playing_next_round": 100.0,
+          "status": "d",
+          "chance_of_playing_next_round": 75.0,
           "minutes": 1125.0,
           "starts": 15.0,
           "xg90": 0.04,
@@ -2936,7 +2936,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:5",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:6": {
       "players": [
@@ -3610,7 +3610,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:6",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:7": {
       "players": [
@@ -4284,7 +4284,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:7",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:8": {
       "players": [
@@ -4976,7 +4976,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:8",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:9": {
       "players": [
@@ -5221,8 +5221,8 @@
             "Grealish"
           ],
           "position": "MID",
-          "status": null,
-          "chance_of_playing_next_round": 0.0,
+          "status": "a",
+          "chance_of_playing_next_round": 100.0,
           "minutes": 814.0,
           "starts": 8.0,
           "xg90": 0.05,
@@ -5280,8 +5280,8 @@
           "minutes": 148.0,
           "starts": 1.0,
           "xg90": 0.62,
-          "xa90": 0.1,
-          "xgi90": 0.72,
+          "xa90": 0.09,
+          "xgi90": 0.71,
           "xga90": 0.57,
           "saves": 0.0,
           "save_pct": null
@@ -5450,11 +5450,9 @@
         }
       ],
       "source": "FPL",
-      "flags": [
-        "AVAILABILITY_INCOMPLETE"
-      ],
+      "flags": [],
       "team_id": "fpl:9",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:10": {
       "players": [
@@ -6002,7 +6000,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:10",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:11": {
       "players": [
@@ -6110,7 +6108,7 @@
           "xg90": 0.1,
           "xa90": 0.01,
           "xgi90": 0.11,
-          "xga90": 1.65,
+          "xga90": 1.67,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6128,7 +6126,7 @@
           "xg90": 0.0,
           "xa90": 0.0,
           "xgi90": 0.0,
-          "xga90": 0.7,
+          "xga90": 1.1,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6146,7 +6144,7 @@
           "xg90": 0.06,
           "xa90": 0.01,
           "xgi90": 0.07,
-          "xga90": 1.58,
+          "xga90": 1.59,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6200,7 +6198,7 @@
           "xg90": 0.0,
           "xa90": 0.08,
           "xgi90": 0.08,
-          "xga90": 1.53,
+          "xga90": 1.56,
           "saves": 0.0,
           "save_pct": 0.0,
           "returned_at": "2026-12-29T22:13:50.071520+00:00",
@@ -6256,7 +6254,7 @@
           "xg90": 0.0,
           "xa90": 0.03,
           "xgi90": 0.03,
-          "xga90": 2.33,
+          "xga90": 2.48,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6271,9 +6269,9 @@
           "chance_of_playing_next_round": 100.0,
           "minutes": 1214.0,
           "starts": 14.0,
-          "xg90": 0.25,
+          "xg90": 0.26,
           "xa90": 0.13,
-          "xgi90": 0.38,
+          "xgi90": 0.39,
           "xga90": 1.71,
           "saves": 0.0,
           "save_pct": 0.0
@@ -6328,7 +6326,7 @@
           "xg90": 0.03,
           "xa90": 0.03,
           "xgi90": 0.06,
-          "xga90": 1.75,
+          "xga90": 1.77,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6346,7 +6344,7 @@
           "xg90": 0.04,
           "xa90": 0.07,
           "xgi90": 0.11,
-          "xga90": 1.62,
+          "xga90": 1.64,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6526,7 +6524,7 @@
           "xg90": 0.52,
           "xa90": 0.04,
           "xgi90": 0.56,
-          "xga90": 2.14,
+          "xga90": 2.24,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6580,7 +6578,7 @@
           "xg90": 0.0,
           "xa90": 0.0,
           "xgi90": 0.0,
-          "xga90": 1.62,
+          "xga90": 1.64,
           "saves": 75.0,
           "save_pct": 0.7731958762886598
         },
@@ -6598,7 +6596,7 @@
           "xg90": 0.1,
           "xa90": 0.01,
           "xgi90": 0.11,
-          "xga90": 1.91,
+          "xga90": 2.06,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6634,7 +6632,7 @@
           "xg90": 0.0,
           "xa90": 0.01,
           "xgi90": 0.01,
-          "xga90": 1.67,
+          "xga90": 1.68,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6687,10 +6685,10 @@
           "chance_of_playing_next_round": 100.0,
           "minutes": 393.0,
           "starts": 3.0,
-          "xg90": 0.28,
+          "xg90": 0.27,
           "xa90": 0.21,
-          "xgi90": 0.49,
-          "xga90": 1.61,
+          "xgi90": 0.48,
+          "xga90": 1.66,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6708,7 +6706,7 @@
           "xg90": 0.13,
           "xa90": 0.02,
           "xgi90": 0.15,
-          "xga90": 3.33,
+          "xga90": 3.35,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -6782,15 +6780,33 @@
           "xg90": 0.0,
           "xa90": 0.1,
           "xgi90": 0.1,
-          "xga90": 3.52,
+          "xga90": 3.57,
           "saves": 0.0,
           "save_pct": 0.0
+        },
+        {
+          "id": "692",
+          "name": "Ben Robinson",
+          "aliases": [
+            "Robinson"
+          ],
+          "position": "DEF",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": 0.0,
+          "xa90": 0.0,
+          "xgi90": 0.0,
+          "xga90": 0.0,
+          "saves": 0.0,
+          "save_pct": null
         }
       ],
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:11",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:12": {
       "players": [
@@ -7446,7 +7462,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:12",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:13": {
       "players": [
@@ -7464,7 +7480,7 @@
           "xg90": 0.13,
           "xa90": 0.19,
           "xgi90": 0.32,
-          "xga90": 1.38,
+          "xga90": 1.37,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -7500,7 +7516,7 @@
           "xg90": 0.04,
           "xa90": 0.0,
           "xgi90": 0.04,
-          "xga90": 1.51,
+          "xga90": 1.5,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -7625,10 +7641,10 @@
           "chance_of_playing_next_round": 100.0,
           "minutes": 828.0,
           "starts": 7.0,
-          "xg90": 0.19,
+          "xg90": 0.2,
           "xa90": 0.08,
-          "xgi90": 0.27,
-          "xga90": 1.24,
+          "xgi90": 0.28,
+          "xga90": 1.23,
           "saves": 0.0,
           "save_pct": 0.0,
           "returned_at": "2026-12-29T22:13:50.071520+00:00",
@@ -7684,7 +7700,7 @@
           "xg90": 0.04,
           "xa90": 0.08,
           "xgi90": 0.12,
-          "xga90": 1.07,
+          "xga90": 1.06,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -7825,10 +7841,10 @@
           "chance_of_playing_next_round": 100.0,
           "minutes": 297.0,
           "starts": 1.0,
-          "xg90": 0.34,
+          "xg90": 0.39,
           "xa90": 0.11,
-          "xgi90": 0.45,
-          "xga90": 1.93,
+          "xgi90": 0.5,
+          "xga90": 1.92,
           "saves": 0.0,
           "save_pct": 0.0
         },
@@ -8034,7 +8050,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:13",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:14": {
       "players": [
@@ -8744,7 +8760,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:14",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:15": {
       "players": [
@@ -9346,7 +9362,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:15",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:16": {
       "players": [
@@ -10002,7 +10018,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:16",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:17": {
       "players": [
@@ -10640,7 +10656,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:17",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:18": {
       "players": [
@@ -11206,7 +11222,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:18",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:19": {
       "players": [
@@ -11972,7 +11988,7 @@
         "AVAILABILITY_INCOMPLETE"
       ],
       "team_id": "fpl:19",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "fpl:20": {
       "players": [
@@ -12610,7 +12626,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:20",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     }
   },
   "esp.1": {
@@ -13087,7 +13103,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:1068",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:83": {
       "players": [
@@ -13622,7 +13638,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:83",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:88": {
       "players": [
@@ -14112,7 +14128,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:88",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:1538": {
       "players": [
@@ -14617,7 +14633,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:1538",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:101": {
       "players": [
@@ -15122,7 +15138,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:101",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:89": {
       "players": [
@@ -15642,7 +15658,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:89",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:94": {
       "players": [
@@ -16177,7 +16193,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:94",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     }
   },
   "ita.1": {
@@ -16729,7 +16745,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:103",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:104": {
       "players": [
@@ -17189,7 +17205,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:104",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:2925": {
       "players": [
@@ -17679,7 +17695,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2925",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:109": {
       "players": [
@@ -18169,7 +18185,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:109",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:4057": {
       "players": [
@@ -18614,7 +18630,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:4057",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:3263": {
       "players": [
@@ -19134,7 +19150,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:3263",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:112": {
       "players": [
@@ -19624,7 +19640,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:112",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:4007": {
       "players": [
@@ -20114,7 +20130,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:4007",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:239": {
       "players": [
@@ -20619,7 +20635,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:239",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:17530": {
       "players": [
@@ -21169,7 +21185,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:17530",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     }
   },
   "fra.1": {
@@ -21721,7 +21737,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:172",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:174": {
       "players": [
@@ -22211,7 +22227,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:174",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:7868": {
       "players": [
@@ -22641,7 +22657,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:7868",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:6997": {
       "players": [
@@ -23056,7 +23072,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:6997",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:273": {
       "players": [
@@ -23501,7 +23517,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:273",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:176": {
       "players": [
@@ -24006,7 +24022,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:176",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:2502": {
       "players": [
@@ -24496,7 +24512,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2502",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:169": {
       "players": [
@@ -24971,7 +24987,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:169",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:179": {
       "players": [
@@ -25351,6 +25367,21 @@
           "save_pct": null
         },
         {
+          "id": "297121",
+          "name": "Jacen Russell-Rowe",
+          "position": "FWD",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0
+        },
+        {
           "id": "306664",
           "name": "Casper Tengstedt",
           "position": "FWD",
@@ -25461,7 +25492,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:179",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:170": {
       "players": [
@@ -25936,7 +25967,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:170",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     }
   },
   "por.1": {
@@ -26428,7 +26459,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:21613",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:12216": {
       "players": [
@@ -26933,7 +26964,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:12216",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     },
     "espn:12215": {
       "players": [
@@ -27393,7 +27424,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:12215",
-      "observed_at": "2026-12-29T22:13:50.071520+00:00"
+      "observed_at": "2026-12-30T00:37:15.286172+00:00"
     }
   }
 }
