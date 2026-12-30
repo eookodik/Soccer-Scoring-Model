@@ -251,16 +251,36 @@ def team_metrics(slug, provider=None):
 
 
 def valid_metrics(data):
-    fields = ["season_goals_for", "season_goals_against",
-              "home_goals_for", "home_goals_against", "away_goals_for", "away_goals_against",
-              "recent_goals_for", "recent_goals_against"]
-    if isinstance(data, dict) and data.get("source") == "ESPN_XG":
-        fields += [f"{period}_xg_{side}" for period in ("season", "last10", "recent", "home", "away")
-                   for side in ("for", "against")]
-    return isinstance(data, dict) and all(
-        isinstance(data.get(field), (int, float)) and not isinstance(data[field], bool)
-        and math.isfinite(data[field]) and data[field] >= 0
-        for field in fields) and data.get("source") in ("ESPN_GOALS", "ESPN_SEASON_GOALS", "ESPN_XG")
+    if not isinstance(data, dict) or data.get("source") not in ("ESPN_GOALS", "ESPN_SEASON_GOALS", "ESPN_XG"):
+        return False
+    fields = [f"{period}_{kind}_{side}" for period in ("season", "last10", "recent", "home", "away")
+              for kind in ("goals", "xg") for side in ("for", "against")]
+    if any(data.get(f"season_goals_{side}") is None for side in ("for", "against")):
+        return False
+    return all(data.get(field) is None or (
+        isinstance(data[field], (int, float)) and not isinstance(data[field], bool)
+        and math.isfinite(data[field]) and data[field] >= 0) for field in fields)
+
+
+def market_total(books, event_books):
+    """Infer a total from a two-sided, same-book 2.5 market after removing vig."""
+    for key in RETAIL_BOOKS:
+        for market_key in ("totals", "alternate_totals"):
+            for source in (books, event_books):
+                over, under = extract_totals(find_book(source, [key]), 2.5, market_key)
+                if over is None or under is None or abs(over) < 100 or abs(under) < 100:
+                    continue
+                over_prob, under_prob = implied_prob(over), implied_prob(under)
+                target = over_prob / (over_prob + under_prob)
+                low, high = 0.0, 30.0
+                for _ in range(60):
+                    mid = (low + high) / 2
+                    if 1 - model.under_probability(mid / 2, mid / 2) < target:
+                        low = mid
+                    else:
+                        high = mid
+                return (low + high) / 2
+    return None
 
 def find_team(name, pool):
     n = clean_name(name)
@@ -337,13 +357,18 @@ def extract_totals(book, pt_target, market_key="totals"):
 
 
 def select_total(books, event_books, target, priority=RETAIL_BOOKS, side="Over"):
+    choices = []
     for key in priority:
         for market_key in ("totals", "alternate_totals"):
             for source in (books, event_books):
                 over, under = extract_totals(find_book(source, [key]), target, market_key)
-                if (over if side == "Over" else under) is not None:
-                    return over, under, key
-    return None, None, None
+                price = over if side == "Over" else under
+                if price is not None and abs(price) >= 100:
+                    choices.append((price, over, under, key))
+    if not choices:
+        return None, None, None
+    _, over, under, key = max(choices, key=lambda choice: choice[0])
+    return over, under, key
 
 
 def main():

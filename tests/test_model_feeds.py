@@ -18,6 +18,8 @@ class ModelTests(unittest.TestCase):
         self.assertAlmostEqual(model.rate({"home_xg_for": 2, "season_xg_for": 1.8,
                                           "last10_xg_for": 1, "recent_xg_for": 3},
                                          "home", "for"), 1.85)
+        self.assertAlmostEqual(model.rate({"season_goals_for": 2, "home_goals_for": 3,
+                                          "recent_goals_for": 1}, "home", "for"), 2.25)
 
     def test_net_attack_doubtful_and_better_replacement(self):
         starter = player("star", status="i", regular_starter=True, xgi=.8)
@@ -100,13 +102,17 @@ class ModelTests(unittest.TestCase):
 
     def test_strict_edge_probability_conjunctions(self):
         for probability, edge, expected in (
-            (.60, 6, "TOP PRIORITY"), (.5999, 6, "STRONG LEAN"),
-            (.60, 5.999, "STRONG LEAN"), (.56, 3, "STRONG LEAN"),
+            (.60, 6, "TOP PRIORITY"), (.5999, 6, "PASS"),
+            (.60, 5.999, "STRONG LEAN"), (.56, 3, "PASS"),
             (.55999, 10, "PASS"), (.9, 2.9999, "PASS"), (.9, -1, "PASS"),
             (None, None, "PASS"),
         ):
             with self.subTest(probability=probability, edge=edge):
                 self.assertEqual(model.tier(probability, edge), expected)
+        self.assertEqual(model.tier(.7, 10, -165), "TOP PRIORITY")
+        self.assertEqual(model.tier(.7, 10, -166), "PASS")
+        self.assertEqual(model.tier(.6, .01, -150, alternate=True), "STRONG LEAN")
+        self.assertEqual(model.tier(.6, 0, -150, alternate=True), "PASS")
 
 
 class FeedTests(unittest.TestCase):

@@ -23,63 +23,50 @@ def cell(value):
 
 
 def reason(row, projection, flags):
-    signals = []
-    if projection:
-        for side in ("home", "away"):
-            delta = projection[f"{side}_delta"]
-            for detail in delta["details"]:
-                action = {"returning": "back", "i": "OUT", "s": "SUSP", "d": "DOUBT", "u": "OUT"}[detail["status"]]
-                signals.append(f'{detail["player"][:28]} {action}')
-        if signals:
-            signals = [", ".join(signals[:2]),
-                       f'net atk {projection["home_delta"]["attack"]:+.2f}/{projection["away_delta"]["attack"]:+.2f}'
-                       f', def {projection["home_delta"]["defense"]:+.2f}/{projection["away_delta"]["defense"]:+.2f}']
-        elif any("SQUAD_UNAVAILABLE" in flag or "AVAILABILITY_INCOMPLETE" in flag for flag in flags):
-            signals.append("Squad data incomplete")
-        else:
-            signals.append("No reported starter absences")
-        if "STYLE_DATA_UNAVAILABLE" in flags:
-            signals.append("style unavailable")
-        else:
-            signals.append(f'matchup {projection["home_multiplier"]:.2f}/{projection["away_multiplier"]:.2f}x')
-        if "GOALS_BASED_ESTIMATE" in flags:
-            signals.append("goals-based estimate")
-        if any("PLAYER_METRICS_UNAVAILABLE" in flag for flag in flags):
-            signals.append("player rates incomplete")
-        summary = f'{row["proj_xg"]:.2f} proj xG ({row["lambda_away"]:.2f}-{row["lambda_home"]:.2f})'
-    else:
-        summary = "Team metrics unavailable"
     if row["blocked"]:
-        conclusion = "Passed: postponed/cancelled"
+        conclusion = "Postponed/cancelled"
+    elif projection is None:
+        conclusion = "Team rates and two-sided market unavailable"
     elif row["selected_odds"] is None:
-        conclusion = f"Passed: odds unavailable; {summary}"
+        conclusion = "Odds unavailable"
+    elif row["selected_odds"] < -165:
+        conclusion = "Price exceeds cap"
+    elif row["model_prob"] < .60:
+        conclusion = "Win probability below minimum"
+    elif row["decision"] == "PASS":
+        conclusion = "Insufficient edge"
     else:
-        edge = f'{row["edge_pct"]:+.1f}% edge' if row["edge_pct"] is not None else "edge unavailable"
-        conclusion = f'{"Play" if row["decision"] == "PLAY" else "Passed"}: {summary}, {edge}'
-    signal = "; ".join(signals)
-    if len(signal) > 120:
-        signal = signal[:117] + "..."
-    return cell("; ".join([signal, conclusion]) if signal else conclusion)
+        conclusion = "Qualifies"
+    source = ("market-implied estimate" if "MARKET_IMPLIED_ESTIMATE" in flags else
+              "goals-based estimate" if "GOALS_BASED_ESTIMATE" in flags else "xG-based estimate")
+    return cell(f"{conclusion}; {source}" if projection else conclusion)
 
 
 def render(results_dir, evaluations):
     lines = scorecard.performance(results_dir)
-    for side, number in (("Over", 1), ("Under", 2)):
-        lines += ["", f"## Table {number}: {side} 2.5 Totals", "",
-                  "| Start ET | League | Matchup | Proj (A-H) | Pick / Odds | Edge | Win % | Tier | Decision | Reason |",
-                  "|---|---|---|---:|---|---:|---:|---|---|---|"]
-        rows = [row for row in evaluations if row["target_line"] == f"{side} 2.5"]
-        rows.sort(key=lambda row: scorecard.timestamp(row["commence_time"]))
+    if any(row.get("data_source") == "saved_snapshot_reevaluation" for row in evaluations):
+        lines += ["", "Saved snapshot re-evaluated with current rules; prices and alternate availability are not live."]
+    lines += ["", "## Match evaluations"]
+    events = {}
+    for row in sorted(evaluations, key=lambda row: scorecard.timestamp(row["commence_time"])):
+        events.setdefault(row["event_id"], []).append(row)
+    if not events:
+        lines += ["", "No matches in the next 96 hours."]
+    for rows in events.values():
+        event = rows[0]
+        projection = (f'{event["lambda_away"]:.2f}-{event["lambda_home"]:.2f}'
+                      if event["lambda_home"] is not None else "Unavailable")
+        lines += ["", f'### {cell(event["matchup"])}', "",
+                  f'{cell(event["time_et"])} ET - {cell(event["league"])} - Projection (A-H): {projection}',
+                  "", "| Market | Odds | Win % | Edge | Decision | Reason |",
+                  "|---|---|---:|---:|---|---|"]
         for row in rows:
-            projection = f'{row["lambda_away"]:.2f}-{row["lambda_home"]:.2f}' if row["lambda_home"] is not None else "Unavailable"
             price = f'{row["retail_book"]} {row["selected_odds"]:+d}' if row["selected_odds"] is not None else "Odds unavailable"
             edge = f'{row["edge_pct"]:+.1f}%' if row["edge_pct"] is not None else "N/A"
             probability = f'{row["model_prob"] * 100:.1f}%' if row["model_prob"] is not None else "N/A"
-            values = [row["time_et"], row["league"], row["matchup"], projection,
-                      f'{side} 2.5 / {price}', edge, probability, row["tier"], row["decision"], row["reason"]]
+            decision = f'PLAY ({row["tier"]})' if row["decision"] == "PLAY" else "PASS"
+            values = [row["target_line"], price, probability, edge, decision, row["reason"]]
             lines.append("| " + " | ".join(cell(value) for value in values) + " |")
-        if not rows:
-            lines.append("| - | - | No matches in the next 96 hours | - | - | - | - | - | - | - |")
     (results_dir / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -149,12 +136,34 @@ def run(p):
                 if stats and (stats.get("source") == "ESPN_SEASON_GOALS"
                               or not any(key.startswith("last10_") for key in stats)):
                     flags.append(f"{label}_HORIZON_DATA_INCOMPLETE")
-            if not all(stats and stats.get("source") == "ESPN_XG" for stats in (hs, aws)):
+            if not all(stats and all(stats.get(f"season_xg_{side}") is not None
+                                     for side in ("for", "against")) for stats in (hs, aws)):
                 flags.append("GOALS_BASED_ESTIMATE")
             if not all(stats and all(stats.get(field) is not None for field in
                                     ("open_play_chances", "pressing_intensity", "low_block")) for stats in (hs, aws)):
                 flags.append("STYLE_DATA_UNAVAILABLE")
+                print(f"[INFO] {away} @ {home}: missing style metrics use neutral adjustments")
+            books = event.get("bookmakers", [])
+            alternates = p.get_alternates(api_key, sport, event["id"])
             projection = model.project(hs, aws, hsq, asq) if hs and aws else None
+            if projection and "GOALS_BASED_ESTIMATE" in flags:
+                print(f"[INFO] {away} @ {home}: using goals-based rates where xG is unavailable")
+            if not projection:
+                total = p.market_total(books, alternates)
+                if total is not None:
+                    known, venue = (hs, "home") if hs else (aws, "away")
+                    if known:
+                        attack = model.rate(known, venue, "for")
+                        defense = model.rate(known, venue, "against")
+                        share = attack / (attack + defense) if attack + defense else .5
+                        home_share = share if hs else 1 - share
+                    else:
+                        home_share = .5
+                    projection = {"lambda_home": total * home_share, "lambda_away": total * (1 - home_share),
+                                  "home_delta": model.squad_delta(hsq), "away_delta": model.squad_delta(asq),
+                                  "home_multiplier": 1.0, "away_multiplier": 1.0}
+                    flags.append("MARKET_IMPLIED_ESTIMATE")
+                    print(f"[INFO] {away} @ {home}: using market-implied total; team rates incomplete")
             lh, la = (projection["lambda_home"], projection["lambda_away"]) if projection else (None, None)
             if projection:
                 for side in ("home", "away"):
@@ -163,8 +172,7 @@ def run(p):
             else:
                 p_over = None
                 flags.append("TACTICAL_DATA_UNAVAILABLE")
-            books = event.get("bookmakers", [])
-            alternates = p.get_alternates(api_key, sport, event["id"])
+                print(f"[WARN] {away} @ {home}: team rates and two-sided market unavailable")
             info = {"issued": issued, "data_source": "live_run", "event_id": event["id"], "sport": sport, "league": league,
                     "home_team": home, "away_team": away, "matchup": f"{away} @ {home}",
                     "commence_time": event["commence_time"],
@@ -172,20 +180,37 @@ def run(p):
                     "lambda_home": lh, "lambda_away": la, "proj_xg": lh + la if projection else None,
                     "blocked": blocked, "match_status": event_status, "flags": sorted(set(flags))}
             markets = []
-            for side in ("Over", "Under"):
-                over, under, book = p.select_total(books, alternates, 2.5, side=side)
+            targets = [("Over", 2.5), ("Under", 2.5)]
+            for side, line in targets:
+                over, under, book = p.select_total(books, alternates, line, side=side)
                 odds = over if side == "Over" else under
-                probability = p_over if side == "Over" or p_over is None else 1 - p_over
-                edge = 100 * (probability - p.implied_prob(odds)) if probability is not None and odds is not None else None
-                tier = model.tier(probability, edge) if not blocked else "PASS"
-                row = {**info, "target_line": f"{side} 2.5", "selected_odds": odds,
+                if line != 2.5 and odds is None:
+                    continue
+                push = 0.0
+                if p_over is None:
+                    probability = None
+                elif line == 2.0:
+                    probability = p_over
+                    push = model.under_probability(lh, la, 2.5) - model.under_probability(lh, la, 2.0)
+                elif line == 1.5:
+                    probability = 1 - model.under_probability(lh, la, 1.5)
+                else:
+                    probability = p_over if side == "Over" else 1 - p_over
+                conditional = probability / (1 - push) if probability is not None and push < 1 else None
+                edge = 100 * (conditional - p.implied_prob(odds)) if conditional is not None and odds is not None else None
+                tier = model.tier(probability, edge, odds, alternate=line != 2.5) if not blocked else "PASS"
+                if side == "Over" and line == 2.5 and p_over is not None and tier == "PASS":
+                    targets.extend((("Over", 1.5), ("Over", 2.0)))
+                row = {**info, "target_line": f"{side} {line:.1f}", "selected_odds": odds,
                        "retail_book": p.BOOK_NAMES.get(book), "model_prob": probability,
+                       "push_prob": push if probability is not None else None,
                        "win_pct": probability * 100 if probability is not None else None,
                        "edge_pct": edge, "tier": tier, "decision": "PASS" if tier == "PASS" else "PLAY"}
                 row["reason"] = reason(row, projection, flags)
                 markets.append(row)
                 evaluations.append(row)
-            best = max(markets, key=lambda row: row["edge_pct"] if row["edge_pct"] is not None else -float("inf"))
+            best = max(markets, key=lambda row: (row["decision"] == "PLAY",
+                       row["edge_pct"] if row["edge_pct"] is not None else -float("inf")))
             board.append({**info, "decision": best["decision"], "tier": best["tier"],
                           "markets": markets, "adjustments": projection,
                           "home_squad": hsq, "away_squad": asq,
