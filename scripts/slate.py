@@ -1,4 +1,4 @@
-"""Evaluate every market, persist snapshots, and render compact chronological tables."""
+"""Evaluate supported markets, persist snapshots, and render chronological tables."""
 
 import json
 from copy import deepcopy
@@ -47,27 +47,52 @@ def render(results_dir, evaluations):
     if any(row.get("data_source") == "saved_snapshot_reevaluation" for row in evaluations):
         lines += ["", "Saved snapshot re-evaluated with current rules; prices and alternate availability are not live."]
     lines += ["", "## Match evaluations"]
-    events = {}
-    for row in sorted(evaluations, key=lambda row: scorecard.timestamp(row["commence_time"])):
-        events.setdefault(row["event_id"], []).append(row)
-    if not events:
+    groups = {}
+    for row in sorted(evaluations, key=lambda row: (scorecard.timestamp(row["commence_time"]),
+                                                    row["event_id"], row["target_line"])):
+        if not scorecard.supported_market(row):
+            continue
+        kickoff = scorecard.timestamp(row["commence_time"]).astimezone(scorecard.ET)
+        groups.setdefault((kickoff.date(), row["league"]), []).append((kickoff, row))
+    if not groups:
         lines += ["", "No matches in the next 96 hours."]
-    for rows in events.values():
-        event = rows[0]
-        projection = (f'{event["lambda_away"]:.2f}-{event["lambda_home"]:.2f}'
-                      if event["lambda_home"] is not None else "Unavailable")
-        lines += ["", f'### {cell(event["matchup"])}', "",
-                  f'{cell(event["time_et"])} ET - {cell(event["league"])} - Projection (A-H): {projection}',
-                  "", "| Market | Odds | Win % | Edge | Decision | Reason |",
-                  "|---|---|---:|---:|---|---|"]
-        for row in rows:
+    for (day, league), rows in groups.items():
+        lines += ["", f'### {day:%b} {day.day}, {day:%Y} — {cell(league)}', "",
+                  "| Time (ET) | Match | Proj (A-H) | Market | Odds | Win % | Edge | Decision | Reason |",
+                  "|---|---|---|---|---|---:|---:|---|---|"]
+        for kickoff, row in rows:
+            projection = (f'{row["lambda_away"]:.2f}-{row["lambda_home"]:.2f}'
+                          if row["lambda_home"] is not None and row["lambda_away"] is not None else "Unavailable")
             price = f'{row["retail_book"]} {row["selected_odds"]:+d}' if row["selected_odds"] is not None else "Odds unavailable"
             edge = f'{row["edge_pct"]:+.1f}%' if row["edge_pct"] is not None else "N/A"
             probability = f'{row["model_prob"] * 100:.1f}%' if row["model_prob"] is not None else "N/A"
             decision = f'PLAY ({row["tier"]})' if row["decision"] == "PLAY" else "PASS"
-            values = [row["target_line"], price, probability, edge, decision, row["reason"]]
+            values = [kickoff.strftime("%I:%M %p"), row["matchup"], projection, row["target_line"],
+                      price, probability, edge, decision, row["reason"]]
             lines.append("| " + " | ".join(cell(value) for value in values) + " |")
     (results_dir / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def evaluate(p, info, projection, line, odds, book):
+    lh, la = info["lambda_home"], info["lambda_away"]
+    push = 0.0
+    if projection is None:
+        probability = None
+    else:
+        over_25, over_35 = p.dixon_coles_half_goals(lh, la)
+        probability = over_35 if line == 3.5 else over_25
+        if line == 2.0:
+            push = model.under_probability(lh, la, 2.5) - model.under_probability(lh, la, 2.0)
+    conditional = probability / (1 - push) if probability is not None and push < 1 else None
+    edge = 100 * (conditional - p.implied_prob(odds)) if conditional is not None and odds is not None else None
+    tier = model.tier(probability, edge, odds, alternate=line == 2.0) if not info["blocked"] else "PASS"
+    row = {**info, "target_line": f"Over {line:.1f}", "selected_odds": odds,
+           "retail_book": p.BOOK_NAMES.get(book), "model_prob": probability,
+           "push_prob": push if probability is not None else None,
+           "win_pct": probability * 100 if probability is not None else None,
+           "edge_pct": edge, "tier": tier, "decision": "PASS" if tier == "PASS" else "PLAY"}
+    row["reason"] = reason(row, projection, info["flags"])
+    return row
 
 
 def run(p):
@@ -180,33 +205,11 @@ def run(p):
                     "lambda_home": lh, "lambda_away": la, "proj_xg": lh + la if projection else None,
                     "blocked": blocked, "match_status": event_status, "flags": sorted(set(flags))}
             markets = []
-            targets = [("Over", 2.5), ("Under", 2.5)]
-            for side, line in targets:
-                over, under, book = p.select_total(books, alternates, line, side=side)
-                odds = over if side == "Over" else under
-                if line != 2.5 and odds is None:
+            for line in (2.5, 3.5, 2.0):
+                odds, _, book = p.select_total(books, alternates, line)
+                if line == 2.0 and (odds is None or odds < -165):
                     continue
-                push = 0.0
-                if p_over is None:
-                    probability = None
-                elif line == 2.0:
-                    probability = p_over
-                    push = model.under_probability(lh, la, 2.5) - model.under_probability(lh, la, 2.0)
-                elif line == 1.5:
-                    probability = 1 - model.under_probability(lh, la, 1.5)
-                else:
-                    probability = p_over if side == "Over" else 1 - p_over
-                conditional = probability / (1 - push) if probability is not None and push < 1 else None
-                edge = 100 * (conditional - p.implied_prob(odds)) if conditional is not None and odds is not None else None
-                tier = model.tier(probability, edge, odds, alternate=line != 2.5) if not blocked else "PASS"
-                if side == "Over" and line == 2.5 and p_over is not None and tier == "PASS":
-                    targets.extend((("Over", 1.5), ("Over", 2.0)))
-                row = {**info, "target_line": f"{side} {line:.1f}", "selected_odds": odds,
-                       "retail_book": p.BOOK_NAMES.get(book), "model_prob": probability,
-                       "push_prob": push if probability is not None else None,
-                       "win_pct": probability * 100 if probability is not None else None,
-                       "edge_pct": edge, "tier": tier, "decision": "PASS" if tier == "PASS" else "PLAY"}
-                row["reason"] = reason(row, projection, flags)
+                row = evaluate(p, info, projection, line, odds, book)
                 markets.append(row)
                 evaluations.append(row)
             best = max(markets, key=lambda row: (row["decision"] == "PLAY",
