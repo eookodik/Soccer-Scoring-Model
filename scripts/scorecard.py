@@ -259,13 +259,21 @@ HISTORY_FIELDS = [
 ]
 
 
+def supported_market(row):
+    line = row.get("target_line")
+    if line in ("Over 2.5", "Over 3.5"):
+        return True
+    price = row.get("selected_odds")
+    return line == "Over 2.0" and price not in (None, "") and int(price) >= -165
+
+
 def seed_history(results_dir):
-    """Migrate only timestamped pre-match 2.5 evaluations, without regrading tiers."""
+    """Migrate supported timestamped pre-match evaluations without regrading tiers."""
     events, latest, _ = load_history(results_dir / "soccer_history.jsonl")
     rows = []
     for eid, (issued, picks) in latest.items():
         event = events[eid]
-        candidates = [p for p in picks if p["target_line"] in ("Over 2.5", "Under 2.5")]
+        candidates = [p for p in picks if supported_market(p)]
         if not any(p["target_line"] == "Over 2.5" for p in candidates):
             price = re.search(r"([+-]\d+)\s*$", event.get("fd_o25", ""))
             candidates.append({"target_line": "Over 2.5", "selected_odds": int(price[1]) if price else None,
@@ -294,6 +302,8 @@ def append_history(results_dir, rows):
         if needs_header:
             writer.writeheader()
         for row in rows:
+            if not supported_market(row):
+                continue
             key = (row["issued"], row["event_id"], row["target_line"])
             if key not in existing:
                 writer.writerow(row)
@@ -307,6 +317,8 @@ def performance(results_dir):
     if path.exists():
         with path.open(newline="", encoding="utf-8") as handle:
             for row in csv.DictReader(handle):
+                if not supported_market(row):
+                    continue
                 issued = timestamp(row["issued"])
                 if issued >= timestamp(row["commence_time"]):
                     continue

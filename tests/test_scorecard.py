@@ -152,6 +152,25 @@ class ScorecardTests(unittest.TestCase):
             self.assertIn("| PASS | 0-0-0 | N/A | 1 | +0.00 | N/A | 1 |",
                           "\n".join(scorecard.performance(root)))
 
+    def test_unsupported_markets_are_neither_logged_nor_counted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            base = {**event("1"), **pick("1"), "decision": "PLAY", "blocked": False,
+                    "issued": "2026-12-19T12:00:00+00:00"}
+            rows = [{**base, "target_line": line, "selected_odds": price}
+                    for line, price in (("Over 2.5", -110), ("Over 3.5", 120),
+                                        ("Over 2.0", -165), ("Over 2.0", -170),
+                                        ("Over 1.5", -110), ("Under 2.5", 100))]
+            scorecard.append_history(root, rows)
+            with (root / "history_log.csv").open(newline="") as handle:
+                saved = list(csv.DictReader(handle))
+            self.assertEqual({row["target_line"] for row in saved}, {"Over 2.5", "Over 3.5", "Over 2.0"})
+            with (root / "history_log.csv").open("a", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=scorecard.HISTORY_FIELDS, extrasaction="ignore")
+                writer.writerows(rows[3:])
+            report = "\n".join(scorecard.performance(root))
+            self.assertIn("| PLAY | 0-0-0 | N/A | 3 |", report)
+
 
 if __name__ == "__main__":
     unittest.main()

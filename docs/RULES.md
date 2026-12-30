@@ -143,27 +143,29 @@ Thresholds use full precision, not rounded table values:
 | STRONG LEAN | +3.0 percentage points | 60.0% | PLAY |
 | PASS | Below either qualifying conjunction, or unpriced/unmodeled | - | PASS |
 
-All PLAYs also require American odds of -165 or better. Over and Under 2.5 are
-evaluated independently with their own quoted prices. When Over 2.5 is PASS,
-offered Over 1.5 and Over 2.0 quotes are also evaluated: a PLAY requires a
-strictly positive edge, at least 60.0% actual win probability and the same price
-cap. For Over 2.0 the two-goal outcome is a push, not a win; its edge compares
+All PLAYs also require American odds of -165 or better, a strictly positive
+edge, and at least 60.0% actual win probability. Over 2.5 and Over 3.5 are
+evaluated independently with their own quoted prices; the tier thresholds above
+still apply. An offered Over 2.0 alternate is evaluated only at -165 or better,
+regardless of the Over 2.5 decision, and requires a strictly positive edge for a
+PLAY. For Over 2.0 the two-goal outcome is a push, not a win; its edge compares
 `win probability / (1 - push probability)` against the implied probability.
 Consequently Over 2.0 has the same win probability as Over 2.5.
 Cancelled/postponed markets remain visible but are PASS and excluded from ROI.
 There are no xG clearance gates or parlay-only overrides.
-The new report replaces the old Over 3.5/parlay presentation; no new parlay
-tickets are published. Previously published tickets remain in the legacy report.
+No new parlay tickets are published. Previously published tickets remain in the
+legacy report.
 
 ## Performance
 
-`results/history_log.csv` is append-only, with every evaluated market,
+`results/history_log.csv` is append-only, with every supported evaluated market,
 including PASS, missing prices, missing team data and blocked events.
 The first run seeds it from the latest reliably timestamped pre-kickoff
 `soccer_history.jsonl` snapshots. Historical 2.5 recommendations keep their
 original classification (including published parlay legs as PLAY); events
 without a 2.5 recommendation become historical Over 2.5 PASS observations.
-No historical Under price is invented, no old recommendation is reclassified
+Excluded historical markets remain in existing archives but are not newly logged
+or included in the PLAY/PASS scorecard. No old recommendation is reclassified
 using today's thresholds, and records without reliable publication times from
 `daily_market_log.csv` are not fabricated into graded history.
 
@@ -188,16 +190,17 @@ Listed mixed-book ticket prices are indicative products, not verified wagers.
 
 ## Output
 
-`results/README.md` contains the performance scorecard followed by chronological
-match cards, with market rows stacked vertically. Each reason is a compact
+`results/README.md` contains the performance scorecard followed by tables grouped
+by kickoff ET date and league, ordered by kickoff time within each table.
+Each reason is a compact
 single line and does not repeat displayed projection, probability or edge values.
 
 `results/daily_slate.json` schema version 2 contains:
 
 - `generated_at` (UTC), `generated_at_et`, `slate_count` and `pick_count`;
 - `matches`: all evaluated matches, with lambdas, status, flags, squads, raw
-  team metrics, replacement audit details, tactical multipliers and both markets;
-- `evaluations`: Over and Under 2.5 plus any evaluated priced alternates, with `target_line`,
+  team metrics, replacement audit details, tactical multipliers and supported markets;
+- `evaluations`: Over 2.5, Over 3.5, and any qualifying-priced Over 2.0 alternate, with `target_line`,
   `selected_odds`, `model_prob` (fraction), `win_pct`, `edge_pct` (percentage
   points), `push_prob`, `tier`, `decision` (`PLAY` or `PASS`), `blocked` and `reason`;
 - `picks`: PLAY markets, with legacy `decision` tier labels for existing consumers;

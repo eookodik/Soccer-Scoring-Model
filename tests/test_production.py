@@ -170,15 +170,11 @@ class ProductionTests(unittest.TestCase):
             self.assertGreater(middle["model_prob"], .60)
             readme = (Path(directory) / "README.md").read_text()
             self.assertIn("PLAY (TOP PRIORITY)", readme)
-            self.assertEqual(readme.count("### Away @ Home"), 3)
-            cards = readme.split("### Away @ Home")[1:]
-            self.assertEqual([card.splitlines()[1].strip() for card in cards],
-                             sorted(card.splitlines()[1].strip() for card in cards))
-            for card in cards:
-                rows = [line for line in card.splitlines() if line.startswith("| Over") or line.startswith("| Under")]
-                self.assertEqual(len(rows), 2)
-                self.assertTrue(all(len(line.split("|")[-2].strip()) <= 80 for line in rows))
-                self.assertNotIn("<br", card)
+            self.assertEqual(readme.count("### "), 3)
+            self.assertEqual(readme.count("| Time (ET) | Match | Proj (A-H) |"), 3)
+            self.assertNotIn("Under", readme)
+            self.assertNotIn("Over 1.5", readme)
+            self.assertEqual(readme.count("| Over 3.5 |"), 3)
             with (Path(directory) / "history_log.csv").open() as handle:
                 self.assertEqual(len(list(csv.DictReader(handle))), 6)
             self.assertEqual(data, json.loads((Path(directory) / "soccer_slate.json").read_text()))
@@ -216,10 +212,8 @@ class ProductionTests(unittest.TestCase):
                                      alternates=offers)
             rows = {row["target_line"]: row for row in data["evaluations"]}
             self.assertEqual(rows["Over 2.5"]["decision"], "PASS")
-            self.assertEqual(rows["Over 1.5"]["selected_odds"], -150)
-            self.assertEqual(rows["Over 1.5"]["decision"], "PLAY")
-            self.assertGreaterEqual(rows["Over 1.5"]["model_prob"], .60)
-            self.assertGreater(rows["Over 1.5"]["edge_pct"], 0)
+            self.assertNotIn("Over 1.5", rows)
+            self.assertNotIn("Under 2.5", rows)
             self.assertEqual(rows["Over 2.0"]["decision"], "PASS")
             self.assertGreater(rows["Over 2.0"]["push_prob"], 0)
             conditional = rows["Over 2.0"]["model_prob"] / (1 - rows["Over 2.0"]["push_prob"])
@@ -246,15 +240,64 @@ class ProductionTests(unittest.TestCase):
             self.assertGreater(rows["Over 2.0"]["push_prob"], 0)
             self.assertEqual(rows["Over 2.0"]["model_prob"], rows["Over 2.5"]["model_prob"])
 
-    def test_market_only_fallback_can_evaluate_a_priced_alternate(self):
+    def test_market_only_fallback_can_evaluate_a_priced_over_35(self):
         offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
-            {"name": "Over", "point": 1.5, "price": -150}]}]}]
+            {"name": "Over", "point": 3.5, "price": 200}]}]}]
         with tempfile.TemporaryDirectory() as directory:
             data = self.run_pipeline(directory, [fixture()], pool={}, alternates=offers)
-            row = next(row for row in data["evaluations"] if row["target_line"] == "Over 1.5")
+            row = next(row for row in data["evaluations"] if row["target_line"] == "Over 3.5")
             self.assertIn("MARKET_IMPLIED_ESTIMATE", row["flags"])
-            self.assertEqual(row["decision"], "PLAY")
-            self.assertGreater(row["edge_pct"], 0)
+            self.assertEqual(row["selected_odds"], 200)
+
+    def test_over_20_price_filter_even_when_over_25_plays(self):
+        for price, included in [(-165, True), (-170, False), (100, True)]:
+            with self.subTest(price=price), tempfile.TemporaryDirectory() as directory:
+                offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
+                    {"name": "Over", "point": 2.0, "price": price}]}]}]
+                data = self.run_pipeline(directory, [fixture()], alternates=offers)
+                rows = {row["target_line"]: row for row in data["evaluations"]}
+                self.assertEqual(rows["Over 2.5"]["decision"], "PLAY")
+                self.assertEqual("Over 2.0" in rows, included)
+                if included and rows["Over 2.0"]["decision"] == "PLAY":
+                    self.assertGreaterEqual(rows["Over 2.0"]["model_prob"], .60)
+                    self.assertGreater(rows["Over 2.0"]["edge_pct"], 0)
+
+    def test_over_35_is_independent_and_obeys_price_cap(self):
+        for price, decision in [(-165, "PLAY"), (-170, "PASS")]:
+            with self.subTest(price=price), tempfile.TemporaryDirectory() as directory:
+                offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
+                    {"name": "Over", "point": 3.5, "price": price}]}]}]
+                data = self.run_pipeline(directory, [fixture(price=-300)],
+                                         pool={"home": team_stats(3), "away": team_stats(3)},
+                                         alternates=offers)
+                rows = {row["target_line"]: row for row in data["evaluations"]}
+                self.assertEqual(rows["Over 2.5"]["decision"], "PASS")
+                self.assertGreater(rows["Over 3.5"]["model_prob"], .60)
+                self.assertGreater(rows["Over 3.5"]["edge_pct"], 0)
+                self.assertEqual(rows["Over 3.5"]["decision"], decision)
+
+    def test_render_groups_date_league_and_sorts_by_kickoff_et(self):
+        base = {"event_id": "1", "league": "EPL", "matchup": "Late @ Home",
+                "lambda_home": 1.0, "lambda_away": 2.0, "target_line": "Over 2.5",
+                "selected_odds": -110, "retail_book": "FanDuel", "model_prob": .5,
+                "edge_pct": -2.0, "decision": "PASS", "tier": "PASS",
+                "reason": "Win probability below minimum"}
+        rows = [
+            {**base, "commence_time": "2027-01-02T18:00:00Z"},
+            {**base, "event_id": "2", "matchup": "Early @ Home", "commence_time": "2027-01-02T14:00:00Z"},
+            {**base, "event_id": "3", "league": "La Liga", "commence_time": "2027-01-02T15:00:00Z"},
+            {**base, "event_id": "4", "commence_time": "2027-01-03T02:00:00Z"},
+            {**base, "target_line": "Under 2.5", "commence_time": "2027-01-02T14:00:00Z"},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            slate.render(Path(directory), rows)
+            readme = (Path(directory) / "README.md").read_text()
+        self.assertEqual(readme.count("### Jan 2, 2027 — EPL"), 1)
+        self.assertEqual(readme.count("### Jan 2, 2027 — La Liga"), 1)
+        epl = readme.split("### Jan 2, 2027 — EPL")[1].split("###")[0]
+        self.assertLess(epl.index("Early @ Home"), epl.index("Late @ Home"))
+        self.assertIn("09:00 PM", epl)
+        self.assertNotIn("Under", readme)
 
     def test_price_cap_applies_even_with_positive_edge(self):
         with tempfile.TemporaryDirectory() as directory:
