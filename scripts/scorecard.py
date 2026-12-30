@@ -15,6 +15,7 @@ ET = ZoneInfo("America/New_York")
 ESPN_LEAGUES = {
     "soccer_uefa_champs_league": "uefa.champions",
     "soccer_epl": "eng.1",
+    "soccer_efl_champ": "eng.2",
     "soccer_spain_la_liga": "esp.1",
     "soccer_germany_bundesliga": "ger.1",
     "soccer_italy_serie_a": "ita.1",
@@ -264,7 +265,7 @@ def supported_market(row):
     if line in ("Over 2.5", "Over 3.5"):
         return True
     price = row.get("selected_odds")
-    return line == "Over 2.0" and price not in (None, "") and int(price) >= -165
+    return line == "Over 2.0" and price not in (None, "") and int(price) >= -200
 
 
 def seed_history(results_dir):

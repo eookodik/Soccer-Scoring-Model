@@ -104,15 +104,20 @@ class ModelTests(unittest.TestCase):
         for probability, edge, expected in (
             (.60, 6, "TOP PRIORITY"), (.5999, 6, "PASS"),
             (.60, 5.999, "STRONG LEAN"), (.56, 3, "PASS"),
-            (.55999, 10, "PASS"), (.9, 2.9999, "PASS"), (.9, -1, "PASS"),
+            (.55999, 10, "PASS"), (.9, 2.9999, "STRONG LEAN"), (.9, -1, "PASS"),
             (None, None, "PASS"),
         ):
             with self.subTest(probability=probability, edge=edge):
                 self.assertEqual(model.tier(probability, edge), expected)
-        self.assertEqual(model.tier(.7, 10, -165), "TOP PRIORITY")
-        self.assertEqual(model.tier(.7, 10, -166), "PASS")
-        self.assertEqual(model.tier(.6, .01, -150, alternate=True), "STRONG LEAN")
-        self.assertEqual(model.tier(.6, 0, -150, alternate=True), "PASS")
+        for probability, edge, odds, expected in (
+            (.60, .01, -165, "STRONG LEAN"), (.60, 0, -165, "PASS"),
+            (.679999, 5, -166, "PASS"), (.68, 4.99999, -166, "PASS"),
+            (.68, 5, -166, "STRONG LEAN"), (.68, 5, -200, "STRONG LEAN"),
+            (.707, 7.8, -170, "TOP PRIORITY"), (.9, 10, -201, "PASS"),
+            (.9, -1, -170, "PASS"),
+        ):
+            with self.subTest(probability=probability, edge=edge, odds=odds):
+                self.assertEqual(model.tier(probability, edge, odds), expected)
 
 
 class FeedTests(unittest.TestCase):

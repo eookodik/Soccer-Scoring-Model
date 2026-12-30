@@ -29,12 +29,20 @@ def reason(row, projection, flags):
         conclusion = "Team rates and two-sided market unavailable"
     elif row["selected_odds"] is None:
         conclusion = "Odds unavailable"
-    elif row["selected_odds"] < -165:
+    elif row["selected_odds"] < -200:
         conclusion = "Price exceeds cap"
     elif row["model_prob"] < .60:
         conclusion = "Win probability below minimum"
+    elif row["edge_pct"] is None:
+        conclusion = "Edge unavailable"
+    elif row["edge_pct"] <= 0:
+        conclusion = "Non-positive edge"
+    elif row["selected_odds"] < -165 and (row["model_prob"] < .68 or row["edge_pct"] < 5.0):
+        conclusion = "Consensus override not met"
     elif row["decision"] == "PASS":
         conclusion = "Insufficient edge"
+    elif row["selected_odds"] < -165:
+        conclusion = "Consensus override"
     else:
         conclusion = "Qualifies"
     source = ("market-implied estimate" if "MARKET_IMPLIED_ESTIMATE" in flags else
@@ -85,7 +93,7 @@ def evaluate(p, info, projection, line, odds, book):
             push = model.under_probability(lh, la, 2.5) - model.under_probability(lh, la, 2.0)
     conditional = probability / (1 - push) if probability is not None and push < 1 else None
     edge = 100 * (conditional - p.implied_prob(odds)) if conditional is not None and odds is not None else None
-    tier = model.tier(probability, edge, odds, alternate=line == 2.0) if not info["blocked"] else "PASS"
+    tier = model.tier(probability, edge, odds) if not info["blocked"] else "PASS"
     row = {**info, "target_line": f"Over {line:.1f}", "selected_odds": odds,
            "retail_book": p.BOOK_NAMES.get(book), "model_prob": probability,
            "push_prob": push if probability is not None else None,
@@ -207,7 +215,7 @@ def run(p):
             markets = []
             for line in (2.5, 3.5, 2.0):
                 odds, _, book = p.select_total(books, alternates, line)
-                if line == 2.0 and (odds is None or odds < -165):
+                if line == 2.0 and (odds is None or odds < -200):
                     continue
                 row = evaluate(p, info, projection, line, odds, book)
                 markets.append(row)

@@ -1,3 +1,6 @@
+> This saved slate predates the current decision rules. Run the production
+> pipeline to refresh prices, decisions, and competition coverage.
+
 ## PLAY vs. PASS Performance Scorecard
 
 | Decision | W-L-P | Win % | Pending | Units | ROI | Unpriced |
