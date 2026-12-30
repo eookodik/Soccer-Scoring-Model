@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 import requests
 
-from scripts import feeds, production, slate
+from scripts import feeds, production, scorecard, slate
 
 
 def team_stats(rate=1.8):
@@ -250,7 +250,7 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(row["selected_odds"], 200)
 
     def test_over_20_price_filter_even_when_over_25_plays(self):
-        for price, included in [(-165, True), (-170, False), (100, True)]:
+        for price, included in [(-165, True), (-170, True), (-200, True), (-201, False), (100, True)]:
             with self.subTest(price=price), tempfile.TemporaryDirectory() as directory:
                 offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
                     {"name": "Over", "point": 2.0, "price": price}]}]}]
@@ -261,9 +261,12 @@ class ProductionTests(unittest.TestCase):
                 if included and rows["Over 2.0"]["decision"] == "PLAY":
                     self.assertGreaterEqual(rows["Over 2.0"]["model_prob"], .60)
                     self.assertGreater(rows["Over 2.0"]["edge_pct"], 0)
+                if price == -200:
+                    self.assertEqual(rows["Over 2.0"]["decision"], "PLAY")
+                    self.assertIn("Consensus override", rows["Over 2.0"]["reason"])
 
     def test_over_35_is_independent_and_obeys_price_cap(self):
-        for price, decision in [(-165, "PLAY"), (-170, "PASS")]:
+        for price, decision in [(-165, "PLAY"), (-170, "PLAY"), (-200, "PLAY"), (-201, "PASS")]:
             with self.subTest(price=price), tempfile.TemporaryDirectory() as directory:
                 offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
                     {"name": "Over", "point": 3.5, "price": price}]}]}]
@@ -286,6 +289,8 @@ class ProductionTests(unittest.TestCase):
             {**base, "commence_time": "2027-01-02T18:00:00Z"},
             {**base, "event_id": "2", "matchup": "Early @ Home", "commence_time": "2027-01-02T14:00:00Z"},
             {**base, "event_id": "3", "league": "La Liga", "commence_time": "2027-01-02T15:00:00Z"},
+            {**base, "event_id": "5", "league": "EFL Championship", "matchup": "Brentford @ Coventry City",
+             "commence_time": "2027-01-02T15:30:00Z"},
             {**base, "event_id": "4", "commence_time": "2027-01-03T02:00:00Z"},
             {**base, "target_line": "Under 2.5", "commence_time": "2027-01-02T14:00:00Z"},
         ]
@@ -294,12 +299,15 @@ class ProductionTests(unittest.TestCase):
             readme = (Path(directory) / "README.md").read_text()
         self.assertEqual(readme.count("### Jan 2, 2027 — EPL"), 1)
         self.assertEqual(readme.count("### Jan 2, 2027 — La Liga"), 1)
+        championship = readme.split("### Jan 2, 2027 — EFL Championship")[1].split("###")[0]
+        self.assertIn("Brentford @ Coventry City", championship)
         epl = readme.split("### Jan 2, 2027 — EPL")[1].split("###")[0]
+        self.assertNotIn("Brentford @ Coventry City", epl)
         self.assertLess(epl.index("Early @ Home"), epl.index("Late @ Home"))
         self.assertIn("09:00 PM", epl)
         self.assertNotIn("Under", readme)
 
-    def test_price_cap_applies_even_with_positive_edge(self):
+    def test_consensus_override_applies_with_positive_edge(self):
         with tempfile.TemporaryDirectory() as directory:
             data = self.run_pipeline(directory, [fixture("cap", price=-165), fixture("juice", price=-170)],
                                      pool={"home": team_stats(2), "away": team_stats(2)})
@@ -307,7 +315,46 @@ class ProductionTests(unittest.TestCase):
                     if row["target_line"] == "Over 2.5"}
             self.assertEqual(rows["cap"]["decision"], "PLAY")
             self.assertGreater(rows["juice"]["edge_pct"], 0)
-            self.assertEqual(rows["juice"]["decision"], "PASS")
+            self.assertEqual(rows["juice"]["decision"], "PLAY")
+            self.assertIn("Consensus override", rows["juice"]["reason"])
+
+    def test_override_uses_unrounded_signals_and_explains_passes(self):
+        info = {"lambda_home": 1.0, "lambda_away": 1.0, "blocked": False, "flags": []}
+        cases = ((.707, -170, "PLAY", "Consensus override"),
+                 (.68, -200, "PASS", "Consensus override not met"),
+                 (.72, -200, "PLAY", "Consensus override"),
+                 (.72, -201, "PASS", "Price exceeds cap"),
+                 (.60, -170, "PASS", "Non-positive edge"))
+        for probability, odds, decision, reason in cases:
+            with self.subTest(probability=probability, odds=odds), \
+                    patch.object(production, "dixon_coles_half_goals", return_value=(probability, 0)):
+                row = slate.evaluate(production, info, {}, 2.5, odds, "fanduel")
+                self.assertEqual(row["decision"], decision)
+                self.assertIn(reason, row["reason"])
+
+    def test_championship_pipeline_uses_its_own_competition(self):
+        self.assertIn(("soccer_efl_champ", "EFL Championship", "eng.2"), production.LEAGUES)
+        self.assertEqual(scorecard.ESPN_LEAGUES["soccer_efl_champ"], "eng.2")
+        provider = Mock()
+        provider.squads.return_value = {}
+        provider.fixtures.return_value = []
+        provider.match_cache = {}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(production, "RESULTS_DIR", Path(directory)), \
+                patch.object(production, "LEAGUES", [("soccer_efl_champ", "EFL Championship", "eng.2")]), \
+                patch.dict(production.os.environ, {"ODDS_API_KEY": "test"}), \
+                patch.object(production, "team_metrics", return_value={"home": team_stats(), "away": team_stats()}) as metrics, \
+                patch.object(production, "get_events", return_value=[fixture()]), \
+                patch.object(production, "get_alternates", return_value=[]), \
+                patch.object(feeds, "ESPN", return_value=provider):
+            production.main()
+            data = json.loads((Path(directory) / "daily_slate.json").read_text())
+            self.assertIn("EFL Championship", (Path(directory) / "README.md").read_text())
+        metrics.assert_called_once_with("eng.2", provider)
+        provider.fixtures.assert_called_once()
+        self.assertEqual(provider.fixtures.call_args.args[0], "eng.2")
+        self.assertEqual(data["evaluations"][0]["sport"], "soccer_efl_champ")
+        self.assertEqual(data["evaluations"][0]["league"], "EFL Championship")
 
     def test_only_postponed_cancelled_events_are_blocked(self):
         events = [fixture("postponed"), fixture("active"), fixture("cancelled")]

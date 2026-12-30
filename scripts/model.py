@@ -159,12 +159,10 @@ def under_probability(lh, la, line=2.5, rho=-.11):
     return bound(total, 0, 1)
 
 
-def tier(probability, edge, odds=None, alternate=False):
-    if odds is not None and odds < -165:
+def tier(probability, edge, odds=None):
+    if probability is None or edge is None or probability < .60 or edge <= 0:
         return "PASS"
-    if probability is not None and edge is not None:
-        if edge >= 6.0 and probability >= .60:
-            return "TOP PRIORITY"
-        if probability >= .60 and (edge > 0 if alternate else edge >= 3.0):
-            return "STRONG LEAN"
-    return "PASS"
+    if odds is not None and (odds < -200 or
+                             (odds < -165 and (probability < .68 or edge < 5.0))):
+        return "PASS"
+    return "TOP PRIORITY" if edge >= 6.0 else "STRONG LEAN"

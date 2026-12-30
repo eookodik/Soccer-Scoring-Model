@@ -159,7 +159,7 @@ class ScorecardTests(unittest.TestCase):
                     "issued": "2026-12-19T12:00:00+00:00"}
             rows = [{**base, "target_line": line, "selected_odds": price}
                     for line, price in (("Over 2.5", -110), ("Over 3.5", 120),
-                                        ("Over 2.0", -165), ("Over 2.0", -170),
+                                        ("Over 2.0", -200), ("Over 2.0", -201),
                                         ("Over 1.5", -110), ("Under 2.5", 100))]
             scorecard.append_history(root, rows)
             with (root / "history_log.csv").open(newline="") as handle:

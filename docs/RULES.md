@@ -19,7 +19,7 @@ Next-round chance is retained for audit; the explicit status weights below
 govern the adjustment, not an invented injury probability.
 
 ESPN public JSON standings, teams, schedules, scoreboards, rosters, athlete
-statistics and match summaries cover EPL, La Liga, Bundesliga, Serie A, Ligue 1,
+statistics and match summaries cover EPL, EFL Championship, La Liga, Bundesliga, Serie A, Ligue 1,
 Primeira Liga and Champions League. Athlete statistics references are followed
 only on ESPN API hosts; otherwise the public athlete stats endpoint is queried.
 All roster players, including unavailable players, are retained. Goalkeeper
@@ -140,15 +140,18 @@ Thresholds use full precision, not rounded table values:
 | Tier | Minimum edge | Minimum win probability | Decision |
 |---|---:|---:|---|
 | TOP PRIORITY | +6.0 percentage points | 60.0% | PLAY |
-| STRONG LEAN | +3.0 percentage points | 60.0% | PLAY |
+| STRONG LEAN | strictly positive | 60.0% | PLAY |
 | PASS | Below either qualifying conjunction, or unpriced/unmodeled | - | PASS |
 
-All PLAYs also require American odds of -165 or better, a strictly positive
-edge, and at least 60.0% actual win probability. Over 2.5 and Over 3.5 are
-evaluated independently with their own quoted prices; the tier thresholds above
-still apply. An offered Over 2.0 alternate is evaluated only at -165 or better,
-regardless of the Over 2.5 decision, and requires a strictly positive edge for a
-PLAY. For Over 2.0 the two-goal outcome is a push, not a win; its edge compares
+All PLAYs require a strictly positive edge and at least 60.0% actual win
+probability. The standard price cap is -165. Prices from -166 through -200
+qualify only with a consensus override: at least 68.0% win probability and
+at least +5.0 percentage points of edge. Prices worse than -200 are always
+PASS. The normal tier thresholds determine the qualifying tier in either case.
+Over 2.5 and Over 3.5 are evaluated independently with their own quoted prices.
+An offered Over 2.0 alternate is evaluated through -200 regardless of the
+Over 2.5 decision, with the same consensus override. For Over 2.0 the
+two-goal outcome is a push, not a win; its edge compares
 `win probability / (1 - push probability)` against the implied probability.
 Consequently Over 2.0 has the same win probability as Over 2.5.
 Cancelled/postponed markets remain visible but are PASS and excluded from ROI.
@@ -192,6 +195,9 @@ Listed mixed-book ticket prices are indicative products, not verified wagers.
 
 `results/README.md` contains the performance scorecard followed by tables grouped
 by kickoff ET date and league, ordered by kickoff time within each table.
+Competition labels follow the fixture's Odds API sport, not team names; clubs
+can change divisions between seasons. Championship fixtures are fetched and
+graded separately from EPL fixtures.
 Each reason is a compact
 single line and does not repeat displayed projection, probability or edge values.
 
