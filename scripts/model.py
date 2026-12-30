@@ -8,10 +8,16 @@ def bound(value, low, high):
 
 
 def rate(stats, venue, direction):
-    kind = "xg" if stats.get(f"{venue}_xg_{direction}") is not None else "goals"
-    season = stats[f"{venue}_{kind}_{direction}"]
-    last10 = stats.get(f"last10_{kind}_{direction}", stats.get(f"season_{kind}_{direction}", season))
-    last5 = stats.get(f"recent_{kind}_{direction}", last10)
+    kind = "xg" if stats.get(f"season_xg_{direction}") is not None else "goals"
+    season = stats.get(f"{venue}_{kind}_{direction}")
+    if season is None:
+        season = stats[f"season_{kind}_{direction}"]
+    last10 = stats.get(f"last10_{kind}_{direction}")
+    if last10 is None:
+        last10 = stats.get(f"season_{kind}_{direction}", season)
+    last5 = stats.get(f"recent_{kind}_{direction}")
+    if last5 is None:
+        last5 = last10
     return .45 * season + .35 * last10 + .20 * last5
 
 
@@ -153,10 +159,12 @@ def under_probability(lh, la, line=2.5, rho=-.11):
     return bound(total, 0, 1)
 
 
-def tier(probability, edge):
+def tier(probability, edge, odds=None, alternate=False):
+    if odds is not None and odds < -165:
+        return "PASS"
     if probability is not None and edge is not None:
         if edge >= 6.0 and probability >= .60:
             return "TOP PRIORITY"
-        if edge >= 3.0 and probability >= .56:
+        if probability >= .60 and (edge > 0 if alternate else edge >= 3.0):
             return "STRONG LEAN"
     return "PASS"

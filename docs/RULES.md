@@ -6,10 +6,10 @@ No HTML pages, embedded JavaScript, scraping, or Understat requests are used.
 The historical scraper entry point delegates to the same production pipeline.
 
 The Odds API supplies the next 96 hours of fixtures and totals. Both bulk and
-per-event alternate queries specify **`bookmakers=fanduel,draftkings`**. FanDuel
-is preferred per side, then DraftKings; a missing Under price can use DraftKings
-even when FanDuel has an Over price. No synthetic price, de-vig adjustment,
-sharp-book input, or bookmaker-derived goal expectation is used.
+per-event alternate queries specify **`bookmakers=fanduel,draftkings`**. The best
+available quoted price per side and line is selected, with FanDuel breaking ties.
+No synthetic prices or sharp-book inputs are used. A two-sided same-book market
+can supply a de-vigged implied total only when team rates are insufficient.
 
 FPL `https://fantasy.premierleague.com/api/bootstrap-static/` supplies every EPL
 squad player's status, next-round chance, minutes, starts, xG/90, xA/90, xGI/90,
@@ -43,6 +43,14 @@ If schedule history is incomplete, season standings remain usable and
 `HORIZON_DATA_INCOMPLETE` is flagged. If a venue has no matches, the season's
 overall rate is used. Missing last-10 fields in older caches use season rates,
 not the last-five sample masquerading as ten games.
+If either team's season rates are unavailable, a same-book Over/Under 2.5 quote
+is normalized to remove vig and inverted through the model to estimate the
+match total. The split uses the known team's venue attack/concession ratio,
+or an even split if neither team is known. Squad and style adjustments are not
+applied to this market-derived total. `MARKET_IMPLIED_ESTIMATE` identifies this
+less independent estimate; it is not evidence of an independently calibrated
+edge. If neither sufficient team rates nor a two-sided quote exist, probabilities
+remain unavailable. Data-source and missing-style notices are logged.
 
 Successful team rates are cached by league/season for at most 30 days.
 Season-only refreshes do not renew the timestamp of cached rolling rates.
@@ -110,7 +118,7 @@ coefficients, not claimed fitted/calibrated effects.
 Final lambda is base lambda times the tactical multiplier, plus own attacking
 and opposing defensive replacement deltas, with a numerical floor of 0.01.
 **Only postponed/cancelled fixtures are hard-blocked.** Missing XIs, weak attacks,
-competition stage, price, style and injuries are never binary kill switches.
+competition stage, style and injuries are never binary kill switches.
 An event without sufficient team rates stays exported with null probabilities
 and a PASS, rather than inventing a model. Match status is flagged unverified
 when a unique ESPN fixture cannot be matched.
@@ -132,18 +140,24 @@ Thresholds use full precision, not rounded table values:
 | Tier | Minimum edge | Minimum win probability | Decision |
 |---|---:|---:|---|
 | TOP PRIORITY | +6.0 percentage points | 60.0% | PLAY |
-| STRONG LEAN | +3.0 percentage points | 56.0% | PLAY |
+| STRONG LEAN | +3.0 percentage points | 60.0% | PLAY |
 | PASS | Below either qualifying conjunction, or unpriced/unmodeled | - | PASS |
 
-Over and Under are evaluated independently with their own quoted prices.
+All PLAYs also require American odds of -165 or better. Over and Under 2.5 are
+evaluated independently with their own quoted prices. When Over 2.5 is PASS,
+offered Over 1.5 and Over 2.0 quotes are also evaluated: a PLAY requires a
+strictly positive edge, at least 60.0% actual win probability and the same price
+cap. For Over 2.0 the two-goal outcome is a push, not a win; its edge compares
+`win probability / (1 - push probability)` against the implied probability.
+Consequently Over 2.0 has the same win probability as Over 2.5.
 Cancelled/postponed markets remain visible but are PASS and excluded from ROI.
-There are no xG clearance gates, price cutoffs, or parlay-only overrides.
+There are no xG clearance gates or parlay-only overrides.
 The new report replaces the old Over 3.5/parlay presentation; no new parlay
 tickets are published. Previously published tickets remain in the legacy report.
 
 ## Performance
 
-`results/history_log.csv` is append-only, with both sides of **every** evaluation,
+`results/history_log.csv` is append-only, with every evaluated market,
 including PASS, missing prices, missing team data and blocked events.
 The first run seeds it from the latest reliably timestamped pre-kickoff
 `soccer_history.jsonl` snapshots. Historical 2.5 recommendations keep their
@@ -153,7 +167,7 @@ No historical Under price is invented, no old recommendation is reclassified
 using today's thresholds, and records without reliable publication times from
 `daily_market_log.csv` are not fabricated into graded history.
 
-Scorecards select the latest pre-kickoff evaluation per event/side. Historical
+Scorecards select the latest pre-kickoff evaluation per event/line. Historical
 and new models are combined, so historical performance is **not** a backtest
 of the upgraded model. Scores come from ESPN regulation results cached in
 `soccer_scores.json`. Missing/ambiguous results, extra time and abandoned games
@@ -174,21 +188,18 @@ Listed mixed-book ticket prices are indicative products, not verified wagers.
 
 ## Output
 
-`results/README.md` contains only the performance scorecard, Table 1 (Over 2.5)
-and Table 2 (Under 2.5), in that order. Rows are chronological by timezone-aware
-kickoff (including ET dates and daylight saving time). Every row is a single
-physical Markdown line, with no HTML breaks, pipes inside cells, embedded
-newlines or methodology paragraphs. Reasons contain a short squad/style signal
-and a numerical projection/edge conclusion.
+`results/README.md` contains the performance scorecard followed by chronological
+match cards, with market rows stacked vertically. Each reason is a compact
+single line and does not repeat displayed projection, probability or edge values.
 
 `results/daily_slate.json` schema version 2 contains:
 
 - `generated_at` (UTC), `generated_at_et`, `slate_count` and `pick_count`;
 - `matches`: all evaluated matches, with lambdas, status, flags, squads, raw
   team metrics, replacement audit details, tactical multipliers and both markets;
-- `evaluations`: exactly two market records per match, with `target_line`,
+- `evaluations`: Over and Under 2.5 plus any evaluated priced alternates, with `target_line`,
   `selected_odds`, `model_prob` (fraction), `win_pct`, `edge_pct` (percentage
-  points), `tier`, `decision` (`PLAY` or `PASS`), `blocked` and `reason`;
+  points), `push_prob`, `tier`, `decision` (`PLAY` or `PASS`), `blocked` and `reason`;
 - `picks`: PLAY markets, with legacy `decision` tier labels for existing consumers;
 - `full_board`: compatibility alias of `matches`; `parlays`: empty for new runs.
 
@@ -196,8 +207,8 @@ The same payload is written atomically to the legacy `soccer_slate.json` path.
 JSON retains unrounded numbers and uses `null`, never NaN.
 Each evaluation and history row records its `data_source` (`live_run`,
 `historical_snapshot` or `saved_snapshot_reevaluation`).
-The checked-in initial export is a re-evaluation of the repository's saved
-pre-upgrade snapshot, **not a live refresh**: it cannot supply unavailable
-Under prices, squad rates or last-10 observations. Its provenance and coverage
-flags identify those gaps. A production run with `ODDS_API_KEY` and network
-access replaces it with fresh structured feeds.
+The checked-in export is a re-evaluation of a saved snapshot, **not a live
+refresh**: prices may have changed and alternates not saved in that snapshot
+cannot be reconstructed. Its provenance and coverage flags identify those gaps.
+A production run with `ODDS_API_KEY` and network access replaces it with fresh
+structured feeds.

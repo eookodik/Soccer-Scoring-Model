@@ -115,7 +115,7 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(production.team_metrics("eng.1"), {})
         self.assertFalse(production.valid_metrics({**team_stats(), "source": "UNDERSTAT_XG"}))
 
-    def run_pipeline(self, directory, events, pool=None, statuses=(), provider=None):
+    def run_pipeline(self, directory, events, pool=None, statuses=(), provider=None, alternates=()):
         if provider is None:
             provider = Mock()
             provider.squads.return_value = {}
@@ -127,7 +127,7 @@ class ProductionTests(unittest.TestCase):
                 patch.object(production, "team_metrics", return_value=pool if pool is not None else {
                     "home": team_stats(), "away": team_stats()}), \
                 patch.object(production, "get_events", return_value=events), \
-                patch.object(production, "get_alternates", return_value=[]), \
+                patch.object(production, "get_alternates", return_value=list(alternates)), \
                 patch.object(feeds, "ESPN", return_value=provider), \
                 patch.object(feeds, "fpl_squads", return_value={}):
             production.main()
@@ -169,17 +169,16 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(middle["decision"], "PASS")
             self.assertGreater(middle["model_prob"], .60)
             readme = (Path(directory) / "README.md").read_text()
-            self.assertEqual([line for line in readme.splitlines() if line.startswith("## ")], [
-                "## PLAY vs. PASS Performance Scorecard", "## Table 1: Over 2.5 Totals",
-                "## Table 2: Under 2.5 Totals"])
-            for table in readme.split("## Table ")[1:]:
-                rows = [line for line in table.splitlines() if line.startswith("| 20")]
-                self.assertEqual(len(rows), 3)
-                self.assertTrue(all(len(line.split("|")) == 12 for line in rows))
-                self.assertEqual([line.split("|")[1].strip() for line in rows],
-                                 sorted(line.split("|")[1].strip() for line in rows))
-                self.assertTrue(all(len(line.split("|")[-2]) <= 230 for line in rows))
-                self.assertNotIn("<br", table)
+            self.assertIn("PLAY (TOP PRIORITY)", readme)
+            self.assertEqual(readme.count("### Away @ Home"), 3)
+            cards = readme.split("### Away @ Home")[1:]
+            self.assertEqual([card.splitlines()[1].strip() for card in cards],
+                             sorted(card.splitlines()[1].strip() for card in cards))
+            for card in cards:
+                rows = [line for line in card.splitlines() if line.startswith("| Over") or line.startswith("| Under")]
+                self.assertEqual(len(rows), 2)
+                self.assertTrue(all(len(line.split("|")[-2].strip()) <= 80 for line in rows))
+                self.assertNotIn("<br", card)
             with (Path(directory) / "history_log.csv").open() as handle:
                 self.assertEqual(len(list(csv.DictReader(handle))), 6)
             self.assertEqual(data, json.loads((Path(directory) / "soccer_slate.json").read_text()))
@@ -192,9 +191,80 @@ class ProductionTests(unittest.TestCase):
             data = self.run_pipeline(directory, events, pool={})
             self.assertEqual(len(data["evaluations"]), 4)
             self.assertTrue(all(row["decision"] == "PASS" for row in data["evaluations"]))
-            self.assertTrue(all(row["model_prob"] is None for row in data["evaluations"]))
+            priced = next(row for row in data["evaluations"] if row["event_id"] == "match")
+            self.assertIsNotNone(priced["model_prob"])
+            self.assertIn("MARKET_IMPLIED_ESTIMATE", priced["flags"])
+            self.assertTrue(all(row["model_prob"] is None for row in data["evaluations"]
+                                if row["event_id"] == "no-odds"))
             self.assertIsNone(data["matches"][1]["lambda_home"])
             self.assertIn("Unavailable", (Path(directory) / "README.md").read_text())
+
+    def test_partial_season_and_alternates_use_win_probability_and_real_prices(self):
+        event = fixture(price=-110)
+        offers = [
+            {"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
+                {"name": "Over", "point": 1.5, "price": -180},
+                {"name": "Over", "point": 2.0, "price": -140}]}]},
+            {"key": "draftkings", "markets": [{"key": "alternate_totals", "outcomes": [
+                {"name": "Over", "point": 1.5, "price": -150}]}]},
+        ]
+        partial = {"season_goals_for": 1.34, "season_goals_against": 1.34,
+                   "source": "ESPN_SEASON_GOALS"}
+        self.assertTrue(production.valid_metrics(partial))
+        with tempfile.TemporaryDirectory() as directory:
+            data = self.run_pipeline(directory, [event], pool={"home": partial, "away": partial},
+                                     alternates=offers)
+            rows = {row["target_line"]: row for row in data["evaluations"]}
+            self.assertEqual(rows["Over 2.5"]["decision"], "PASS")
+            self.assertEqual(rows["Over 1.5"]["selected_odds"], -150)
+            self.assertEqual(rows["Over 1.5"]["decision"], "PLAY")
+            self.assertGreaterEqual(rows["Over 1.5"]["model_prob"], .60)
+            self.assertGreater(rows["Over 1.5"]["edge_pct"], 0)
+            self.assertEqual(rows["Over 2.0"]["decision"], "PASS")
+            self.assertGreater(rows["Over 2.0"]["push_prob"], 0)
+            conditional = rows["Over 2.0"]["model_prob"] / (1 - rows["Over 2.0"]["push_prob"])
+            self.assertAlmostEqual(rows["Over 2.0"]["edge_pct"], 100 * (conditional - 140 / 240))
+
+    def test_same_book_market_fallback_and_insufficient_market(self):
+        books = fixture()["bookmakers"]
+        total = production.market_total(books, [])
+        over = 1 - production.model.under_probability(total / 2, total / 2)
+        self.assertAlmostEqual(over, .5 / (.5 + 110 / 210))
+        books[0]["markets"][0]["outcomes"].pop()
+        self.assertIsNone(production.market_total(books, []))
+
+    def test_whole_goal_alternate_can_play_with_push_adjusted_edge(self):
+        offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
+            {"name": "Over", "point": 2.0, "price": -150}]}]}]
+        with tempfile.TemporaryDirectory() as directory:
+            data = self.run_pipeline(directory, [fixture(price=-200)],
+                                     pool={"home": team_stats(1.6), "away": team_stats(1.6)},
+                                     alternates=offers)
+            rows = {row["target_line"]: row for row in data["evaluations"]}
+            self.assertEqual(rows["Over 2.5"]["decision"], "PASS")
+            self.assertEqual(rows["Over 2.0"]["decision"], "PLAY")
+            self.assertGreater(rows["Over 2.0"]["push_prob"], 0)
+            self.assertEqual(rows["Over 2.0"]["model_prob"], rows["Over 2.5"]["model_prob"])
+
+    def test_market_only_fallback_can_evaluate_a_priced_alternate(self):
+        offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
+            {"name": "Over", "point": 1.5, "price": -150}]}]}]
+        with tempfile.TemporaryDirectory() as directory:
+            data = self.run_pipeline(directory, [fixture()], pool={}, alternates=offers)
+            row = next(row for row in data["evaluations"] if row["target_line"] == "Over 1.5")
+            self.assertIn("MARKET_IMPLIED_ESTIMATE", row["flags"])
+            self.assertEqual(row["decision"], "PLAY")
+            self.assertGreater(row["edge_pct"], 0)
+
+    def test_price_cap_applies_even_with_positive_edge(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = self.run_pipeline(directory, [fixture("cap", price=-165), fixture("juice", price=-170)],
+                                     pool={"home": team_stats(2), "away": team_stats(2)})
+            rows = {row["event_id"]: row for row in data["evaluations"]
+                    if row["target_line"] == "Over 2.5"}
+            self.assertEqual(rows["cap"]["decision"], "PLAY")
+            self.assertGreater(rows["juice"]["edge_pct"], 0)
+            self.assertEqual(rows["juice"]["decision"], "PASS")
 
     def test_only_postponed_cancelled_events_are_blocked(self):
         events = [fixture("postponed"), fixture("active"), fixture("cancelled")]

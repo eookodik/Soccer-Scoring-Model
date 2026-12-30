@@ -3,11 +3,11 @@
   "generated_at": "2026-12-30T00:37:15.286172+00:00",
   "generated_at_et": "2026-12-29T19:37:15.286172-05:00",
   "slate_count": 31,
-  "pick_count": 8,
+  "pick_count": 4,
   "matches": [
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "dd26c58d8d16d61459d2f466db206ed5",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -33,7 +33,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "dd26c58d8d16d61459d2f466db206ed5",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -62,11 +62,12 @@
           "edge_pct": -4.174645954393252,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Josh King OUT; net atk -0.01/+0.00, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.67 proj xG (1.76-0.92), -4.2% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "dd26c58d8d16d61459d2f466db206ed5",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -95,7 +96,8 @@
           "edge_pct": -0.9341865694419638,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Josh King OUT; net atk -0.01/+0.00, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.67 proj xG (1.76-0.92), -0.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -1239,7 +1241,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -1265,7 +1267,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -1294,11 +1296,12 @@
           "edge_pct": 3.990332001491137,
           "tier": "STRONG LEAN",
           "decision": "PLAY",
-          "reason": "Quinten Timber OUT, Jean-Philippe Mateta OUT; net atk -0.15/+0.00, def +0.00/+0.21; style unavailable; goals-based es...; Play: 3.28 proj xG (1.67-1.61), +4.0% edge"
+          "reason": "Qualifies; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -1327,7 +1330,8 @@
           "edge_pct": -9.122296810875302,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Quinten Timber OUT, Jean-Philippe Mateta OUT; net atk -0.15/+0.00, def +0.00/+0.21; style unavailable; goals-based es...; Passed: 3.28 proj xG (1.67-1.61), -9.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -2636,7 +2640,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "59173e89b34c91bdb63264dfe7bc8d44",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -2663,7 +2667,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "59173e89b34c91bdb63264dfe7bc8d44",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -2693,11 +2697,12 @@
           "edge_pct": -7.204929161917118,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Caleb Yirenkyi SUSP, Taiwo Awoniyi OUT; net atk -0.27/+0.10, def +0.00/+0.05; style unavailable; goals-based estimate; Passed: 2.90 proj xG (1.98-0.92), -7.2% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "59173e89b34c91bdb63264dfe7bc8d44",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -2727,7 +2732,8 @@
           "edge_pct": 2.145480641805808,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Caleb Yirenkyi SUSP, Taiwo Awoniyi OUT; net atk -0.27/+0.10, def +0.00/+0.05; style unavailable; goals-based estimate; Passed: 2.90 proj xG (1.98-0.92), +2.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -4030,7 +4036,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "f75d58e41afc77de7f5e1fbf892a579d",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -4057,7 +4063,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "f75d58e41afc77de7f5e1fbf892a579d",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -4087,11 +4093,12 @@
           "edge_pct": -7.673738029748433,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Lisandro Mart\u00ednez DOUBT, Joshua Zirkzee DOUBT; net atk +0.04/-0.45, def +0.04/+0.00; style unavailable; goals-based e...; Passed: 2.77 proj xG (1.22-1.55), -7.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "f75d58e41afc77de7f5e1fbf892a579d",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -4121,7 +4128,8 @@
           "edge_pct": 2.62869298470339,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Lisandro Mart\u00ednez DOUBT, Joshua Zirkzee DOUBT; net atk +0.04/-0.45, def +0.04/+0.00; style unavailable; goals-based e...; Passed: 2.77 proj xG (1.22-1.55), +2.6% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -5544,7 +5552,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "7173e037440dfe4d2677523af25d7a9c",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -5570,7 +5578,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "7173e037440dfe4d2677523af25d7a9c",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -5599,11 +5607,12 @@
           "edge_pct": -6.469225109734722,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Malick Thiaw DOUBT, Jair Paula da Cunha Filho DOUBT; net atk +0.00/+0.01, def +0.03/-0.02; style unavailable; goals-b...; Passed: 2.66 proj xG (1.16-1.50), -6.5% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "7173e037440dfe4d2677523af25d7a9c",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -5632,7 +5641,8 @@
           "edge_pct": 1.3092663894044898,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Malick Thiaw DOUBT, Jair Paula da Cunha Filho DOUBT; net atk +0.00/+0.01, def +0.03/-0.02; style unavailable; goals-b...; Passed: 2.66 proj xG (1.16-1.50), +1.3% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -6933,7 +6943,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "3a22512dccf13c475e6592e80fc898e3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -6959,7 +6969,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "3a22512dccf13c475e6592e80fc898e3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -6988,11 +6998,12 @@
           "edge_pct": -14.631497670190164,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Victor Lindel\u00f6f DOUBT, Milos Kerkez SUSP; net atk +0.00/-0.08, def -0.06/+0.20; style unavailable; goals-based estimate; Passed: 2.89 proj xG (1.12-1.76), -14.6% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "3a22512dccf13c475e6592e80fc898e3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -7021,7 +7032,8 @@
           "edge_pct": 9.723260367586661,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Victor Lindel\u00f6f DOUBT, Milos Kerkez SUSP; net atk +0.00/-0.08, def -0.06/+0.20; style unavailable; goals-based estimate; Passed: 2.89 proj xG (1.12-1.76), +9.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -8502,7 +8514,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "9c2249676e25040a6e28e430b8067ed3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -8529,7 +8541,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "9c2249676e25040a6e28e430b8067ed3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -8559,11 +8571,12 @@
           "edge_pct": -4.096818353080267,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Exequiel Palacios OUT, Jo\u00e3o Pedro Junqueira de Jesu DOUBT; net atk +0.06/-0.05, def +0.00/+0.00; style unavailable; g...; Passed: 3.04 proj xG (1.76-1.28), -4.1% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "9c2249676e25040a6e28e430b8067ed3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -8593,7 +8606,8 @@
           "edge_pct": -0.9626301670310422,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Exequiel Palacios OUT, Jo\u00e3o Pedro Junqueira de Jesu DOUBT; net atk +0.06/-0.05, def +0.00/+0.00; style unavailable; g...; Passed: 3.04 proj xG (1.76-1.28), -1.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -10002,7 +10016,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "9d9180226dc7290c9f2031a598678ed0",
       "sport": "soccer_portugal_primeira_liga",
       "league": "Primeira Liga",
@@ -10030,7 +10044,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "9d9180226dc7290c9f2031a598678ed0",
           "sport": "soccer_portugal_primeira_liga",
           "league": "Primeira Liga",
@@ -10061,11 +10075,12 @@
           "edge_pct": null,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.66 proj xG (1.61-1.05)"
+          "reason": "Odds unavailable; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "9d9180226dc7290c9f2031a598678ed0",
           "sport": "soccer_portugal_primeira_liga",
           "league": "Primeira Liga",
@@ -10096,7 +10111,8 @@
           "edge_pct": null,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.66 proj xG (1.61-1.05)"
+          "reason": "Odds unavailable; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -11146,7 +11162,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -11173,7 +11189,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -11203,11 +11219,12 @@
           "edge_pct": 0.744955280402293,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Norberto Bercique Gomes Betu OUT; net atk +0.00/+0.10, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.61 proj xG (0.85-1.76), +0.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -11237,7 +11254,8 @@
           "edge_pct": -5.628960164407171,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Norberto Bercique Gomes Betu OUT; net atk +0.00/+0.10, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.61 proj xG (0.85-1.76), -5.6% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -12369,7 +12387,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "af77ba575e7ab544baf7f063b89d1d3c",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -12397,7 +12415,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "af77ba575e7ab544baf7f063b89d1d3c",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -12428,11 +12446,12 @@
           "edge_pct": -2.696680663686518,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.16 proj xG (1.05-1.11), -2.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "af77ba575e7ab544baf7f063b89d1d3c",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -12463,7 +12482,8 @@
           "edge_pct": -3.3400647431376274,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.16 proj xG (1.05-1.11), -3.3% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -13528,7 +13548,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "463e4b62d1ce56e5db8c960ad4543782",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -13555,7 +13575,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "463e4b62d1ce56e5db8c960ad4543782",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -13585,11 +13605,12 @@
           "edge_pct": -6.883733700465234,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Olivier Boscagli DOUBT, Lisandro Mart\u00ednez DOUBT; net atk +0.00/+0.04, def -0.01/+0.04; style unavailable; goals-based...; Passed: 3.05 proj xG (0.85-2.20), -6.9% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "463e4b62d1ce56e5db8c960ad4543782",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -13619,7 +13640,8 @@
           "edge_pct": 1.7602303027735078,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Olivier Boscagli DOUBT, Lisandro Mart\u00ednez DOUBT; net atk +0.00/+0.04, def -0.01/+0.04; style unavailable; goals-based...; Passed: 3.05 proj xG (0.85-2.20), +1.8% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -15048,7 +15070,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ff08e916069f446df13d7d0f27d89022",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -15076,7 +15098,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "ff08e916069f446df13d7d0f27d89022",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -15107,11 +15129,12 @@
           "edge_pct": 5.1356512916021835,
           "tier": "STRONG LEAN",
           "decision": "PLAY",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.30 proj xG (1.97-1.33), +5.1% edge"
+          "reason": "Qualifies; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "ff08e916069f446df13d7d0f27d89022",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -15142,7 +15165,8 @@
           "edge_pct": -10.02360436725266,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.30 proj xG (1.97-1.33), -10.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -16177,7 +16201,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -16200,12 +16224,12 @@
         "MATCH_STATUS_UNVERIFIED",
         "STYLE_DATA_UNAVAILABLE"
       ],
-      "decision": "PLAY",
-      "tier": "TOP PRIORITY",
+      "decision": "PASS",
+      "tier": "PASS",
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -16234,13 +16258,14 @@
           "model_prob": 0.707196732386431,
           "win_pct": 70.7196732386431,
           "edge_pct": 7.216023603606603,
-          "tier": "TOP PRIORITY",
-          "decision": "PLAY",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.66 proj xG (2.51-1.15), +7.2% edge"
+          "tier": "PASS",
+          "decision": "PASS",
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -16271,7 +16296,8 @@
           "edge_pct": -13.0925545945753,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.66 proj xG (2.51-1.15), -13.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -17302,11 +17328,11 @@
       },
       "p25_pct": 70.7196732386431,
       "edge_25_pct": 7.216023603606603,
-      "verdict_25": "TOP PRIORITY"
+      "verdict_25": "PASS"
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "cfbcaad691a9bb0dd489b71b3e36af54",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -17334,7 +17360,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "cfbcaad691a9bb0dd489b71b3e36af54",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -17365,11 +17391,12 @@
           "edge_pct": -3.2273109484822426,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.55 proj xG (1.06-1.48), -3.2% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "cfbcaad691a9bb0dd489b71b3e36af54",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -17400,7 +17427,8 @@
           "edge_pct": -2.9130399287107367,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.55 proj xG (1.06-1.48), -2.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -18510,7 +18538,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "b8a1f873d3951ef7d81eac51e422e5e3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -18536,7 +18564,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "b8a1f873d3951ef7d81eac51e422e5e3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -18565,11 +18593,12 @@
           "edge_pct": -8.56887324235711,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Exequiel Palacios OUT; net atk +0.00/+0.06, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 3.18 proj xG (0.95-2.23), -8.6% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "b8a1f873d3951ef7d81eac51e422e5e3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -18598,7 +18627,8 @@
           "edge_pct": 3.4545845459788618,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Exequiel Palacios OUT; net atk +0.00/+0.06, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 3.18 proj xG (0.95-2.23), +3.5% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -19850,7 +19880,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "65fb374c9824e5fc73c075002d5bf2d9",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -19877,7 +19907,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "65fb374c9824e5fc73c075002d5bf2d9",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -19907,11 +19937,12 @@
           "edge_pct": -4.216531978967753,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Aaron Hickey OUT, Callum Wilson OUT; net atk +0.10/-0.15, def +0.05/+0.00; style unavailable; goals-based estimate; Passed: 3.11 proj xG (1.10-2.00), -4.2% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "65fb374c9824e5fc73c075002d5bf2d9",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -19941,7 +19972,8 @@
           "edge_pct": -0.7195888108115778,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Aaron Hickey OUT, Callum Wilson OUT; net atk +0.10/-0.15, def +0.05/+0.00; style unavailable; goals-based estimate; Passed: 3.11 proj xG (1.10-2.00), -0.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -21262,7 +21294,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "0adfaae378e6b3c226a470a9b771409e",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -21288,7 +21320,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "0adfaae378e6b3c226a470a9b771409e",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -21317,11 +21349,12 @@
           "edge_pct": -27.468617883350067,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Milos Kerkez SUSP, Virgil van Dijk DOUBT; net atk -0.08/-0.27, def +0.20/+0.00; style unavailable; goals-based estimate; Passed: 2.58 proj xG (0.86-1.71), -27.5% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "0adfaae378e6b3c226a470a9b771409e",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -21350,7 +21383,8 @@
           "edge_pct": 22.617871614693353,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Milos Kerkez SUSP, Virgil van Dijk DOUBT; net atk -0.08/-0.27, def +0.20/+0.00; style unavailable; goals-based estimate; Passed: 2.58 proj xG (0.86-1.71), +22.6% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -22841,7 +22875,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -22867,7 +22901,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -22896,11 +22930,12 @@
           "edge_pct": -8.947132135533842,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Jair Paula da Cunha Filho DOUBT, Daniel Mu\u00f1oz Mej\u00eda DOUBT; net atk +0.01/-0.01, def -0.02/+0.00; style unavailable; g...; Passed: 2.27 proj xG (0.92-1.35), -8.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -22929,7 +22964,8 @@
           "edge_pct": 3.8817036847107134,
           "tier": "STRONG LEAN",
           "decision": "PLAY",
-          "reason": "Jair Paula da Cunha Filho DOUBT, Daniel Mu\u00f1oz Mej\u00eda DOUBT; net atk +0.01/-0.01, def -0.02/+0.00; style unavailable; g...; Play: 2.27 proj xG (0.92-1.35), +3.9% edge"
+          "reason": "Qualifies; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -24140,7 +24176,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -24166,7 +24202,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -24195,11 +24231,12 @@
           "edge_pct": -22.03405301740328,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Enzo Le F\u00e9e DOUBT, Nilson Angulo SUSP; net atk -0.45/-0.40, def +0.00/+0.02; style unavailable; goals-based estimate; Passed: 1.61 proj xG (0.84-0.77), -22.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -24228,7 +24265,8 @@
           "edge_pct": 16.93409381707689,
           "tier": "TOP PRIORITY",
           "decision": "PLAY",
-          "reason": "Enzo Le F\u00e9e DOUBT, Nilson Angulo SUSP; net atk -0.45/-0.40, def +0.00/+0.02; style unavailable; goals-based estimate; Play: 1.61 proj xG (0.84-0.77), +16.9% edge"
+          "reason": "Qualifies; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -25799,7 +25837,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -25822,12 +25860,12 @@
         "MATCH_STATUS_UNVERIFIED",
         "STYLE_DATA_UNAVAILABLE"
       ],
-      "decision": "PLAY",
-      "tier": "STRONG LEAN",
+      "decision": "PASS",
+      "tier": "PASS",
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -25856,13 +25894,14 @@
           "model_prob": 0.5775669967351722,
           "win_pct": 57.75669967351722,
           "edge_pct": 6.30038899390557,
-          "tier": "STRONG LEAN",
-          "decision": "PLAY",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.00 proj xG (1.65-1.35), +6.3% edge"
+          "tier": "PASS",
+          "decision": "PASS",
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -25893,7 +25932,8 @@
           "edge_pct": -11.027727710900393,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.00 proj xG (1.65-1.35), -11.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -26984,11 +27024,11 @@
       },
       "p25_pct": 57.75669967351722,
       "edge_25_pct": 6.30038899390557,
-      "verdict_25": "STRONG LEAN"
+      "verdict_25": "PASS"
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c44277ff0597923c6275930c59af3302",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -27016,7 +27056,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c44277ff0597923c6275930c59af3302",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -27047,11 +27087,12 @@
           "edge_pct": -6.181738432627604,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.83 proj xG (1.51-1.32), -6.2% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c44277ff0597923c6275930c59af3302",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -27082,7 +27123,8 @@
           "edge_pct": 0.31017879960008043,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.83 proj xG (1.51-1.32), +0.3% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -28057,7 +28099,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "548e3a827dcbe0ca258fc8b87c6cf651",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -28085,7 +28127,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "548e3a827dcbe0ca258fc8b87c6cf651",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -28116,11 +28158,12 @@
           "edge_pct": -2.2726131363276614,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 4.36 proj xG (1.74-2.63), -2.3% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "548e3a827dcbe0ca258fc8b87c6cf651",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -28151,7 +28194,8 @@
           "edge_pct": -3.7879929242784023,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 4.36 proj xG (1.74-2.63), -3.8% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -29111,7 +29155,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "abc1f8407d11fdad443f46c5e26ae3ed",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -29137,7 +29181,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "abc1f8407d11fdad443f46c5e26ae3ed",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -29166,11 +29210,12 @@
           "edge_pct": -3.9527612678799007,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Adrien Truffert SUSP, Victor Lindel\u00f6f DOUBT; net atk +0.00/+0.00, def +0.21/-0.06; style unavailable; goals-based est...; Passed: 3.02 proj xG (1.93-1.09), -4.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "abc1f8407d11fdad443f46c5e26ae3ed",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -29199,7 +29244,8 @@
           "edge_pct": -0.903493588374954,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Adrien Truffert SUSP, Victor Lindel\u00f6f DOUBT; net atk +0.00/+0.00, def +0.21/-0.06; style unavailable; goals-based est...; Passed: 3.02 proj xG (1.93-1.09), -0.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -30480,7 +30526,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "34def6f4750119856258d02831d6c9ea",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -30502,12 +30548,12 @@
         "MATCH_STATUS_UNVERIFIED",
         "STYLE_DATA_UNAVAILABLE"
       ],
-      "decision": "PLAY",
-      "tier": "STRONG LEAN",
+      "decision": "PASS",
+      "tier": "PASS",
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "34def6f4750119856258d02831d6c9ea",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -30535,13 +30581,14 @@
           "model_prob": 0.6679854404382883,
           "win_pct": 66.79854404382883,
           "edge_pct": 4.111976879649726,
-          "tier": "STRONG LEAN",
-          "decision": "PLAY",
-          "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Play: 3.44 proj xG (1.55-1.89), +4.1% edge"
+          "tier": "PASS",
+          "decision": "PASS",
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "34def6f4750119856258d02831d6c9ea",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -30571,7 +30618,8 @@
           "edge_pct": -9.171425399761034,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.44 proj xG (1.55-1.89), -9.2% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -31145,11 +31193,11 @@
       },
       "p25_pct": 66.79854404382883,
       "edge_25_pct": 4.111976879649726,
-      "verdict_25": "STRONG LEAN"
+      "verdict_25": "PASS"
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c56867f3f674ea9250a42bfb53903091",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -31177,7 +31225,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c56867f3f674ea9250a42bfb53903091",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -31208,11 +31256,12 @@
           "edge_pct": -1.2602044209508612,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.94 proj xG (1.57-1.37), -1.3% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c56867f3f674ea9250a42bfb53903091",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -31243,7 +31292,8 @@
           "edge_pct": -4.910603543505287,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.94 proj xG (1.57-1.37), -4.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -32338,7 +32388,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "4702c08839779282168d2aa43c5574e3",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -32366,7 +32416,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "4702c08839779282168d2aa43c5574e3",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -32397,11 +32447,12 @@
           "edge_pct": -12.927300190470792,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.31 proj xG (2.38-0.93), -12.9% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "4702c08839779282168d2aa43c5574e3",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -32432,7 +32483,8 @@
           "edge_pct": 7.876795139965742,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.31 proj xG (2.38-0.93), +7.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -33512,7 +33564,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "21f498137d04d93d35bf418f2a99467a",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -33540,7 +33592,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "21f498137d04d93d35bf418f2a99467a",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -33571,11 +33623,12 @@
           "edge_pct": -6.089233507620384,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.90 proj xG (1.40-1.50), -6.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "21f498137d04d93d35bf418f2a99467a",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -33606,7 +33659,8 @@
           "edge_pct": -0.09208517369830305,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.90 proj xG (1.40-1.50), -0.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -34641,7 +34695,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -34669,7 +34723,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -34700,11 +34754,12 @@
           "edge_pct": -4.021692324198023,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.07 proj xG (1.11-1.95), -4.0% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -34735,7 +34790,8 @@
           "edge_pct": -1.9486445284917664,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.07 proj xG (1.11-1.95), -1.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -35725,7 +35781,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "8f6ffa84b862696e58ac925c172d29dc",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -35753,7 +35809,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "8f6ffa84b862696e58ac925c172d29dc",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -35784,11 +35840,12 @@
           "edge_pct": -0.6773918958891345,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.63 proj xG (0.99-1.64), -0.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "8f6ffa84b862696e58ac925c172d29dc",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -35819,7 +35876,8 @@
           "edge_pct": -5.349297729595149,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.63 proj xG (0.99-1.64), -5.3% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -36869,7 +36927,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "906346f7b6b9a79b8e1995cdcbfc8120",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -36892,12 +36950,12 @@
         "MATCH_STATUS_UNVERIFIED",
         "STYLE_DATA_UNAVAILABLE"
       ],
-      "decision": "PLAY",
-      "tier": "TOP PRIORITY",
+      "decision": "PASS",
+      "tier": "PASS",
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "906346f7b6b9a79b8e1995cdcbfc8120",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -36926,13 +36984,14 @@
           "model_prob": 0.7317175877487573,
           "win_pct": 73.17175877487573,
           "edge_pct": 9.936464657228672,
-          "tier": "TOP PRIORITY",
-          "decision": "PLAY",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.80 proj xG (1.92-1.88), +9.9% edge"
+          "tier": "PASS",
+          "decision": "PASS",
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "906346f7b6b9a79b8e1995cdcbfc8120",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -36963,7 +37022,8 @@
           "edge_pct": -15.906801509918461,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.80 proj xG (1.92-1.88), -15.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -37964,11 +38024,11 @@
       },
       "p25_pct": 73.17175877487573,
       "edge_25_pct": 9.936464657228672,
-      "verdict_25": "TOP PRIORITY"
+      "verdict_25": "PASS"
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "d66b00c3bac71ea081458cfe0c9213c8",
       "sport": "soccer_portugal_primeira_liga",
       "league": "Primeira Liga",
@@ -37995,7 +38055,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "d66b00c3bac71ea081458cfe0c9213c8",
           "sport": "soccer_portugal_primeira_liga",
           "league": "Primeira Liga",
@@ -38025,11 +38085,12 @@
           "edge_pct": null,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.83 proj xG (1.38-1.44)"
+          "reason": "Odds unavailable; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "d66b00c3bac71ea081458cfe0c9213c8",
           "sport": "soccer_portugal_primeira_liga",
           "league": "Primeira Liga",
@@ -38059,7 +38120,8 @@
           "edge_pct": null,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.83 proj xG (1.38-1.44)"
+          "reason": "Odds unavailable; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -38579,7 +38641,7 @@
   "evaluations": [
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "dd26c58d8d16d61459d2f466db206ed5",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38608,11 +38670,12 @@
       "edge_pct": -4.174645954393252,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Josh King OUT; net atk -0.01/+0.00, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.67 proj xG (1.76-0.92), -4.2% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38641,11 +38704,12 @@
       "edge_pct": 3.990332001491137,
       "tier": "STRONG LEAN",
       "decision": "PLAY",
-      "reason": "Quinten Timber OUT, Jean-Philippe Mateta OUT; net atk -0.15/+0.00, def +0.00/+0.21; style unavailable; goals-based es...; Play: 3.28 proj xG (1.67-1.61), +4.0% edge"
+      "reason": "Qualifies; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "59173e89b34c91bdb63264dfe7bc8d44",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38675,11 +38739,12 @@
       "edge_pct": -7.204929161917118,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Caleb Yirenkyi SUSP, Taiwo Awoniyi OUT; net atk -0.27/+0.10, def +0.00/+0.05; style unavailable; goals-based estimate; Passed: 2.90 proj xG (1.98-0.92), -7.2% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "f75d58e41afc77de7f5e1fbf892a579d",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38709,11 +38774,12 @@
       "edge_pct": -7.673738029748433,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Lisandro Mart\u00ednez DOUBT, Joshua Zirkzee DOUBT; net atk +0.04/-0.45, def +0.04/+0.00; style unavailable; goals-based e...; Passed: 2.77 proj xG (1.22-1.55), -7.7% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "7173e037440dfe4d2677523af25d7a9c",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38742,11 +38808,12 @@
       "edge_pct": -6.469225109734722,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Malick Thiaw DOUBT, Jair Paula da Cunha Filho DOUBT; net atk +0.00/+0.01, def +0.03/-0.02; style unavailable; goals-b...; Passed: 2.66 proj xG (1.16-1.50), -6.5% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "dd26c58d8d16d61459d2f466db206ed5",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38775,11 +38842,12 @@
       "edge_pct": -0.9341865694419638,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Josh King OUT; net atk -0.01/+0.00, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.67 proj xG (1.76-0.92), -0.9% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38808,11 +38876,12 @@
       "edge_pct": -9.122296810875302,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Quinten Timber OUT, Jean-Philippe Mateta OUT; net atk -0.15/+0.00, def +0.00/+0.21; style unavailable; goals-based es...; Passed: 3.28 proj xG (1.67-1.61), -9.1% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "59173e89b34c91bdb63264dfe7bc8d44",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38842,11 +38911,12 @@
       "edge_pct": 2.145480641805808,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Caleb Yirenkyi SUSP, Taiwo Awoniyi OUT; net atk -0.27/+0.10, def +0.00/+0.05; style unavailable; goals-based estimate; Passed: 2.90 proj xG (1.98-0.92), +2.1% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "f75d58e41afc77de7f5e1fbf892a579d",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38876,11 +38946,12 @@
       "edge_pct": 2.62869298470339,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Lisandro Mart\u00ednez DOUBT, Joshua Zirkzee DOUBT; net atk +0.04/-0.45, def +0.04/+0.00; style unavailable; goals-based e...; Passed: 2.77 proj xG (1.22-1.55), +2.6% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "7173e037440dfe4d2677523af25d7a9c",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38909,11 +38980,12 @@
       "edge_pct": 1.3092663894044898,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Malick Thiaw DOUBT, Jair Paula da Cunha Filho DOUBT; net atk +0.00/+0.01, def +0.03/-0.02; style unavailable; goals-b...; Passed: 2.66 proj xG (1.16-1.50), +1.3% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "3a22512dccf13c475e6592e80fc898e3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38942,11 +39014,12 @@
       "edge_pct": -14.631497670190164,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Victor Lindel\u00f6f DOUBT, Milos Kerkez SUSP; net atk +0.00/-0.08, def -0.06/+0.20; style unavailable; goals-based estimate; Passed: 2.89 proj xG (1.12-1.76), -14.6% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "9c2249676e25040a6e28e430b8067ed3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -38976,11 +39049,12 @@
       "edge_pct": -4.096818353080267,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Exequiel Palacios OUT, Jo\u00e3o Pedro Junqueira de Jesu DOUBT; net atk +0.06/-0.05, def +0.00/+0.00; style unavailable; g...; Passed: 3.04 proj xG (1.76-1.28), -4.1% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "9d9180226dc7290c9f2031a598678ed0",
       "sport": "soccer_portugal_primeira_liga",
       "league": "Primeira Liga",
@@ -39011,11 +39085,12 @@
       "edge_pct": null,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.66 proj xG (1.61-1.05)"
+      "reason": "Odds unavailable; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "3a22512dccf13c475e6592e80fc898e3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39044,11 +39119,12 @@
       "edge_pct": 9.723260367586661,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Victor Lindel\u00f6f DOUBT, Milos Kerkez SUSP; net atk +0.00/-0.08, def -0.06/+0.20; style unavailable; goals-based estimate; Passed: 2.89 proj xG (1.12-1.76), +9.7% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "9c2249676e25040a6e28e430b8067ed3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39078,11 +39154,12 @@
       "edge_pct": -0.9626301670310422,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Exequiel Palacios OUT, Jo\u00e3o Pedro Junqueira de Jesu DOUBT; net atk +0.06/-0.05, def +0.00/+0.00; style unavailable; g...; Passed: 3.04 proj xG (1.76-1.28), -1.0% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "9d9180226dc7290c9f2031a598678ed0",
       "sport": "soccer_portugal_primeira_liga",
       "league": "Primeira Liga",
@@ -39113,11 +39190,12 @@
       "edge_pct": null,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.66 proj xG (1.61-1.05)"
+      "reason": "Odds unavailable; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39147,11 +39225,12 @@
       "edge_pct": 0.744955280402293,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Norberto Bercique Gomes Betu OUT; net atk +0.00/+0.10, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.61 proj xG (0.85-1.76), +0.7% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39181,11 +39260,12 @@
       "edge_pct": -5.628960164407171,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Norberto Bercique Gomes Betu OUT; net atk +0.00/+0.10, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.61 proj xG (0.85-1.76), -5.6% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "af77ba575e7ab544baf7f063b89d1d3c",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -39216,11 +39296,12 @@
       "edge_pct": -2.696680663686518,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.16 proj xG (1.05-1.11), -2.7% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "af77ba575e7ab544baf7f063b89d1d3c",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -39251,11 +39332,12 @@
       "edge_pct": -3.3400647431376274,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.16 proj xG (1.05-1.11), -3.3% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "463e4b62d1ce56e5db8c960ad4543782",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39285,11 +39367,12 @@
       "edge_pct": -6.883733700465234,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Olivier Boscagli DOUBT, Lisandro Mart\u00ednez DOUBT; net atk +0.00/+0.04, def -0.01/+0.04; style unavailable; goals-based...; Passed: 3.05 proj xG (0.85-2.20), -6.9% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "463e4b62d1ce56e5db8c960ad4543782",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39319,11 +39402,12 @@
       "edge_pct": 1.7602303027735078,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Olivier Boscagli DOUBT, Lisandro Mart\u00ednez DOUBT; net atk +0.00/+0.04, def -0.01/+0.04; style unavailable; goals-based...; Passed: 3.05 proj xG (0.85-2.20), +1.8% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ff08e916069f446df13d7d0f27d89022",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -39354,11 +39438,12 @@
       "edge_pct": 5.1356512916021835,
       "tier": "STRONG LEAN",
       "decision": "PLAY",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.30 proj xG (1.97-1.33), +5.1% edge"
+      "reason": "Qualifies; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ff08e916069f446df13d7d0f27d89022",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -39389,11 +39474,12 @@
       "edge_pct": -10.02360436725266,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.30 proj xG (1.97-1.33), -10.0% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -39422,13 +39508,14 @@
       "model_prob": 0.707196732386431,
       "win_pct": 70.7196732386431,
       "edge_pct": 7.216023603606603,
-      "tier": "TOP PRIORITY",
-      "decision": "PLAY",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.66 proj xG (2.51-1.15), +7.2% edge"
+      "tier": "PASS",
+      "decision": "PASS",
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "cfbcaad691a9bb0dd489b71b3e36af54",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -39459,11 +39546,12 @@
       "edge_pct": -3.2273109484822426,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.55 proj xG (1.06-1.48), -3.2% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -39494,11 +39582,12 @@
       "edge_pct": -13.0925545945753,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.66 proj xG (2.51-1.15), -13.1% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "cfbcaad691a9bb0dd489b71b3e36af54",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -39529,11 +39618,12 @@
       "edge_pct": -2.9130399287107367,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.55 proj xG (1.06-1.48), -2.9% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "b8a1f873d3951ef7d81eac51e422e5e3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39562,11 +39652,12 @@
       "edge_pct": -8.56887324235711,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Exequiel Palacios OUT; net atk +0.00/+0.06, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 3.18 proj xG (0.95-2.23), -8.6% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "65fb374c9824e5fc73c075002d5bf2d9",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39596,11 +39687,12 @@
       "edge_pct": -4.216531978967753,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Aaron Hickey OUT, Callum Wilson OUT; net atk +0.10/-0.15, def +0.05/+0.00; style unavailable; goals-based estimate; Passed: 3.11 proj xG (1.10-2.00), -4.2% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "0adfaae378e6b3c226a470a9b771409e",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39629,11 +39721,12 @@
       "edge_pct": -27.468617883350067,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Milos Kerkez SUSP, Virgil van Dijk DOUBT; net atk -0.08/-0.27, def +0.20/+0.00; style unavailable; goals-based estimate; Passed: 2.58 proj xG (0.86-1.71), -27.5% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39662,11 +39755,12 @@
       "edge_pct": -8.947132135533842,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Jair Paula da Cunha Filho DOUBT, Daniel Mu\u00f1oz Mej\u00eda DOUBT; net atk +0.01/-0.01, def -0.02/+0.00; style unavailable; g...; Passed: 2.27 proj xG (0.92-1.35), -8.9% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39695,11 +39789,12 @@
       "edge_pct": -22.03405301740328,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Enzo Le F\u00e9e DOUBT, Nilson Angulo SUSP; net atk -0.45/-0.40, def +0.00/+0.02; style unavailable; goals-based estimate; Passed: 1.61 proj xG (0.84-0.77), -22.0% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "b8a1f873d3951ef7d81eac51e422e5e3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39728,11 +39823,12 @@
       "edge_pct": 3.4545845459788618,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Exequiel Palacios OUT; net atk +0.00/+0.06, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 3.18 proj xG (0.95-2.23), +3.5% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "65fb374c9824e5fc73c075002d5bf2d9",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39762,11 +39858,12 @@
       "edge_pct": -0.7195888108115778,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Aaron Hickey OUT, Callum Wilson OUT; net atk +0.10/-0.15, def +0.05/+0.00; style unavailable; goals-based estimate; Passed: 3.11 proj xG (1.10-2.00), -0.7% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "0adfaae378e6b3c226a470a9b771409e",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39795,11 +39892,12 @@
       "edge_pct": 22.617871614693353,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Milos Kerkez SUSP, Virgil van Dijk DOUBT; net atk -0.08/-0.27, def +0.20/+0.00; style unavailable; goals-based estimate; Passed: 2.58 proj xG (0.86-1.71), +22.6% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39828,11 +39926,12 @@
       "edge_pct": 3.8817036847107134,
       "tier": "STRONG LEAN",
       "decision": "PLAY",
-      "reason": "Jair Paula da Cunha Filho DOUBT, Daniel Mu\u00f1oz Mej\u00eda DOUBT; net atk +0.01/-0.01, def -0.02/+0.00; style unavailable; g...; Play: 2.27 proj xG (0.92-1.35), +3.9% edge"
+      "reason": "Qualifies; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -39861,11 +39960,12 @@
       "edge_pct": 16.93409381707689,
       "tier": "TOP PRIORITY",
       "decision": "PLAY",
-      "reason": "Enzo Le F\u00e9e DOUBT, Nilson Angulo SUSP; net atk -0.45/-0.40, def +0.00/+0.02; style unavailable; goals-based estimate; Play: 1.61 proj xG (0.84-0.77), +16.9% edge"
+      "reason": "Qualifies; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -39894,13 +39994,14 @@
       "model_prob": 0.5775669967351722,
       "win_pct": 57.75669967351722,
       "edge_pct": 6.30038899390557,
-      "tier": "STRONG LEAN",
-      "decision": "PLAY",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.00 proj xG (1.65-1.35), +6.3% edge"
+      "tier": "PASS",
+      "decision": "PASS",
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -39931,11 +40032,12 @@
       "edge_pct": -11.027727710900393,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.00 proj xG (1.65-1.35), -11.0% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c44277ff0597923c6275930c59af3302",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -39966,11 +40068,12 @@
       "edge_pct": -6.181738432627604,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.83 proj xG (1.51-1.32), -6.2% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c44277ff0597923c6275930c59af3302",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -40001,11 +40104,12 @@
       "edge_pct": 0.31017879960008043,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.83 proj xG (1.51-1.32), +0.3% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "548e3a827dcbe0ca258fc8b87c6cf651",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -40036,11 +40140,12 @@
       "edge_pct": -2.2726131363276614,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 4.36 proj xG (1.74-2.63), -2.3% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "548e3a827dcbe0ca258fc8b87c6cf651",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -40071,11 +40176,12 @@
       "edge_pct": -3.7879929242784023,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 4.36 proj xG (1.74-2.63), -3.8% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "abc1f8407d11fdad443f46c5e26ae3ed",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -40104,11 +40210,12 @@
       "edge_pct": -3.9527612678799007,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Adrien Truffert SUSP, Victor Lindel\u00f6f DOUBT; net atk +0.00/+0.00, def +0.21/-0.06; style unavailable; goals-based est...; Passed: 3.02 proj xG (1.93-1.09), -4.0% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "34def6f4750119856258d02831d6c9ea",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -40136,13 +40243,14 @@
       "model_prob": 0.6679854404382883,
       "win_pct": 66.79854404382883,
       "edge_pct": 4.111976879649726,
-      "tier": "STRONG LEAN",
-      "decision": "PLAY",
-      "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Play: 3.44 proj xG (1.55-1.89), +4.1% edge"
+      "tier": "PASS",
+      "decision": "PASS",
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "abc1f8407d11fdad443f46c5e26ae3ed",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -40171,11 +40279,12 @@
       "edge_pct": -0.903493588374954,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Adrien Truffert SUSP, Victor Lindel\u00f6f DOUBT; net atk +0.00/+0.00, def +0.21/-0.06; style unavailable; goals-based est...; Passed: 3.02 proj xG (1.93-1.09), -0.9% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "34def6f4750119856258d02831d6c9ea",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -40205,11 +40314,12 @@
       "edge_pct": -9.171425399761034,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.44 proj xG (1.55-1.89), -9.2% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c56867f3f674ea9250a42bfb53903091",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -40240,11 +40350,12 @@
       "edge_pct": -1.2602044209508612,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.94 proj xG (1.57-1.37), -1.3% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c56867f3f674ea9250a42bfb53903091",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -40275,11 +40386,12 @@
       "edge_pct": -4.910603543505287,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.94 proj xG (1.57-1.37), -4.9% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "4702c08839779282168d2aa43c5574e3",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -40310,11 +40422,12 @@
       "edge_pct": -12.927300190470792,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.31 proj xG (2.38-0.93), -12.9% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "21f498137d04d93d35bf418f2a99467a",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -40345,11 +40458,12 @@
       "edge_pct": -6.089233507620384,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.90 proj xG (1.40-1.50), -6.1% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -40380,11 +40494,12 @@
       "edge_pct": -4.021692324198023,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.07 proj xG (1.11-1.95), -4.0% edge"
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "8f6ffa84b862696e58ac925c172d29dc",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -40415,11 +40530,12 @@
       "edge_pct": -0.6773918958891345,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.63 proj xG (0.99-1.64), -0.7% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "906346f7b6b9a79b8e1995cdcbfc8120",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -40448,13 +40564,14 @@
       "model_prob": 0.7317175877487573,
       "win_pct": 73.17175877487573,
       "edge_pct": 9.936464657228672,
-      "tier": "TOP PRIORITY",
-      "decision": "PLAY",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.80 proj xG (1.92-1.88), +9.9% edge"
+      "tier": "PASS",
+      "decision": "PASS",
+      "reason": "Price exceeds cap; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "4702c08839779282168d2aa43c5574e3",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -40485,11 +40602,12 @@
       "edge_pct": 7.876795139965742,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.31 proj xG (2.38-0.93), +7.9% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "21f498137d04d93d35bf418f2a99467a",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -40520,11 +40638,12 @@
       "edge_pct": -0.09208517369830305,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.90 proj xG (1.40-1.50), -0.1% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -40555,11 +40674,12 @@
       "edge_pct": -1.9486445284917664,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.07 proj xG (1.11-1.95), -1.9% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "8f6ffa84b862696e58ac925c172d29dc",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -40590,11 +40710,12 @@
       "edge_pct": -5.349297729595149,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.63 proj xG (0.99-1.64), -5.3% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "906346f7b6b9a79b8e1995cdcbfc8120",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -40625,11 +40746,12 @@
       "edge_pct": -15.906801509918461,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.80 proj xG (1.92-1.88), -15.9% edge"
+      "reason": "Win probability below minimum; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "d66b00c3bac71ea081458cfe0c9213c8",
       "sport": "soccer_portugal_primeira_liga",
       "league": "Primeira Liga",
@@ -40659,11 +40781,12 @@
       "edge_pct": null,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.83 proj xG (1.38-1.44)"
+      "reason": "Odds unavailable; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "d66b00c3bac71ea081458cfe0c9213c8",
       "sport": "soccer_portugal_primeira_liga",
       "league": "Primeira Liga",
@@ -40693,13 +40816,14 @@
       "edge_pct": null,
       "tier": "PASS",
       "decision": "PASS",
-      "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.83 proj xG (1.38-1.44)"
+      "reason": "Odds unavailable; goals-based estimate",
+      "push_prob": 0.0
     }
   ],
   "picks": [
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -40728,11 +40852,12 @@
       "edge_pct": 3.990332001491137,
       "tier": "STRONG LEAN",
       "decision": "STRONG LEAN",
-      "reason": "Quinten Timber OUT, Jean-Philippe Mateta OUT; net atk -0.15/+0.00, def +0.00/+0.21; style unavailable; goals-based es...; Play: 3.28 proj xG (1.67-1.61), +4.0% edge"
+      "reason": "Qualifies; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ff08e916069f446df13d7d0f27d89022",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -40763,46 +40888,12 @@
       "edge_pct": 5.1356512916021835,
       "tier": "STRONG LEAN",
       "decision": "STRONG LEAN",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.30 proj xG (1.97-1.33), +5.1% edge"
+      "reason": "Qualifies; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
-      "event_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
-      "sport": "soccer_italy_serie_a",
-      "league": "Serie A",
-      "home_team": "Fiorentina",
-      "away_team": "Lazio",
-      "matchup": "Lazio @ Fiorentina",
-      "commence_time": "2027-01-02T14:00:00Z",
-      "time_et": "2027-01-02 09:00 AM",
-      "lambda_home": 1.1454562230741243,
-      "lambda_away": 2.511421353725773,
-      "proj_xg": 3.6568775767998973,
-      "blocked": false,
-      "match_status": "scheduled",
-      "flags": [
-        "AWAY_PLAYER_METRICS_UNAVAILABLE",
-        "AWAY_PROJECTED_LINEUP",
-        "GOALS_BASED_ESTIMATE",
-        "HOME_PLAYER_METRICS_UNAVAILABLE",
-        "HOME_PROJECTED_LINEUP",
-        "MATCH_STATUS_UNVERIFIED",
-        "STYLE_DATA_UNAVAILABLE"
-      ],
-      "target_line": "Over 2.5",
-      "selected_odds": -174,
-      "retail_book": "FanDuel",
-      "model_prob": 0.707196732386431,
-      "win_pct": 70.7196732386431,
-      "edge_pct": 7.216023603606603,
-      "tier": "TOP PRIORITY",
-      "decision": "TOP PRIORITY",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.66 proj xG (2.51-1.15), +7.2% edge"
-    },
-    {
-      "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -40831,11 +40922,12 @@
       "edge_pct": 3.8817036847107134,
       "tier": "STRONG LEAN",
       "decision": "STRONG LEAN",
-      "reason": "Jair Paula da Cunha Filho DOUBT, Daniel Mu\u00f1oz Mej\u00eda DOUBT; net atk +0.01/-0.01, def -0.02/+0.00; style unavailable; g...; Play: 2.27 proj xG (0.92-1.35), +3.9% edge"
+      "reason": "Qualifies; goals-based estimate",
+      "push_prob": 0.0
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -40864,117 +40956,14 @@
       "edge_pct": 16.93409381707689,
       "tier": "TOP PRIORITY",
       "decision": "TOP PRIORITY",
-      "reason": "Enzo Le F\u00e9e DOUBT, Nilson Angulo SUSP; net atk -0.45/-0.40, def +0.00/+0.02; style unavailable; goals-based estimate; Play: 1.61 proj xG (0.84-0.77), +16.9% edge"
-    },
-    {
-      "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
-      "event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04",
-      "sport": "soccer_spain_la_liga",
-      "league": "La Liga",
-      "home_team": "Levante",
-      "away_team": "Valencia",
-      "matchup": "Valencia @ Levante",
-      "commence_time": "2027-01-02T15:15:00Z",
-      "time_et": "2027-01-02 10:15 AM",
-      "lambda_home": 1.350594809574733,
-      "lambda_away": 1.6527862776201607,
-      "proj_xg": 3.003381087194894,
-      "blocked": false,
-      "match_status": "scheduled",
-      "flags": [
-        "AWAY_PLAYER_METRICS_UNAVAILABLE",
-        "AWAY_PROJECTED_LINEUP",
-        "GOALS_BASED_ESTIMATE",
-        "HOME_PLAYER_METRICS_UNAVAILABLE",
-        "HOME_PROJECTED_LINEUP",
-        "MATCH_STATUS_UNVERIFIED",
-        "STYLE_DATA_UNAVAILABLE"
-      ],
-      "target_line": "Over 2.5",
-      "selected_odds": -106,
-      "retail_book": "FanDuel",
-      "model_prob": 0.5775669967351722,
-      "win_pct": 57.75669967351722,
-      "edge_pct": 6.30038899390557,
-      "tier": "STRONG LEAN",
-      "decision": "STRONG LEAN",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.00 proj xG (1.65-1.35), +6.3% edge"
-    },
-    {
-      "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
-      "event_id": "34def6f4750119856258d02831d6c9ea",
-      "sport": "soccer_spain_la_liga",
-      "league": "La Liga",
-      "home_team": "Real Sociedad",
-      "away_team": "CA Osasuna",
-      "matchup": "CA Osasuna @ Real Sociedad",
-      "commence_time": "2027-01-02T17:30:00Z",
-      "time_et": "2027-01-02 12:30 PM",
-      "lambda_home": 1.89358882721806,
-      "lambda_away": 1.5467958406639264,
-      "proj_xg": 3.4403846678819865,
-      "blocked": false,
-      "match_status": "scheduled",
-      "flags": [
-        "AWAY_SQUAD_UNAVAILABLE",
-        "GOALS_BASED_ESTIMATE",
-        "HOME_PLAYER_METRICS_UNAVAILABLE",
-        "HOME_PROJECTED_LINEUP",
-        "MATCH_STATUS_UNVERIFIED",
-        "STYLE_DATA_UNAVAILABLE"
-      ],
-      "target_line": "Over 2.5",
-      "selected_odds": -168,
-      "retail_book": "FanDuel",
-      "model_prob": 0.6679854404382883,
-      "win_pct": 66.79854404382883,
-      "edge_pct": 4.111976879649726,
-      "tier": "STRONG LEAN",
-      "decision": "STRONG LEAN",
-      "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Play: 3.44 proj xG (1.55-1.89), +4.1% edge"
-    },
-    {
-      "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
-      "event_id": "906346f7b6b9a79b8e1995cdcbfc8120",
-      "sport": "soccer_france_ligue_one",
-      "league": "Ligue 1",
-      "home_team": "Troyes",
-      "away_team": "Rennes",
-      "matchup": "Rennes @ Troyes",
-      "commence_time": "2027-01-02T20:00:00Z",
-      "time_et": "2027-01-02 03:00 PM",
-      "lambda_home": 1.8839613878712895,
-      "lambda_away": 1.919845144720156,
-      "proj_xg": 3.8038065325914454,
-      "blocked": false,
-      "match_status": "scheduled",
-      "flags": [
-        "AWAY_PLAYER_METRICS_UNAVAILABLE",
-        "AWAY_PROJECTED_LINEUP",
-        "GOALS_BASED_ESTIMATE",
-        "HOME_PLAYER_METRICS_UNAVAILABLE",
-        "HOME_PROJECTED_LINEUP",
-        "MATCH_STATUS_UNVERIFIED",
-        "STYLE_DATA_UNAVAILABLE"
-      ],
-      "target_line": "Over 2.5",
-      "selected_odds": -172,
-      "retail_book": "FanDuel",
-      "model_prob": 0.7317175877487573,
-      "win_pct": 73.17175877487573,
-      "edge_pct": 9.936464657228672,
-      "tier": "TOP PRIORITY",
-      "decision": "TOP PRIORITY",
-      "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.80 proj xG (1.92-1.88), +9.9% edge"
+      "reason": "Qualifies; goals-based estimate",
+      "push_prob": 0.0
     }
   ],
   "full_board": [
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "dd26c58d8d16d61459d2f466db206ed5",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -41000,7 +40989,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "dd26c58d8d16d61459d2f466db206ed5",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -41029,11 +41018,12 @@
           "edge_pct": -4.174645954393252,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Josh King OUT; net atk -0.01/+0.00, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.67 proj xG (1.76-0.92), -4.2% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "dd26c58d8d16d61459d2f466db206ed5",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -41062,7 +41052,8 @@
           "edge_pct": -0.9341865694419638,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Josh King OUT; net atk -0.01/+0.00, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.67 proj xG (1.76-0.92), -0.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -42206,7 +42197,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -42232,7 +42223,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -42261,11 +42252,12 @@
           "edge_pct": 3.990332001491137,
           "tier": "STRONG LEAN",
           "decision": "PLAY",
-          "reason": "Quinten Timber OUT, Jean-Philippe Mateta OUT; net atk -0.15/+0.00, def +0.00/+0.21; style unavailable; goals-based es...; Play: 3.28 proj xG (1.67-1.61), +4.0% edge"
+          "reason": "Qualifies; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -42294,7 +42286,8 @@
           "edge_pct": -9.122296810875302,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Quinten Timber OUT, Jean-Philippe Mateta OUT; net atk -0.15/+0.00, def +0.00/+0.21; style unavailable; goals-based es...; Passed: 3.28 proj xG (1.67-1.61), -9.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -43603,7 +43596,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "59173e89b34c91bdb63264dfe7bc8d44",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -43630,7 +43623,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "59173e89b34c91bdb63264dfe7bc8d44",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -43660,11 +43653,12 @@
           "edge_pct": -7.204929161917118,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Caleb Yirenkyi SUSP, Taiwo Awoniyi OUT; net atk -0.27/+0.10, def +0.00/+0.05; style unavailable; goals-based estimate; Passed: 2.90 proj xG (1.98-0.92), -7.2% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "59173e89b34c91bdb63264dfe7bc8d44",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -43694,7 +43688,8 @@
           "edge_pct": 2.145480641805808,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Caleb Yirenkyi SUSP, Taiwo Awoniyi OUT; net atk -0.27/+0.10, def +0.00/+0.05; style unavailable; goals-based estimate; Passed: 2.90 proj xG (1.98-0.92), +2.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -44997,7 +44992,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "f75d58e41afc77de7f5e1fbf892a579d",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -45024,7 +45019,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "f75d58e41afc77de7f5e1fbf892a579d",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -45054,11 +45049,12 @@
           "edge_pct": -7.673738029748433,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Lisandro Mart\u00ednez DOUBT, Joshua Zirkzee DOUBT; net atk +0.04/-0.45, def +0.04/+0.00; style unavailable; goals-based e...; Passed: 2.77 proj xG (1.22-1.55), -7.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "f75d58e41afc77de7f5e1fbf892a579d",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -45088,7 +45084,8 @@
           "edge_pct": 2.62869298470339,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Lisandro Mart\u00ednez DOUBT, Joshua Zirkzee DOUBT; net atk +0.04/-0.45, def +0.04/+0.00; style unavailable; goals-based e...; Passed: 2.77 proj xG (1.22-1.55), +2.6% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -46511,7 +46508,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "7173e037440dfe4d2677523af25d7a9c",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -46537,7 +46534,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "7173e037440dfe4d2677523af25d7a9c",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -46566,11 +46563,12 @@
           "edge_pct": -6.469225109734722,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Malick Thiaw DOUBT, Jair Paula da Cunha Filho DOUBT; net atk +0.00/+0.01, def +0.03/-0.02; style unavailable; goals-b...; Passed: 2.66 proj xG (1.16-1.50), -6.5% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "7173e037440dfe4d2677523af25d7a9c",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -46599,7 +46597,8 @@
           "edge_pct": 1.3092663894044898,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Malick Thiaw DOUBT, Jair Paula da Cunha Filho DOUBT; net atk +0.00/+0.01, def +0.03/-0.02; style unavailable; goals-b...; Passed: 2.66 proj xG (1.16-1.50), +1.3% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -47900,7 +47899,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "3a22512dccf13c475e6592e80fc898e3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -47926,7 +47925,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "3a22512dccf13c475e6592e80fc898e3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -47955,11 +47954,12 @@
           "edge_pct": -14.631497670190164,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Victor Lindel\u00f6f DOUBT, Milos Kerkez SUSP; net atk +0.00/-0.08, def -0.06/+0.20; style unavailable; goals-based estimate; Passed: 2.89 proj xG (1.12-1.76), -14.6% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "3a22512dccf13c475e6592e80fc898e3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -47988,7 +47988,8 @@
           "edge_pct": 9.723260367586661,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Victor Lindel\u00f6f DOUBT, Milos Kerkez SUSP; net atk +0.00/-0.08, def -0.06/+0.20; style unavailable; goals-based estimate; Passed: 2.89 proj xG (1.12-1.76), +9.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -49469,7 +49470,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "9c2249676e25040a6e28e430b8067ed3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -49496,7 +49497,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "9c2249676e25040a6e28e430b8067ed3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -49526,11 +49527,12 @@
           "edge_pct": -4.096818353080267,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Exequiel Palacios OUT, Jo\u00e3o Pedro Junqueira de Jesu DOUBT; net atk +0.06/-0.05, def +0.00/+0.00; style unavailable; g...; Passed: 3.04 proj xG (1.76-1.28), -4.1% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "9c2249676e25040a6e28e430b8067ed3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -49560,7 +49562,8 @@
           "edge_pct": -0.9626301670310422,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Exequiel Palacios OUT, Jo\u00e3o Pedro Junqueira de Jesu DOUBT; net atk +0.06/-0.05, def +0.00/+0.00; style unavailable; g...; Passed: 3.04 proj xG (1.76-1.28), -1.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -50969,7 +50972,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "9d9180226dc7290c9f2031a598678ed0",
       "sport": "soccer_portugal_primeira_liga",
       "league": "Primeira Liga",
@@ -50997,7 +51000,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "9d9180226dc7290c9f2031a598678ed0",
           "sport": "soccer_portugal_primeira_liga",
           "league": "Primeira Liga",
@@ -51028,11 +51031,12 @@
           "edge_pct": null,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.66 proj xG (1.61-1.05)"
+          "reason": "Odds unavailable; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "9d9180226dc7290c9f2031a598678ed0",
           "sport": "soccer_portugal_primeira_liga",
           "league": "Primeira Liga",
@@ -51063,7 +51067,8 @@
           "edge_pct": null,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.66 proj xG (1.61-1.05)"
+          "reason": "Odds unavailable; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -52113,7 +52118,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -52140,7 +52145,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -52170,11 +52175,12 @@
           "edge_pct": 0.744955280402293,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Norberto Bercique Gomes Betu OUT; net atk +0.00/+0.10, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.61 proj xG (0.85-1.76), +0.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "13207f9928ae7f8b9c7649a7cd22d9db",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -52204,7 +52210,8 @@
           "edge_pct": -5.628960164407171,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Norberto Bercique Gomes Betu OUT; net atk +0.00/+0.10, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 2.61 proj xG (0.85-1.76), -5.6% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -53336,7 +53343,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "af77ba575e7ab544baf7f063b89d1d3c",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -53364,7 +53371,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "af77ba575e7ab544baf7f063b89d1d3c",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -53395,11 +53402,12 @@
           "edge_pct": -2.696680663686518,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.16 proj xG (1.05-1.11), -2.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "af77ba575e7ab544baf7f063b89d1d3c",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -53430,7 +53438,8 @@
           "edge_pct": -3.3400647431376274,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.16 proj xG (1.05-1.11), -3.3% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -54495,7 +54504,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "463e4b62d1ce56e5db8c960ad4543782",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -54522,7 +54531,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "463e4b62d1ce56e5db8c960ad4543782",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -54552,11 +54561,12 @@
           "edge_pct": -6.883733700465234,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Olivier Boscagli DOUBT, Lisandro Mart\u00ednez DOUBT; net atk +0.00/+0.04, def -0.01/+0.04; style unavailable; goals-based...; Passed: 3.05 proj xG (0.85-2.20), -6.9% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "463e4b62d1ce56e5db8c960ad4543782",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -54586,7 +54596,8 @@
           "edge_pct": 1.7602303027735078,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Olivier Boscagli DOUBT, Lisandro Mart\u00ednez DOUBT; net atk +0.00/+0.04, def -0.01/+0.04; style unavailable; goals-based...; Passed: 3.05 proj xG (0.85-2.20), +1.8% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -56015,7 +56026,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ff08e916069f446df13d7d0f27d89022",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -56043,7 +56054,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "ff08e916069f446df13d7d0f27d89022",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -56074,11 +56085,12 @@
           "edge_pct": 5.1356512916021835,
           "tier": "STRONG LEAN",
           "decision": "PLAY",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.30 proj xG (1.97-1.33), +5.1% edge"
+          "reason": "Qualifies; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "ff08e916069f446df13d7d0f27d89022",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -56109,7 +56121,8 @@
           "edge_pct": -10.02360436725266,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.30 proj xG (1.97-1.33), -10.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -57144,7 +57157,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -57167,12 +57180,12 @@
         "MATCH_STATUS_UNVERIFIED",
         "STYLE_DATA_UNAVAILABLE"
       ],
-      "decision": "PLAY",
-      "tier": "TOP PRIORITY",
+      "decision": "PASS",
+      "tier": "PASS",
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -57201,13 +57214,14 @@
           "model_prob": 0.707196732386431,
           "win_pct": 70.7196732386431,
           "edge_pct": 7.216023603606603,
-          "tier": "TOP PRIORITY",
-          "decision": "PLAY",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.66 proj xG (2.51-1.15), +7.2% edge"
+          "tier": "PASS",
+          "decision": "PASS",
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -57238,7 +57252,8 @@
           "edge_pct": -13.0925545945753,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.66 proj xG (2.51-1.15), -13.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -58269,11 +58284,11 @@
       },
       "p25_pct": 70.7196732386431,
       "edge_25_pct": 7.216023603606603,
-      "verdict_25": "TOP PRIORITY"
+      "verdict_25": "PASS"
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "cfbcaad691a9bb0dd489b71b3e36af54",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -58301,7 +58316,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "cfbcaad691a9bb0dd489b71b3e36af54",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -58332,11 +58347,12 @@
           "edge_pct": -3.2273109484822426,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.55 proj xG (1.06-1.48), -3.2% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "cfbcaad691a9bb0dd489b71b3e36af54",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -58367,7 +58383,8 @@
           "edge_pct": -2.9130399287107367,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.55 proj xG (1.06-1.48), -2.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -59477,7 +59494,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "b8a1f873d3951ef7d81eac51e422e5e3",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -59503,7 +59520,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "b8a1f873d3951ef7d81eac51e422e5e3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -59532,11 +59549,12 @@
           "edge_pct": -8.56887324235711,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Exequiel Palacios OUT; net atk +0.00/+0.06, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 3.18 proj xG (0.95-2.23), -8.6% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "b8a1f873d3951ef7d81eac51e422e5e3",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -59565,7 +59583,8 @@
           "edge_pct": 3.4545845459788618,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Exequiel Palacios OUT; net atk +0.00/+0.06, def +0.00/+0.00; style unavailable; goals-based estimate; Passed: 3.18 proj xG (0.95-2.23), +3.5% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -60817,7 +60836,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "65fb374c9824e5fc73c075002d5bf2d9",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -60844,7 +60863,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "65fb374c9824e5fc73c075002d5bf2d9",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -60874,11 +60893,12 @@
           "edge_pct": -4.216531978967753,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Aaron Hickey OUT, Callum Wilson OUT; net atk +0.10/-0.15, def +0.05/+0.00; style unavailable; goals-based estimate; Passed: 3.11 proj xG (1.10-2.00), -4.2% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "65fb374c9824e5fc73c075002d5bf2d9",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -60908,7 +60928,8 @@
           "edge_pct": -0.7195888108115778,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Aaron Hickey OUT, Callum Wilson OUT; net atk +0.10/-0.15, def +0.05/+0.00; style unavailable; goals-based estimate; Passed: 3.11 proj xG (1.10-2.00), -0.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -62229,7 +62250,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "0adfaae378e6b3c226a470a9b771409e",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -62255,7 +62276,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "0adfaae378e6b3c226a470a9b771409e",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -62284,11 +62305,12 @@
           "edge_pct": -27.468617883350067,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Milos Kerkez SUSP, Virgil van Dijk DOUBT; net atk -0.08/-0.27, def +0.20/+0.00; style unavailable; goals-based estimate; Passed: 2.58 proj xG (0.86-1.71), -27.5% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "0adfaae378e6b3c226a470a9b771409e",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -62317,7 +62339,8 @@
           "edge_pct": 22.617871614693353,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Milos Kerkez SUSP, Virgil van Dijk DOUBT; net atk -0.08/-0.27, def +0.20/+0.00; style unavailable; goals-based estimate; Passed: 2.58 proj xG (0.86-1.71), +22.6% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -63808,7 +63831,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -63834,7 +63857,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -63863,11 +63886,12 @@
           "edge_pct": -8.947132135533842,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Jair Paula da Cunha Filho DOUBT, Daniel Mu\u00f1oz Mej\u00eda DOUBT; net atk +0.01/-0.01, def -0.02/+0.00; style unavailable; g...; Passed: 2.27 proj xG (0.92-1.35), -8.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -63896,7 +63920,8 @@
           "edge_pct": 3.8817036847107134,
           "tier": "STRONG LEAN",
           "decision": "PLAY",
-          "reason": "Jair Paula da Cunha Filho DOUBT, Daniel Mu\u00f1oz Mej\u00eda DOUBT; net atk +0.01/-0.01, def -0.02/+0.00; style unavailable; g...; Play: 2.27 proj xG (0.92-1.35), +3.9% edge"
+          "reason": "Qualifies; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -65107,7 +65132,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -65133,7 +65158,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -65162,11 +65187,12 @@
           "edge_pct": -22.03405301740328,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Enzo Le F\u00e9e DOUBT, Nilson Angulo SUSP; net atk -0.45/-0.40, def +0.00/+0.02; style unavailable; goals-based estimate; Passed: 1.61 proj xG (0.84-0.77), -22.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -65195,7 +65221,8 @@
           "edge_pct": 16.93409381707689,
           "tier": "TOP PRIORITY",
           "decision": "PLAY",
-          "reason": "Enzo Le F\u00e9e DOUBT, Nilson Angulo SUSP; net atk -0.45/-0.40, def +0.00/+0.02; style unavailable; goals-based estimate; Play: 1.61 proj xG (0.84-0.77), +16.9% edge"
+          "reason": "Qualifies; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -66766,7 +66793,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -66789,12 +66816,12 @@
         "MATCH_STATUS_UNVERIFIED",
         "STYLE_DATA_UNAVAILABLE"
       ],
-      "decision": "PLAY",
-      "tier": "STRONG LEAN",
+      "decision": "PASS",
+      "tier": "PASS",
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -66823,13 +66850,14 @@
           "model_prob": 0.5775669967351722,
           "win_pct": 57.75669967351722,
           "edge_pct": 6.30038899390557,
-          "tier": "STRONG LEAN",
-          "decision": "PLAY",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.00 proj xG (1.65-1.35), +6.3% edge"
+          "tier": "PASS",
+          "decision": "PASS",
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -66860,7 +66888,8 @@
           "edge_pct": -11.027727710900393,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.00 proj xG (1.65-1.35), -11.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -67951,11 +67980,11 @@
       },
       "p25_pct": 57.75669967351722,
       "edge_25_pct": 6.30038899390557,
-      "verdict_25": "STRONG LEAN"
+      "verdict_25": "PASS"
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c44277ff0597923c6275930c59af3302",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -67983,7 +68012,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c44277ff0597923c6275930c59af3302",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -68014,11 +68043,12 @@
           "edge_pct": -6.181738432627604,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.83 proj xG (1.51-1.32), -6.2% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c44277ff0597923c6275930c59af3302",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -68049,7 +68079,8 @@
           "edge_pct": 0.31017879960008043,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.83 proj xG (1.51-1.32), +0.3% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -69024,7 +69055,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "548e3a827dcbe0ca258fc8b87c6cf651",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -69052,7 +69083,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "548e3a827dcbe0ca258fc8b87c6cf651",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -69083,11 +69114,12 @@
           "edge_pct": -2.2726131363276614,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 4.36 proj xG (1.74-2.63), -2.3% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "548e3a827dcbe0ca258fc8b87c6cf651",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -69118,7 +69150,8 @@
           "edge_pct": -3.7879929242784023,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 4.36 proj xG (1.74-2.63), -3.8% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -70078,7 +70111,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "abc1f8407d11fdad443f46c5e26ae3ed",
       "sport": "soccer_epl",
       "league": "EPL",
@@ -70104,7 +70137,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "abc1f8407d11fdad443f46c5e26ae3ed",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -70133,11 +70166,12 @@
           "edge_pct": -3.9527612678799007,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Adrien Truffert SUSP, Victor Lindel\u00f6f DOUBT; net atk +0.00/+0.00, def +0.21/-0.06; style unavailable; goals-based est...; Passed: 3.02 proj xG (1.93-1.09), -4.0% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "abc1f8407d11fdad443f46c5e26ae3ed",
           "sport": "soccer_epl",
           "league": "EPL",
@@ -70166,7 +70200,8 @@
           "edge_pct": -0.903493588374954,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Adrien Truffert SUSP, Victor Lindel\u00f6f DOUBT; net atk +0.00/+0.00, def +0.21/-0.06; style unavailable; goals-based est...; Passed: 3.02 proj xG (1.93-1.09), -0.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -71447,7 +71482,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "34def6f4750119856258d02831d6c9ea",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -71469,12 +71504,12 @@
         "MATCH_STATUS_UNVERIFIED",
         "STYLE_DATA_UNAVAILABLE"
       ],
-      "decision": "PLAY",
-      "tier": "STRONG LEAN",
+      "decision": "PASS",
+      "tier": "PASS",
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "34def6f4750119856258d02831d6c9ea",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -71502,13 +71537,14 @@
           "model_prob": 0.6679854404382883,
           "win_pct": 66.79854404382883,
           "edge_pct": 4.111976879649726,
-          "tier": "STRONG LEAN",
-          "decision": "PLAY",
-          "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Play: 3.44 proj xG (1.55-1.89), +4.1% edge"
+          "tier": "PASS",
+          "decision": "PASS",
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "34def6f4750119856258d02831d6c9ea",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -71538,7 +71574,8 @@
           "edge_pct": -9.171425399761034,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.44 proj xG (1.55-1.89), -9.2% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -72112,11 +72149,11 @@
       },
       "p25_pct": 66.79854404382883,
       "edge_25_pct": 4.111976879649726,
-      "verdict_25": "STRONG LEAN"
+      "verdict_25": "PASS"
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "c56867f3f674ea9250a42bfb53903091",
       "sport": "soccer_italy_serie_a",
       "league": "Serie A",
@@ -72144,7 +72181,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c56867f3f674ea9250a42bfb53903091",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -72175,11 +72212,12 @@
           "edge_pct": -1.2602044209508612,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.94 proj xG (1.57-1.37), -1.3% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "c56867f3f674ea9250a42bfb53903091",
           "sport": "soccer_italy_serie_a",
           "league": "Serie A",
@@ -72210,7 +72248,8 @@
           "edge_pct": -4.910603543505287,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.94 proj xG (1.57-1.37), -4.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -73305,7 +73344,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "4702c08839779282168d2aa43c5574e3",
       "sport": "soccer_spain_la_liga",
       "league": "La Liga",
@@ -73333,7 +73372,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "4702c08839779282168d2aa43c5574e3",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -73364,11 +73403,12 @@
           "edge_pct": -12.927300190470792,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.31 proj xG (2.38-0.93), -12.9% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "4702c08839779282168d2aa43c5574e3",
           "sport": "soccer_spain_la_liga",
           "league": "La Liga",
@@ -73399,7 +73439,8 @@
           "edge_pct": 7.876795139965742,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.31 proj xG (2.38-0.93), +7.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -74479,7 +74520,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "21f498137d04d93d35bf418f2a99467a",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -74507,7 +74548,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "21f498137d04d93d35bf418f2a99467a",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -74538,11 +74579,12 @@
           "edge_pct": -6.089233507620384,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.90 proj xG (1.40-1.50), -6.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "21f498137d04d93d35bf418f2a99467a",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -74573,7 +74615,8 @@
           "edge_pct": -0.09208517369830305,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.90 proj xG (1.40-1.50), -0.1% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -75608,7 +75651,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -75636,7 +75679,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -75667,11 +75710,12 @@
           "edge_pct": -4.021692324198023,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.07 proj xG (1.11-1.95), -4.0% edge"
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -75702,7 +75746,8 @@
           "edge_pct": -1.9486445284917664,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.07 proj xG (1.11-1.95), -1.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -76692,7 +76737,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "8f6ffa84b862696e58ac925c172d29dc",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -76720,7 +76765,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "8f6ffa84b862696e58ac925c172d29dc",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -76751,11 +76796,12 @@
           "edge_pct": -0.6773918958891345,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.63 proj xG (0.99-1.64), -0.7% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "8f6ffa84b862696e58ac925c172d29dc",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -76786,7 +76832,8 @@
           "edge_pct": -5.349297729595149,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 2.63 proj xG (0.99-1.64), -5.3% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -77836,7 +77883,7 @@
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "906346f7b6b9a79b8e1995cdcbfc8120",
       "sport": "soccer_france_ligue_one",
       "league": "Ligue 1",
@@ -77859,12 +77906,12 @@
         "MATCH_STATUS_UNVERIFIED",
         "STYLE_DATA_UNAVAILABLE"
       ],
-      "decision": "PLAY",
-      "tier": "TOP PRIORITY",
+      "decision": "PASS",
+      "tier": "PASS",
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "906346f7b6b9a79b8e1995cdcbfc8120",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -77893,13 +77940,14 @@
           "model_prob": 0.7317175877487573,
           "win_pct": 73.17175877487573,
           "edge_pct": 9.936464657228672,
-          "tier": "TOP PRIORITY",
-          "decision": "PLAY",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Play: 3.80 proj xG (1.92-1.88), +9.9% edge"
+          "tier": "PASS",
+          "decision": "PASS",
+          "reason": "Price exceeds cap; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "906346f7b6b9a79b8e1995cdcbfc8120",
           "sport": "soccer_france_ligue_one",
           "league": "Ligue 1",
@@ -77930,7 +77978,8 @@
           "edge_pct": -15.906801509918461,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "No reported starter absences; style unavailable; goals-based estimate; player rates incomplete; Passed: 3.80 proj xG (1.92-1.88), -15.9% edge"
+          "reason": "Win probability below minimum; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
@@ -78931,11 +78980,11 @@
       },
       "p25_pct": 73.17175877487573,
       "edge_25_pct": 9.936464657228672,
-      "verdict_25": "TOP PRIORITY"
+      "verdict_25": "PASS"
     },
     {
       "issued": "2026-12-30T00:37:15.286172+00:00",
-      "data_source": "live_run",
+      "data_source": "saved_snapshot_reevaluation",
       "event_id": "d66b00c3bac71ea081458cfe0c9213c8",
       "sport": "soccer_portugal_primeira_liga",
       "league": "Primeira Liga",
@@ -78962,7 +79011,7 @@
       "markets": [
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "d66b00c3bac71ea081458cfe0c9213c8",
           "sport": "soccer_portugal_primeira_liga",
           "league": "Primeira Liga",
@@ -78992,11 +79041,12 @@
           "edge_pct": null,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.83 proj xG (1.38-1.44)"
+          "reason": "Odds unavailable; goals-based estimate",
+          "push_prob": 0.0
         },
         {
           "issued": "2026-12-30T00:37:15.286172+00:00",
-          "data_source": "live_run",
+          "data_source": "saved_snapshot_reevaluation",
           "event_id": "d66b00c3bac71ea081458cfe0c9213c8",
           "sport": "soccer_portugal_primeira_liga",
           "league": "Primeira Liga",
@@ -79026,7 +79076,8 @@
           "edge_pct": null,
           "tier": "PASS",
           "decision": "PASS",
-          "reason": "Squad data incomplete; style unavailable; goals-based estimate; player rates incomplete; Passed: odds unavailable; 2.83 proj xG (1.38-1.44)"
+          "reason": "Odds unavailable; goals-based estimate",
+          "push_prob": 0.0
         }
       ],
       "adjustments": {
