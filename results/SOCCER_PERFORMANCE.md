@@ -1,19 +1,21 @@
 # Soccer Performance
 
-As of 2026-12-29 19:37 ET. Score source: ESPN.
+As of 2026-12-30 12:08 ET. Score source: ESPN.
 
 ### Cumulative
 
 | Selection | W-L-P | Win / hit rate | Pending | Units | ROI |
 |---|---:|---:|---:|---:|---:|
-| Straight picks | 3-3-0 | 50.0% | 8 | -0.99 | -16.6% |
+| Straight picks | 3-3-0 | 50.0% | 6 | -0.99 | -16.6% |
 | Published parlays | 0-1-0 | 0.0% | 1 | -1.00 | -100.0% |
 
 ### Daily
 
 | Date (ET) | Selection | W-L-P | Win / hit rate | Pending | Units | ROI |
 |---|---|---:|---:|---:|---:|---:|
-| 2027-01-02 | Straight picks | 0-0-0 | N/A | 7 | +0.00 | N/A |
+| 2027-01-03 | Straight picks | 0-0-0 | N/A | 1 | +0.00 | N/A |
+| 2027-01-03 | Published parlays | 0-0-0 | N/A | 0 | +0.00 | N/A |
+| 2027-01-02 | Straight picks | 0-0-0 | N/A | 4 | +0.00 | N/A |
 | 2027-01-02 | Published parlays | 0-0-0 | N/A | 0 | +0.00 | N/A |
 | 2026-12-30 | Straight picks | 0-0-0 | N/A | 1 | +0.00 | N/A |
 | 2026-12-30 | Published parlays | 0-0-0 | N/A | 0 | +0.00 | N/A |

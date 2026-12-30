@@ -2,10 +2,8 @@
 
 | Decision | W-L-P | Win % | Pending | Units | ROI | Unpriced |
 |---|---:|---:|---:|---:|---:|---:|
-| PLAY | 4-3-0 | 57.1% | 10 | -0.61 | -8.7% | 0 |
-| PASS | 12-13-0 | 48.0% | 51 | -3.04 | -12.2% | 8 |
-
-Saved snapshot re-evaluated with current rules; prices and alternate availability are not live.
+| PLAY | 4-3-0 | 57.1% | 8 | -0.61 | -8.7% | 0 |
+| PASS | 12-13-0 | 48.0% | 111 | -3.04 | -12.2% | 10 |
 
 ## Match evaluations
 
@@ -15,17 +13,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -118 | 50.0% | -4.2% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel -104 | 50.0% | -0.9% | PASS | Win probability below minimum; goals-based estimate |
-
-### Bournemouth @ Crystal Palace
-
-2026-12-30 02:30 PM ET - EPL - Projection (A-H): 1.67-1.61
-
-| Market | Odds | Win % | Edge | Decision | Reason |
-|---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -148 | 63.7% | +4.0% | PLAY (STRONG LEAN) | Qualifies; goals-based estimate |
-| Under 2.5 | FanDuel +120 | 36.3% | -9.1% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -320 | 75.8% | -0.3% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | FanDuel -105 | 50.0% | -1.3% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | FanDuel -114 | 50.0% | -3.2% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Brentford @ Coventry City
 
@@ -33,8 +23,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -168 | 55.5% | -7.2% | PASS | Price exceeds cap; goals-based estimate |
-| Under 2.5 | FanDuel +136 | 44.5% | +2.1% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -500 | 79.7% | -3.6% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -160 | 55.5% | -6.1% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | FanDuel +134 | 44.5% | +1.8% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Sunderland @ Manchester United
 
@@ -42,8 +33,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -150 | 52.3% | -7.7% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel +122 | 47.7% | +2.6% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -450 | 77.7% | -4.1% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -140 | 52.3% | -6.0% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | FanDuel +118 | 47.7% | +1.8% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Nottingham Forest @ Newcastle United
 
@@ -51,8 +43,18 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -128 | 49.7% | -6.5% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel +104 | 50.3% | +1.3% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -390 | 75.8% | -3.8% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | FanDuel -130 | 49.7% | -6.9% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | FanDuel +106 | 50.3% | +1.8% | PASS | Win probability below minimum; goals-based estimate |
+
+### Bournemouth @ Crystal Palace
+
+2026-12-30 02:30 PM ET - EPL - Projection (A-H): 1.67-1.61
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 2.5 | FanDuel -124 | 63.7% | +8.3% | PLAY (TOP PRIORITY) | Qualifies; goals-based estimate |
+| Under 2.5 | FanDuel +100 | 36.3% | -13.7% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Liverpool @ Aston Villa
 
@@ -60,8 +62,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -230 | 55.1% | -14.6% | PASS | Price exceeds cap; goals-based estimate |
-| Under 2.5 | FanDuel +184 | 44.9% | +9.7% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -800 | 79.5% | -9.4% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -245 | 55.1% | -15.9% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | FanDuel +205 | 44.9% | +12.1% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Chelsea @ Ipswich Town
 
@@ -69,8 +72,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -168 | 58.6% | -4.1% | PASS | Price exceeds cap; goals-based estimate |
-| Under 2.5 | FanDuel +136 | 41.4% | -1.0% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -380 | 81.9% | +2.7% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | FanDuel -130 | 58.6% | +2.1% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | DraftKings +105 | 41.4% | -7.4% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Alverca @ Estoril
 
@@ -87,8 +91,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel +110 | 48.4% | +0.7% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel -134 | 51.6% | -5.6% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -280 | 74.6% | +0.9% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | FanDuel +108 | 48.4% | +0.3% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | DraftKings -130 | 51.6% | -4.9% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Genoa @ Cagliari
 
@@ -96,17 +101,19 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -205 | 65.1% | -2.2% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel +154 | 36.7% | -2.7% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel -200 | 63.3% | -3.3% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | DraftKings -185 | 63.3% | -1.6% | PASS | Price exceeds cap; goals-based estimate |
 
 ### Manchester United @ Brighton and Hove Albion
 
-2027-01-02 07:30 AM ET - EPL - Projection (A-H): 0.85-2.20
+2027-01-02 07:30 AM ET - EPL - Projection (A-H): 0.86-2.20
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -192 | 58.9% | -6.9% | PASS | Price exceeds cap; goals-based estimate |
-| Under 2.5 | FanDuel +154 | 41.1% | +1.8% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -600 | 82.0% | -3.7% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -195 | 59.1% | -7.0% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | FanDuel +160 | 40.9% | +2.4% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Atlético Madrid @ Rayo Vallecano
 
@@ -114,8 +121,8 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -144 | 64.2% | +5.1% | PLAY (STRONG LEAN) | Qualifies; goals-based estimate |
-| Under 2.5 | FanDuel +118 | 35.8% | -10.0% | PASS | Win probability below minimum; goals-based estimate |
+| Over 2.5 | DraftKings -140 | 64.2% | +5.8% | PLAY (STRONG LEAN) | Qualifies; goals-based estimate |
+| Under 2.5 | FanDuel +116 | 35.8% | -10.4% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Lazio @ Fiorentina
 
@@ -123,7 +130,8 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -174 | 70.7% | +7.2% | PASS | Price exceeds cap; goals-based estimate |
+| Over 1.5 | DraftKings -525 | 88.8% | +4.8% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -170 | 70.7% | +7.8% | PASS | Price exceeds cap; goals-based estimate |
 | Under 2.5 | FanDuel +136 | 29.3% | -13.1% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Venezia @ Torino
@@ -132,8 +140,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -310 | 73.5% | -2.1% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel +100 | 46.8% | -3.2% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel -128 | 53.2% | -2.9% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | DraftKings -125 | 53.2% | -2.3% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Ipswich Town @ Arsenal
 
@@ -141,7 +150,8 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -235 | 61.6% | -8.6% | PASS | Price exceeds cap; goals-based estimate |
+| Over 1.5 | DraftKings -700 | 83.6% | -3.9% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -220 | 61.6% | -7.2% | PASS | Price exceeds cap; goals-based estimate |
 | Under 2.5 | FanDuel +186 | 38.4% | +3.5% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Crystal Palace @ Brentford
@@ -150,6 +160,7 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -575 | 82.7% | -2.4% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel -180 | 60.1% | -4.2% | PASS | Price exceeds cap; goals-based estimate |
 | Under 2.5 | FanDuel +146 | 39.9% | -0.7% | PASS | Win probability below minimum; goals-based estimate |
 
@@ -159,7 +170,8 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -300 | 47.5% | -27.5% | PASS | Price exceeds cap; goals-based estimate |
+| Over 1.5 | DraftKings -1000 | 74.0% | -16.9% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -285 | 47.5% | -26.5% | PASS | Price exceeds cap; goals-based estimate |
 | Under 2.5 | FanDuel +235 | 52.5% | +22.6% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Fulham @ Nottingham Forest
@@ -168,6 +180,7 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -285 | 67.6% | -6.4% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel +106 | 39.6% | -8.9% | PASS | Win probability below minimum; goals-based estimate |
 | Under 2.5 | FanDuel -130 | 60.4% | +3.9% | PLAY (STRONG LEAN) | Qualifies; goals-based estimate |
 
@@ -177,8 +190,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -240 | 49.1% | -21.5% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel +128 | 21.8% | -22.0% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel -158 | 78.2% | +16.9% | PLAY (TOP PRIORITY) | Qualifies; goals-based estimate |
+| Under 2.5 | DraftKings -150 | 78.2% | +18.2% | PLAY (TOP PRIORITY) | Qualifies; goals-based estimate |
 
 ### Valencia @ Levante
 
@@ -186,8 +200,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -106 | 57.8% | +6.3% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel -114 | 42.2% | -11.0% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -320 | 81.4% | +5.2% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | FanDuel -105 | 57.8% | +6.5% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | FanDuel -115 | 42.2% | -11.2% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Marseille @ Brest
 
@@ -195,8 +210,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -475 | 78.7% | -3.9% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel -150 | 53.8% | -6.2% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel +118 | 46.2% | +0.3% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | DraftKings +120 | 46.2% | +0.7% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Frosinone @ AS Roma
 
@@ -204,7 +220,8 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -500 | 81.1% | -2.3% | PASS | Price exceeds cap; goals-based estimate |
+| Over 1.5 | DraftKings -2000 | 93.8% | -1.4% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -475 | 81.1% | -1.5% | PASS | Price exceeds cap; goals-based estimate |
 | Under 2.5 | FanDuel +340 | 18.9% | -3.8% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Aston Villa @ Bournemouth
@@ -213,6 +230,7 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -525 | 81.5% | -2.5% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel -164 | 58.2% | -4.0% | PASS | Win probability below minimum; goals-based estimate |
 | Under 2.5 | FanDuel +134 | 41.8% | -0.9% | PASS | Win probability below minimum; goals-based estimate |
 
@@ -222,7 +240,7 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -168 | 66.8% | +4.1% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -165 | 66.8% | +4.5% | PLAY (STRONG LEAN) | Qualifies; goals-based estimate |
 | Under 2.5 | FanDuel +136 | 33.2% | -9.2% | PASS | Win probability below minimum; goals-based estimate |
 
 ### AC Milan @ Monza
@@ -231,6 +249,7 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -425 | 80.5% | -0.5% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel -136 | 56.4% | -1.3% | PASS | Win probability below minimum; goals-based estimate |
 | Under 2.5 | FanDuel +106 | 43.6% | -4.9% | PASS | Win probability below minimum; goals-based estimate |
 
@@ -240,8 +259,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -340 | 64.3% | -12.9% | PASS | Price exceeds cap; goals-based estimate |
-| Under 2.5 | FanDuel +260 | 35.7% | +7.9% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -1400 | 85.2% | -8.1% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -360 | 64.3% | -13.9% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | FanDuel +285 | 35.7% | +9.7% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Nice @ AS Monaco
 
@@ -249,6 +269,7 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -500 | 79.8% | -3.5% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel -160 | 55.4% | -6.1% | PASS | Win probability below minimum; goals-based estimate |
 | Under 2.5 | FanDuel +124 | 44.6% | -0.1% | PASS | Win probability below minimum; goals-based estimate |
 
@@ -258,7 +279,8 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel -172 | 59.2% | -4.0% | PASS | Price exceeds cap; goals-based estimate |
+| Over 1.5 | DraftKings -550 | 82.2% | -2.4% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -165 | 59.2% | -3.1% | PASS | Win probability below minimum; goals-based estimate |
 | Under 2.5 | FanDuel +134 | 40.8% | -1.9% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Auxerre @ Lorient
@@ -267,8 +289,9 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
-| Over 2.5 | FanDuel +102 | 48.8% | -0.7% | PASS | Win probability below minimum; goals-based estimate |
-| Under 2.5 | FanDuel -130 | 51.2% | -5.3% | PASS | Win probability below minimum; goals-based estimate |
+| Over 1.5 | DraftKings -295 | 75.1% | +0.4% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | FanDuel +104 | 48.8% | -0.2% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | DraftKings -130 | 51.2% | -5.3% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Rennes @ Troyes
 
@@ -276,6 +299,7 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 
 | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -550 | 90.2% | +5.6% | PASS | Price exceeds cap; goals-based estimate |
 | Over 2.5 | FanDuel -172 | 73.2% | +9.9% | PASS | Price exceeds cap; goals-based estimate |
 | Under 2.5 | FanDuel +134 | 26.8% | -15.9% | PASS | Win probability below minimum; goals-based estimate |
 
@@ -287,3 +311,121 @@ Saved snapshot re-evaluated with current rules; prices and alternate availabilit
 |---|---|---:|---:|---|---|
 | Over 2.5 | Odds unavailable | 53.7% | N/A | PASS | Odds unavailable; goals-based estimate |
 | Under 2.5 | Odds unavailable | 46.3% | N/A | PASS | Odds unavailable; goals-based estimate |
+
+### Sassuolo @ Inter Milan
+
+2027-01-03 06:30 AM ET - Serie A - Projection (A-H): 1.37-2.71
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -1200 | 92.1% | -0.2% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -330 | 77.4% | +0.6% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | FanDuel +255 | 22.6% | -5.5% | PASS | Win probability below minimum; goals-based estimate |
+
+### Sevilla @ Villarreal
+
+2027-01-03 08:00 AM ET - La Liga - Projection (A-H): 1.57-1.61
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -525 | 83.7% | -0.3% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -165 | 61.5% | -0.8% | PASS | Insufficient edge; goals-based estimate |
+| Under 2.5 | FanDuel +136 | 38.5% | -3.8% | PASS | Win probability below minimum; goals-based estimate |
+
+### Newcastle United @ Chelsea
+
+2027-01-03 09:00 AM ET - EPL - Projection (A-H): 1.72-1.48
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -575 | 84.1% | -1.1% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | FanDuel -176 | 62.1% | -1.7% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | FanDuel +142 | 37.9% | -3.4% | PASS | Win probability below minimum; goals-based estimate |
+
+### Lecce @ Como
+
+2027-01-03 09:00 AM ET - Serie A - Projection (A-H): 0.74-1.80
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -750 | 73.2% | -15.0% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -215 | 46.6% | -21.6% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | FanDuel +172 | 53.4% | +16.6% | PASS | Win probability below minimum; goals-based estimate |
+
+### Lyon @ Le Mans FC
+
+2027-01-03 09:00 AM ET - Ligue 1 - Projection (A-H): 1.31-1.25
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -330 | 73.8% | -2.9% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -110 | 47.1% | -5.3% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | FanDuel -115 | 52.9% | -0.6% | PASS | Win probability below minimum; goals-based estimate |
+
+### Atalanta BC @ Udinese
+
+2027-01-03 09:00 AM ET - Serie A - Projection (A-H): 1.97-1.40
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 2.5 | FanDuel -158 | 65.5% | +4.2% | PLAY (STRONG LEAN) | Qualifies; goals-based estimate |
+| Under 2.5 | FanDuel +124 | 34.5% | -10.1% | PASS | Win probability below minimum; goals-based estimate |
+
+### Getafe @ Real Madrid
+
+2027-01-03 10:15 AM ET - La Liga - Projection (A-H): 0.45-2.45
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -1200 | 79.3% | -13.0% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -320 | 55.5% | -20.7% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | FanDuel +250 | 44.5% | +15.9% | PASS | Win probability below minimum; goals-based estimate |
+
+### Académico de Viseu @ Moreirense FC
+
+2027-01-03 10:30 AM ET - Primeira Liga - Projection (A-H): 1.58-1.42
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 2.5 | Odds unavailable | 57.6% | N/A | PASS | Odds unavailable; goals-based estimate |
+| Under 2.5 | Odds unavailable | 42.4% | N/A | PASS | Odds unavailable; goals-based estimate |
+
+### Le Havre @ Paris FC
+
+2027-01-03 11:15 AM ET - Ligue 1 - Projection (A-H): 1.03-1.92
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -650 | 80.4% | -6.3% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -190 | 56.4% | -9.1% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | FanDuel +148 | 43.6% | +3.2% | PASS | Win probability below minimum; goals-based estimate |
+
+### Strasbourg @ Lille
+
+2027-01-03 11:15 AM ET - Ligue 1 - Projection (A-H): 1.12-1.48
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -360 | 74.7% | -3.5% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | FanDuel -113 | 48.3% | -4.7% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | FanDuel -113 | 51.7% | -1.4% | PASS | Win probability below minimum; goals-based estimate |
+
+### Tottenham Hotspur @ Manchester City
+
+2027-01-03 11:30 AM ET - EPL - Projection (A-H): 1.09-1.39
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -575 | 72.2% | -13.0% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | FanDuel -170 | 45.1% | -17.9% | PASS | Price exceeds cap; goals-based estimate |
+| Under 2.5 | DraftKings +140 | 54.9% | +13.3% | PASS | Win probability below minimum; goals-based estimate |
+
+### Napoli @ Parma
+
+2027-01-03 12:00 PM ET - Serie A - Projection (A-H): 1.57-0.94
+
+| Market | Odds | Win % | Edge | Decision | Reason |
+|---|---|---:|---:|---|---|
+| Over 1.5 | DraftKings -500 | 72.9% | -10.4% | PASS | Price exceeds cap; goals-based estimate |
+| Over 2.5 | DraftKings -160 | 46.0% | -15.5% | PASS | Win probability below minimum; goals-based estimate |
+| Under 2.5 | FanDuel +130 | 54.0% | +10.5% | PASS | Win probability below minimum; goals-based estimate |
