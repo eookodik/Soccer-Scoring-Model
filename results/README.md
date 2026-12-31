@@ -3,7 +3,7 @@
 | Decision | W-L-P | Win % | Pending | Units | ROI | Unpriced |
 |---|---:|---:|---:|---:|---:|---:|
 | PLAY | 3-3-0 | 50.0% | 9 | -1.59 | -26.5% | 0 |
-| PASS | 18-17-0 | 51.4% | 72 | +0.06 | +0.2% | 34 |
+| PASS | 20-17-0 | 54.1% | 70 | +1.46 | +3.9% | 34 |
 
 ## Match evaluations
 
@@ -64,18 +64,18 @@
 |---|---|---|---|---|---:|---:|---|---|
 | 07:30 AM | Manchester United @ Brighton and Hove Albion | 0.93-2.06 | Over 2.5 | DraftKings -195 | 57.5% | -8.6% | PASS | Win probability below minimum; goals-based estimate |
 | 07:30 AM | Manchester United @ Brighton and Hove Albion | 0.93-2.06 | Over 3.5 | FanDuel +128 | 35.1% | -8.8% | PASS | Win probability below minimum; goals-based estimate |
-| 10:00 AM | Coventry City @ Liverpool | 0.66-1.73 | Over 2.5 | DraftKings -285 | 42.9% | -31.2% | PASS | Price exceeds cap; goals-based estimate |
-| 10:00 AM | Coventry City @ Liverpool | 0.66-1.73 | Over 3.5 | FanDuel -110 | 22.0% | -30.4% | PASS | Win probability below minimum; goals-based estimate |
+| 10:00 AM | Coventry City @ Liverpool | 0.39-1.86 | Over 2.5 | DraftKings -285 | 39.0% | -35.0% | PASS | Price exceeds cap; goals-based estimate |
+| 10:00 AM | Coventry City @ Liverpool | 0.39-1.86 | Over 3.5 | FanDuel -112 | 19.0% | -33.8% | PASS | Win probability below minimum; goals-based estimate |
 | 10:00 AM | Crystal Palace @ Brentford | 1.02-2.09 | Over 2.5 | DraftKings -175 | 60.1% | -3.6% | PASS | Non-positive edge; goals-based estimate |
 | 10:00 AM | Crystal Palace @ Brentford | 1.02-2.09 | Over 3.5 | FanDuel +144 | 37.7% | -3.3% | PASS | Win probability below minimum; goals-based estimate |
-| 10:00 AM | Ipswich Town @ Arsenal | 1.01-2.25 | Over 2.5 | DraftKings -220 | 63.2% | -5.5% | PASS | Price exceeds cap; goals-based estimate |
-| 10:00 AM | Ipswich Town @ Arsenal | 1.01-2.25 | Over 3.5 | DraftKings +115 | 41.1% | -5.5% | PASS | Win probability below minimum; goals-based estimate |
+| 10:00 AM | Ipswich Town @ Arsenal | 0.99-2.35 | Over 2.5 | DraftKings -230 | 64.9% | -4.8% | PASS | Price exceeds cap; goals-based estimate |
+| 10:00 AM | Ipswich Town @ Arsenal | 0.99-2.35 | Over 3.5 | DraftKings +115 | 42.9% | -3.6% | PASS | Win probability below minimum; goals-based estimate |
 | 10:00 AM | Fulham @ Nottingham Forest | 0.98-1.12 | Over 2.5 | FanDuel +106 | 34.8% | -13.7% | PASS | Win probability below minimum; goals-based estimate |
-| 10:00 AM | Fulham @ Nottingham Forest | 0.98-1.12 | Over 3.5 | FanDuel +285 | 16.0% | -10.0% | PASS | Win probability below minimum; goals-based estimate |
-| 10:00 AM | Hull City @ Sunderland | 0.88-0.98 | Over 2.5 | FanDuel +128 | 28.3% | -15.6% | PASS | Win probability below minimum; goals-based estimate |
-| 10:00 AM | Hull City @ Sunderland | 0.88-0.98 | Over 3.5 | FanDuel +340 | 11.7% | -11.0% | PASS | Win probability below minimum; goals-based estimate |
-| 12:30 PM | Aston Villa @ Bournemouth | 1.58-1.12 | Over 2.5 | DraftKings -160 | 50.7% | -10.8% | PASS | Win probability below minimum; goals-based estimate |
-| 12:30 PM | Aston Villa @ Bournemouth | 1.58-1.12 | Over 3.5 | FanDuel +158 | 28.7% | -10.1% | PASS | Win probability below minimum; goals-based estimate |
+| 10:00 AM | Fulham @ Nottingham Forest | 0.98-1.12 | Over 3.5 | FanDuel +270 | 16.0% | -11.0% | PASS | Win probability below minimum; goals-based estimate |
+| 10:00 AM | Hull City @ Sunderland | 0.88-0.97 | Over 2.5 | FanDuel +128 | 28.1% | -15.8% | PASS | Win probability below minimum; goals-based estimate |
+| 10:00 AM | Hull City @ Sunderland | 0.88-0.97 | Over 3.5 | FanDuel +340 | 11.6% | -11.1% | PASS | Win probability below minimum; goals-based estimate |
+| 12:30 PM | Aston Villa @ Bournemouth | 1.58-1.29 | Over 2.5 | DraftKings -160 | 54.8% | -6.7% | PASS | Win probability below minimum; goals-based estimate |
+| 12:30 PM | Aston Villa @ Bournemouth | 1.58-1.29 | Over 3.5 | DraftKings +155 | 32.5% | -6.8% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Jan 2, 2027 — La Liga
 
@@ -87,8 +87,8 @@
 | 10:15 AM | Valencia @ Levante | 1.65-1.35 | Over 3.5 | FanDuel +245 | 35.4% | +6.4% | PASS | Win probability below minimum; goals-based estimate |
 | 12:30 PM | CA Osasuna @ Real Sociedad | 1.55-1.89 | Over 2.5 | DraftKings -160 | 66.8% | +5.3% | PLAY (STRONG LEAN) | Qualifies; goals-based estimate |
 | 12:30 PM | CA Osasuna @ Real Sociedad | 1.55-1.89 | Over 3.5 | DraftKings +155 | 45.0% | +5.8% | PASS | Win probability below minimum; goals-based estimate |
-| 03:00 PM | Barcelona @ Espanyol | 2.38-0.93 | Over 2.5 | DraftKings -350 | 64.3% | -13.4% | PASS | Price exceeds cap; goals-based estimate |
-| 03:00 PM | Barcelona @ Espanyol | 2.38-0.93 | Over 3.5 | DraftKings -135 | 42.3% | -15.2% | PASS | Win probability below minimum; goals-based estimate |
+| 03:00 PM | Barcelona @ Espanyol | 2.38-0.93 | Over 2.5 | DraftKings -360 | 64.3% | -13.9% | PASS | Price exceeds cap; goals-based estimate |
+| 03:00 PM | Barcelona @ Espanyol | 2.38-0.93 | Over 3.5 | DraftKings -140 | 42.3% | -16.0% | PASS | Win probability below minimum; goals-based estimate |
 
 ### Jan 2, 2027 — Ligue 1
 
@@ -99,7 +99,7 @@
 | 03:00 PM | Nice @ AS Monaco | 1.40-1.50 | Over 2.5 | DraftKings -155 | 55.4% | -5.3% | PASS | Win probability below minimum; goals-based estimate |
 | 03:00 PM | Nice @ AS Monaco | 1.40-1.50 | Over 3.5 | FanDuel +164 | 33.1% | -4.8% | PASS | Win probability below minimum; goals-based estimate |
 | 03:00 PM | Angers @ Toulouse | 1.11-1.95 | Over 2.5 | DraftKings -165 | 59.2% | -3.1% | PASS | Win probability below minimum; goals-based estimate |
-| 03:00 PM | Angers @ Toulouse | 1.11-1.95 | Over 3.5 | FanDuel +152 | 36.8% | -2.9% | PASS | Win probability below minimum; goals-based estimate |
+| 03:00 PM | Angers @ Toulouse | 1.11-1.95 | Over 3.5 | FanDuel +158 | 36.8% | -1.9% | PASS | Win probability below minimum; goals-based estimate |
 | 03:00 PM | Auxerre @ Lorient | 0.99-1.64 | Over 2.5 | FanDuel +104 | 48.8% | -0.2% | PASS | Win probability below minimum; goals-based estimate |
 | 03:00 PM | Auxerre @ Lorient | 0.99-1.64 | Over 3.5 | FanDuel +285 | 27.0% | +1.0% | PASS | Win probability below minimum; goals-based estimate |
 | 03:00 PM | Rennes @ Troyes | 1.92-1.88 | Over 2.5 | DraftKings -170 | 73.2% | +10.2% | PLAY (TOP PRIORITY) | Consensus override; goals-based estimate |
@@ -131,7 +131,7 @@
 
 | Time (ET) | Match | Proj (A-H) | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---|---|---|---:|---:|---|---|
-| 08:00 AM | Sevilla @ Villarreal | 1.57-1.61 | Over 2.5 | DraftKings -165 | 61.5% | -0.8% | PASS | Non-positive edge; goals-based estimate |
+| 08:00 AM | Sevilla @ Villarreal | 1.57-1.61 | Over 2.5 | FanDuel -168 | 61.5% | -1.2% | PASS | Non-positive edge; goals-based estimate |
 | 08:00 AM | Sevilla @ Villarreal | 1.57-1.61 | Over 3.5 | FanDuel +154 | 39.2% | -0.2% | PASS | Win probability below minimum; goals-based estimate |
 | 10:15 AM | Getafe @ Real Madrid | 0.45-2.45 | Over 2.5 | DraftKings -320 | 55.5% | -20.7% | PASS | Price exceeds cap; goals-based estimate |
 | 10:15 AM | Getafe @ Real Madrid | 0.45-2.45 | Over 3.5 | DraftKings -125 | 33.1% | -22.4% | PASS | Win probability below minimum; goals-based estimate |
@@ -159,8 +159,8 @@
 
 | Time (ET) | Match | Proj (A-H) | Market | Odds | Win % | Edge | Decision | Reason |
 |---|---|---|---|---|---:|---:|---|---|
-| 09:00 AM | Newcastle United @ Chelsea | 1.72-1.87 | Over 2.5 | FanDuel -176 | 69.5% | +5.7% | PLAY (STRONG LEAN) | Consensus override; goals-based estimate |
-| 09:00 AM | Newcastle United @ Chelsea | 1.72-1.87 | Over 3.5 | FanDuel +144 | 48.2% | +7.2% | PASS | Win probability below minimum; goals-based estimate |
+| 09:00 AM | Newcastle United @ Chelsea | 1.66-1.97 | Over 2.5 | FanDuel -176 | 70.3% | +6.6% | PLAY (TOP PRIORITY) | Consensus override; goals-based estimate |
+| 09:00 AM | Newcastle United @ Chelsea | 1.66-1.97 | Over 3.5 | FanDuel +142 | 49.2% | +7.9% | PASS | Win probability below minimum; goals-based estimate |
 | 11:30 AM | Tottenham Hotspur @ Manchester City | 1.09-1.39 | Over 2.5 | FanDuel -170 | 45.1% | -17.9% | PASS | Win probability below minimum; goals-based estimate |
 | 11:30 AM | Tottenham Hotspur @ Manchester City | 1.09-1.39 | Over 3.5 | FanDuel +152 | 23.8% | -15.9% | PASS | Win probability below minimum; goals-based estimate |
 
