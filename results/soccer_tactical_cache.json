@@ -559,7 +559,15 @@
         "away_goals_for": 1.2,
         "away_goals_against": 0.9,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 5.333333333333333,
+        "recent_sot_for": 6.6,
+        "home_sot_for": 6.75,
+        "away_sot_for": 4.2,
+        "season_sot_against": 2.9444444444444446,
+        "recent_sot_against": 3.0,
+        "home_sot_against": 3.75,
+        "away_sot_against": 2.3
       },
       "mancity": {
         "season_goals_for": 1.8888888888888888,
@@ -573,7 +581,15 @@
         "away_goals_for": 1.6666666666666667,
         "away_goals_against": 1.1111111111111112,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 5.0,
+        "recent_sot_for": 5.0,
+        "home_sot_for": 5.0,
+        "away_sot_for": 5.0,
+        "season_sot_against": 3.7777777777777777,
+        "recent_sot_against": 3.8,
+        "home_sot_against": 3.7777777777777777,
+        "away_sot_against": 3.7777777777777777
       },
       "brightonhovealbion": {
         "season_goals_for": 2.0555555555555554,
@@ -587,7 +603,15 @@
         "away_goals_for": 1.6,
         "away_goals_against": 0.9,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 5.555555555555555,
+        "recent_sot_for": 5.8,
+        "home_sot_for": 6.75,
+        "away_sot_for": 4.6,
+        "season_sot_against": 3.2777777777777777,
+        "recent_sot_against": 3.0,
+        "home_sot_against": 2.125,
+        "away_sot_against": 4.2
       },
       "liverpool": {
         "season_goals_for": 1.6111111111111112,
@@ -601,7 +625,15 @@
         "away_goals_for": 1.8888888888888888,
         "away_goals_against": 1.2222222222222223,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 5.611111111111111,
+        "recent_sot_for": 6.6,
+        "home_sot_for": 5.444444444444445,
+        "away_sot_for": 5.777777777777778,
+        "season_sot_against": 4.0,
+        "recent_sot_against": 5.6,
+        "home_sot_against": 3.111111111111111,
+        "away_sot_against": 4.888888888888889
       },
       "leedsunited": {
         "season_goals_for": 1.5,
@@ -615,7 +647,15 @@
         "away_goals_for": 1.2,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 4.055555555555555,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 4.375,
+        "away_sot_for": 3.8,
+        "season_sot_against": 3.888888888888889,
+        "recent_sot_against": 3.6,
+        "home_sot_against": 3.375,
+        "away_sot_against": 4.3
       },
       "brentford": {
         "season_goals_for": 1.7777777777777777,
@@ -629,7 +669,15 @@
         "away_goals_for": 1.6666666666666667,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 3.9444444444444446,
+        "recent_sot_for": 4.0,
+        "home_sot_for": 4.111111111111111,
+        "away_sot_for": 3.7777777777777777,
+        "season_sot_against": 5.0,
+        "recent_sot_against": 6.0,
+        "home_sot_against": 4.666666666666667,
+        "away_sot_against": 5.333333333333333
       },
       "astonvilla": {
         "season_goals_for": 1.8333333333333333,
@@ -643,7 +691,15 @@
         "away_goals_for": 2.25,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 4.611111111111111,
+        "recent_sot_for": 6.2,
+        "home_sot_for": 4.8,
+        "away_sot_for": 4.375,
+        "season_sot_against": 4.666666666666667,
+        "recent_sot_against": 4.6,
+        "home_sot_against": 4.7,
+        "away_sot_against": 4.625
       },
       "newcastleunited": {
         "season_goals_for": 1.5555555555555556,
@@ -657,7 +713,15 @@
         "away_goals_for": 1.875,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 4.055555555555555,
+        "recent_sot_for": 5.8,
+        "home_sot_for": 3.8,
+        "away_sot_for": 4.375,
+        "season_sot_against": 5.0,
+        "recent_sot_against": 4.8,
+        "home_sot_against": 5.0,
+        "away_sot_against": 5.0
       },
       "hullcity": {
         "season_goals_for": 1.2777777777777777,
@@ -671,7 +735,15 @@
         "away_goals_for": 1.25,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 3.611111111111111,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 3.9,
+        "away_sot_for": 3.25,
+        "season_sot_against": 5.611111111111111,
+        "recent_sot_against": 6.4,
+        "home_sot_against": 5.3,
+        "away_sot_against": 6.0
       },
       "chelsea": {
         "season_goals_for": 2.0555555555555554,
@@ -685,7 +757,15 @@
         "away_goals_for": 2.0,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 5.944444444444445,
+        "recent_sot_for": 7.0,
+        "home_sot_for": 6.666666666666667,
+        "away_sot_for": 5.222222222222222,
+        "season_sot_against": 4.722222222222222,
+        "recent_sot_against": 3.2,
+        "home_sot_against": 4.333333333333333,
+        "away_sot_against": 5.111111111111111
       },
       "bournemouth": {
         "season_goals_for": 1.3333333333333333,
@@ -699,7 +779,15 @@
         "away_goals_for": 1.5555555555555556,
         "away_goals_against": 1.7777777777777777,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 5.222222222222222,
+        "recent_sot_for": 5.6,
+        "home_sot_for": 6.111111111111111,
+        "away_sot_for": 4.333333333333333,
+        "season_sot_against": 3.388888888888889,
+        "recent_sot_against": 4.0,
+        "home_sot_against": 2.6666666666666665,
+        "away_sot_against": 4.111111111111111
       },
       "tottenhamhotspur": {
         "season_goals_for": 1.0555555555555556,
@@ -713,7 +801,15 @@
         "away_goals_for": 0.75,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 4.555555555555555,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 5.0,
+        "away_sot_for": 4.0,
+        "season_sot_against": 3.7222222222222223,
+        "recent_sot_against": 4.8,
+        "home_sot_against": 3.2,
+        "away_sot_against": 4.375
       },
       "spurs": {
         "season_goals_for": 1.0555555555555556,
@@ -727,7 +823,15 @@
         "away_goals_for": 0.75,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 4.555555555555555,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 5.0,
+        "away_sot_for": 4.0,
+        "season_sot_against": 3.7222222222222223,
+        "recent_sot_against": 4.8,
+        "home_sot_against": 3.2,
+        "away_sot_against": 4.375
       },
       "nottinghamforest": {
         "season_goals_for": 1.0555555555555556,
@@ -741,7 +845,15 @@
         "away_goals_for": 1.1,
         "away_goals_against": 1.8,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 4.111111111111111,
+        "recent_sot_for": 5.2,
+        "home_sot_for": 3.5,
+        "away_sot_for": 4.6,
+        "season_sot_against": 3.5555555555555554,
+        "recent_sot_against": 3.4,
+        "home_sot_against": 2.25,
+        "away_sot_against": 4.6
       },
       "everton": {
         "season_goals_for": 1.0,
@@ -755,7 +867,15 @@
         "away_goals_for": 0.7777777777777778,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 4.222222222222222,
+        "recent_sot_for": 3.4,
+        "home_sot_for": 4.444444444444445,
+        "away_sot_for": 4.0,
+        "season_sot_against": 4.277777777777778,
+        "recent_sot_against": 4.6,
+        "home_sot_against": 4.111111111111111,
+        "away_sot_against": 4.444444444444445
       },
       "coventrycity": {
         "season_goals_for": 1.0555555555555556,
@@ -769,7 +889,15 @@
         "away_goals_for": 0.625,
         "away_goals_against": 2.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 3.8333333333333335,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 4.5,
+        "away_sot_for": 3.0,
+        "season_sot_against": 5.333333333333333,
+        "recent_sot_against": 7.6,
+        "home_sot_against": 4.7,
+        "away_sot_against": 6.125
       },
       "sunderland": {
         "season_goals_for": 0.8888888888888888,
@@ -783,7 +911,15 @@
         "away_goals_for": 1.0,
         "away_goals_against": 1.7,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 3.111111111111111,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 3.125,
+        "away_sot_for": 3.1,
+        "season_sot_against": 4.166666666666667,
+        "recent_sot_against": 3.8,
+        "home_sot_against": 3.75,
+        "away_sot_against": 4.5
       },
       "fulham": {
         "season_goals_for": 0.8888888888888888,
@@ -797,7 +933,15 @@
         "away_goals_for": 0.7777777777777778,
         "away_goals_against": 1.2222222222222223,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 4.222222222222222,
+        "recent_sot_for": 3.8,
+        "home_sot_for": 4.777777777777778,
+        "away_sot_for": 3.6666666666666665,
+        "season_sot_against": 4.555555555555555,
+        "recent_sot_against": 6.6,
+        "home_sot_against": 5.333333333333333,
+        "away_sot_against": 3.7777777777777777
       },
       "crystalpalace": {
         "season_goals_for": 1.2777777777777777,
@@ -811,7 +955,15 @@
         "away_goals_for": 1.2222222222222223,
         "away_goals_against": 2.3333333333333335,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 3.5,
+        "recent_sot_for": 2.8,
+        "home_sot_for": 3.6666666666666665,
+        "away_sot_for": 3.3333333333333335,
+        "season_sot_against": 6.5,
+        "recent_sot_against": 6.6,
+        "home_sot_against": 6.333333333333333,
+        "away_sot_against": 6.666666666666667
       },
       "cpalace": {
         "season_goals_for": 1.2777777777777777,
@@ -825,7 +977,15 @@
         "away_goals_for": 1.2222222222222223,
         "away_goals_against": 2.3333333333333335,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 3.5,
+        "recent_sot_for": 2.8,
+        "home_sot_for": 3.6666666666666665,
+        "away_sot_for": 3.3333333333333335,
+        "season_sot_against": 6.5,
+        "recent_sot_against": 6.6,
+        "home_sot_against": 6.333333333333333,
+        "away_sot_against": 6.666666666666667
       },
       "ipswichtown": {
         "season_goals_for": 1.0,
@@ -839,7 +999,15 @@
         "away_goals_for": 1.1111111111111112,
         "away_goals_against": 2.5555555555555554,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 3.2222222222222223,
+        "recent_sot_for": 1.8,
+        "home_sot_for": 3.0,
+        "away_sot_for": 3.4444444444444446,
+        "season_sot_against": 5.833333333333333,
+        "recent_sot_against": 5.8,
+        "home_sot_against": 5.555555555555555,
+        "away_sot_against": 6.111111111111111
       },
       "manunited": {
         "season_goals_for": 1.3888888888888888,
@@ -853,7 +1021,15 @@
         "away_goals_for": 0.8888888888888888,
         "away_goals_against": 2.111111111111111,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:04.428064+00:00"
+        "observed_at": "2026-12-31T18:49:14.213817+00:00",
+        "season_sot_for": 5.5,
+        "recent_sot_for": 6.2,
+        "home_sot_for": 6.333333333333333,
+        "away_sot_for": 4.666666666666667,
+        "season_sot_against": 5.0,
+        "recent_sot_against": 4.0,
+        "home_sot_against": 3.7777777777777777,
+        "away_sot_against": 6.222222222222222
       }
     }
   },
@@ -872,7 +1048,15 @@
         "away_goals_for": 4.375,
         "away_goals_against": 0.875,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 8.11111111111111,
+        "recent_sot_for": 8.8,
+        "home_sot_for": 7.8,
+        "away_sot_for": 8.5,
+        "season_sot_against": 3.5,
+        "recent_sot_against": 4.2,
+        "home_sot_against": 3.3,
+        "away_sot_against": 3.75
       },
       "madrid": {
         "season_goals_for": 2.611111111111111,
@@ -886,7 +1070,15 @@
         "away_goals_for": 2.2,
         "away_goals_against": 0.8,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 7.222222222222222,
+        "recent_sot_for": 7.0,
+        "home_sot_for": 8.25,
+        "away_sot_for": 6.4,
+        "season_sot_against": 3.888888888888889,
+        "recent_sot_against": 3.4,
+        "home_sot_against": 3.25,
+        "away_sot_against": 4.4
       },
       "atleticomadrid": {
         "season_goals_for": 2.1666666666666665,
@@ -900,7 +1092,15 @@
         "away_goals_for": 2.0,
         "away_goals_against": 0.9,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.833333333333333,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 5.875,
+        "away_sot_for": 5.8,
+        "season_sot_against": 3.8333333333333335,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 4.0,
+        "away_sot_against": 3.7
       },
       "atletico": {
         "season_goals_for": 2.1666666666666665,
@@ -914,7 +1114,15 @@
         "away_goals_for": 2.0,
         "away_goals_against": 0.9,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.833333333333333,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 5.875,
+        "away_sot_for": 5.8,
+        "season_sot_against": 3.8333333333333335,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 4.0,
+        "away_sot_against": 3.7
       },
       "betis": {
         "season_goals_for": 1.7058823529411764,
@@ -928,7 +1136,15 @@
         "away_goals_for": 1.7777777777777777,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.9411764705882355,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 6.125,
+        "away_sot_for": 5.777777777777778,
+        "season_sot_against": 5.294117647058823,
+        "recent_sot_against": 5.0,
+        "home_sot_against": 5.0,
+        "away_sot_against": 5.555555555555555
       },
       "sevilla": {
         "season_goals_for": 1.8823529411764706,
@@ -942,7 +1158,15 @@
         "away_goals_for": 1.75,
         "away_goals_against": 1.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.176470588235294,
+        "recent_sot_for": 7.0,
+        "home_sot_for": 5.666666666666667,
+        "away_sot_for": 4.625,
+        "season_sot_against": 4.235294117647059,
+        "recent_sot_against": 3.6,
+        "home_sot_against": 2.888888888888889,
+        "away_sot_against": 5.75
       },
       "athletic": {
         "season_goals_for": 1.6470588235294117,
@@ -956,7 +1180,15 @@
         "away_goals_for": 1.75,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 4.588235294117647,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 4.777777777777778,
+        "away_sot_for": 4.375,
+        "season_sot_against": 3.823529411764706,
+        "recent_sot_against": 3.8,
+        "home_sot_against": 2.888888888888889,
+        "away_sot_against": 4.875
       },
       "villarreal": {
         "season_goals_for": 1.7058823529411764,
@@ -970,7 +1202,15 @@
         "away_goals_for": 1.7777777777777777,
         "away_goals_against": 1.4444444444444444,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.588235294117647,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 6.5,
+        "away_sot_for": 4.777777777777778,
+        "season_sot_against": 3.6470588235294117,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 3.125,
+        "away_sot_against": 4.111111111111111
       },
       "sociedad": {
         "season_goals_for": 1.5555555555555556,
@@ -984,7 +1224,15 @@
         "away_goals_for": 1.7777777777777777,
         "away_goals_against": 2.4444444444444446,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.0,
+        "recent_sot_for": 4.6,
+        "home_sot_for": 5.0,
+        "away_sot_for": 5.0,
+        "season_sot_against": 5.833333333333333,
+        "recent_sot_against": 6.6,
+        "home_sot_against": 4.555555555555555,
+        "away_sot_against": 7.111111111111111
       },
       "alaves": {
         "season_goals_for": 1.588235294117647,
@@ -998,7 +1246,15 @@
         "away_goals_for": 1.125,
         "away_goals_against": 1.875,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 4.588235294117647,
+        "recent_sot_for": 5.2,
+        "home_sot_for": 5.222222222222222,
+        "away_sot_for": 3.875,
+        "season_sot_against": 4.235294117647059,
+        "recent_sot_against": 4.0,
+        "home_sot_against": 3.7777777777777777,
+        "away_sot_against": 4.75
       },
       "espanyol": {
         "season_goals_for": 1.1176470588235294,
@@ -1012,7 +1268,15 @@
         "away_goals_for": 1.3333333333333333,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 3.7058823529411766,
+        "recent_sot_for": 4.4,
+        "home_sot_for": 3.875,
+        "away_sot_for": 3.5555555555555554,
+        "season_sot_against": 4.823529411764706,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 3.875,
+        "away_sot_against": 5.666666666666667
       },
       "rayovallecano": {
         "season_goals_for": 1.2352941176470589,
@@ -1026,7 +1290,15 @@
         "away_goals_for": 0.875,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.0,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 6.0,
+        "away_sot_for": 3.875,
+        "season_sot_against": 4.882352941176471,
+        "recent_sot_against": 5.2,
+        "home_sot_against": 4.111111111111111,
+        "away_sot_against": 5.75
       },
       "rayo": {
         "season_goals_for": 1.2352941176470589,
@@ -1040,7 +1312,15 @@
         "away_goals_for": 0.875,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.0,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 6.0,
+        "away_sot_for": 3.875,
+        "season_sot_against": 4.882352941176471,
+        "recent_sot_against": 5.2,
+        "home_sot_against": 4.111111111111111,
+        "away_sot_against": 5.75
       },
       "racingsantander": {
         "season_goals_for": 1.4705882352941178,
@@ -1054,7 +1334,15 @@
         "away_goals_for": 1.1111111111111112,
         "away_goals_against": 2.7777777777777777,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.0588235294117645,
+        "recent_sot_for": 5.8,
+        "home_sot_for": 6.0,
+        "away_sot_for": 4.222222222222222,
+        "season_sot_against": 6.294117647058823,
+        "recent_sot_against": 6.2,
+        "home_sot_against": 5.5,
+        "away_sot_against": 7.0
       },
       "racing": {
         "season_goals_for": 1.4705882352941178,
@@ -1068,7 +1356,15 @@
         "away_goals_for": 1.1111111111111112,
         "away_goals_against": 2.7777777777777777,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 5.0588235294117645,
+        "recent_sot_for": 5.8,
+        "home_sot_for": 6.0,
+        "away_sot_for": 4.222222222222222,
+        "season_sot_against": 6.294117647058823,
+        "recent_sot_against": 6.2,
+        "home_sot_against": 5.5,
+        "away_sot_against": 7.0
       },
       "deportivo": {
         "season_goals_for": 1.1764705882352942,
@@ -1082,7 +1378,15 @@
         "away_goals_for": 1.25,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 4.235294117647059,
+        "recent_sot_for": 4.0,
+        "home_sot_for": 4.666666666666667,
+        "away_sot_for": 3.75,
+        "season_sot_against": 5.0,
+        "recent_sot_against": 7.2,
+        "home_sot_against": 5.333333333333333,
+        "away_sot_against": 4.625
       },
       "osasuna": {
         "season_goals_for": 1.0,
@@ -1096,7 +1400,15 @@
         "away_goals_for": 1.0,
         "away_goals_against": 3.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 3.823529411764706,
+        "recent_sot_for": 3.4,
+        "home_sot_for": 4.444444444444445,
+        "away_sot_for": 3.125,
+        "season_sot_against": 4.470588235294118,
+        "recent_sot_against": 4.6,
+        "home_sot_against": 2.4444444444444446,
+        "away_sot_against": 6.75
       },
       "valencia": {
         "season_goals_for": 0.8823529411764706,
@@ -1110,7 +1422,15 @@
         "away_goals_for": 1.375,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 2.8823529411764706,
+        "recent_sot_for": 3.0,
+        "home_sot_for": 3.2222222222222223,
+        "away_sot_for": 2.5,
+        "season_sot_against": 5.0,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 5.444444444444445,
+        "away_sot_against": 4.5
       },
       "getafe": {
         "season_goals_for": 0.5294117647058824,
@@ -1124,7 +1444,15 @@
         "away_goals_for": 0.0,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 2.588235294117647,
+        "recent_sot_for": 2.6,
+        "home_sot_for": 3.3333333333333335,
+        "away_sot_for": 1.75,
+        "season_sot_against": 4.823529411764706,
+        "recent_sot_against": 4.6,
+        "home_sot_against": 4.111111111111111,
+        "away_sot_against": 5.625
       },
       "celtavigo": {
         "season_goals_for": 0.8235294117647058,
@@ -1138,7 +1466,15 @@
         "away_goals_for": 0.5,
         "away_goals_against": 1.375,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 3.5294117647058822,
+        "recent_sot_for": 3.8,
+        "home_sot_for": 4.333333333333333,
+        "away_sot_for": 2.625,
+        "season_sot_against": 4.470588235294118,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 4.222222222222222,
+        "away_sot_against": 4.75
       },
       "levante": {
         "season_goals_for": 1.2941176470588236,
@@ -1152,7 +1488,15 @@
         "away_goals_for": 0.4444444444444444,
         "away_goals_against": 1.3333333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 3.7058823529411766,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 5.75,
+        "away_sot_for": 1.8888888888888888,
+        "season_sot_against": 5.176470588235294,
+        "recent_sot_against": 4.6,
+        "home_sot_against": 5.0,
+        "away_sot_against": 5.333333333333333
       },
       "elche": {
         "season_goals_for": 1.0,
@@ -1166,7 +1510,15 @@
         "away_goals_for": 1.2222222222222223,
         "away_goals_against": 1.2222222222222223,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 3.8823529411764706,
+        "recent_sot_for": 3.0,
+        "home_sot_for": 3.5,
+        "away_sot_for": 4.222222222222222,
+        "season_sot_against": 4.529411764705882,
+        "recent_sot_against": 4.0,
+        "home_sot_against": 4.5,
+        "away_sot_against": 4.555555555555555
       },
       "malaga": {
         "season_goals_for": 0.8823529411764706,
@@ -1180,7 +1532,15 @@
         "away_goals_for": 0.6666666666666666,
         "away_goals_against": 2.3333333333333335,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:36.737753+00:00"
+        "observed_at": "2026-12-31T18:49:41.087497+00:00",
+        "season_sot_for": 3.176470588235294,
+        "recent_sot_for": 2.4,
+        "home_sot_for": 4.25,
+        "away_sot_for": 2.2222222222222223,
+        "season_sot_against": 6.411764705882353,
+        "recent_sot_against": 7.8,
+        "home_sot_against": 6.75,
+        "away_sot_against": 6.111111111111111
       }
     }
   },
@@ -1564,7 +1924,15 @@
         "away_goals_for": 2.875,
         "away_goals_against": 0.875,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 4.9375,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 4.625,
+        "away_sot_for": 5.25,
+        "season_sot_against": 4.625,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 4.125,
+        "away_sot_against": 5.125
       },
       "internazionale": {
         "season_goals_for": 3.0,
@@ -1578,7 +1946,15 @@
         "away_goals_for": 2.75,
         "away_goals_against": 1.875,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 6.9375,
+        "recent_sot_for": 7.0,
+        "home_sot_for": 7.125,
+        "away_sot_for": 6.75,
+        "season_sot_against": 4.4375,
+        "recent_sot_against": 7.0,
+        "home_sot_against": 3.5,
+        "away_sot_against": 5.375
       },
       "milan": {
         "season_goals_for": 2.0,
@@ -1592,7 +1968,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 0.875,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 4.75,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 4.75,
+        "away_sot_for": 4.75,
+        "season_sot_against": 4.0625,
+        "recent_sot_against": 3.4,
+        "home_sot_against": 3.5,
+        "away_sot_against": 4.625
       },
       "roma": {
         "season_goals_for": 2.5625,
@@ -1606,7 +1990,15 @@
         "away_goals_for": 2.5,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 6.25,
+        "recent_sot_for": 5.6,
+        "home_sot_for": 7.125,
+        "away_sot_for": 5.375,
+        "season_sot_against": 4.6875,
+        "recent_sot_against": 5.6,
+        "home_sot_against": 4.25,
+        "away_sot_against": 5.125
       },
       "como": {
         "season_goals_for": 1.625,
@@ -1620,7 +2012,15 @@
         "away_goals_for": 1.5555555555555556,
         "away_goals_against": 1.3333333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 5.5625,
+        "recent_sot_for": 5.0,
+        "home_sot_for": 5.714285714285714,
+        "away_sot_for": 5.444444444444445,
+        "season_sot_against": 3.0625,
+        "recent_sot_against": 2.6,
+        "home_sot_against": 1.7142857142857142,
+        "away_sot_against": 4.111111111111111
       },
       "juventus": {
         "season_goals_for": 1.6875,
@@ -1634,7 +2034,15 @@
         "away_goals_for": 1.375,
         "away_goals_against": 1.375,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 5.3125,
+        "recent_sot_for": 5.6,
+        "home_sot_for": 4.875,
+        "away_sot_for": 5.75,
+        "season_sot_against": 3.0,
+        "recent_sot_against": 3.2,
+        "home_sot_against": 1.625,
+        "away_sot_against": 4.375
       },
       "frosinone": {
         "season_goals_for": 2.3125,
@@ -1648,7 +2056,15 @@
         "away_goals_for": 1.7142857142857142,
         "away_goals_against": 2.2857142857142856,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 7.25,
+        "recent_sot_for": 8.2,
+        "home_sot_for": 7.777777777777778,
+        "away_sot_for": 6.571428571428571,
+        "season_sot_against": 6.25,
+        "recent_sot_against": 7.6,
+        "home_sot_against": 6.333333333333333,
+        "away_sot_against": 6.142857142857143
       },
       "bologna": {
         "season_goals_for": 1.375,
@@ -1662,7 +2078,15 @@
         "away_goals_for": 1.5555555555555556,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 4.8125,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 4.428571428571429,
+        "away_sot_for": 5.111111111111111,
+        "season_sot_against": 4.0,
+        "recent_sot_against": 4.8,
+        "home_sot_against": 4.428571428571429,
+        "away_sot_against": 3.6666666666666665
       },
       "atalanta": {
         "season_goals_for": 1.875,
@@ -1676,7 +2100,15 @@
         "away_goals_for": 1.4285714285714286,
         "away_goals_against": 1.7142857142857142,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 5.8125,
+        "recent_sot_for": 6.8,
+        "home_sot_for": 6.777777777777778,
+        "away_sot_for": 4.571428571428571,
+        "season_sot_against": 5.75,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 5.222222222222222,
+        "away_sot_against": 6.428571428571429
       },
       "napoli": {
         "season_goals_for": 1.375,
@@ -1690,7 +2122,15 @@
         "away_goals_for": 1.375,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 6.0625,
+        "recent_sot_for": 7.0,
+        "home_sot_for": 6.25,
+        "away_sot_for": 5.875,
+        "season_sot_against": 3.9375,
+        "recent_sot_against": 3.4,
+        "home_sot_against": 3.875,
+        "away_sot_against": 4.0
       },
       "torino": {
         "season_goals_for": 1.375,
@@ -1704,7 +2144,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 3.875,
+        "recent_sot_for": 4.6,
+        "home_sot_for": 4.25,
+        "away_sot_for": 3.5,
+        "season_sot_against": 4.875,
+        "recent_sot_against": 5.8,
+        "home_sot_against": 3.5,
+        "away_sot_against": 6.25
       },
       "monza": {
         "season_goals_for": 1.625,
@@ -1718,7 +2166,15 @@
         "away_goals_for": 1.3333333333333333,
         "away_goals_against": 2.4444444444444446,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 4.9375,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 5.428571428571429,
+        "away_sot_for": 4.555555555555555,
+        "season_sot_against": 5.4375,
+        "recent_sot_against": 5.0,
+        "home_sot_against": 6.142857142857143,
+        "away_sot_against": 4.888888888888889
       },
       "cagliari": {
         "season_goals_for": 0.6875,
@@ -1732,7 +2188,15 @@
         "away_goals_for": 0.8888888888888888,
         "away_goals_against": 1.8888888888888888,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 3.75,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 3.2857142857142856,
+        "away_sot_for": 4.111111111111111,
+        "season_sot_against": 5.625,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 5.571428571428571,
+        "away_sot_against": 5.666666666666667
       },
       "genoa": {
         "season_goals_for": 0.9375,
@@ -1746,7 +2210,15 @@
         "away_goals_for": 0.7142857142857143,
         "away_goals_against": 1.8571428571428572,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 3.125,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 3.2222222222222223,
+        "away_sot_for": 3.0,
+        "season_sot_against": 5.0,
+        "recent_sot_against": 6.2,
+        "home_sot_against": 5.0,
+        "away_sot_against": 5.0
       },
       "sassuolo": {
         "season_goals_for": 1.375,
@@ -1760,7 +2232,15 @@
         "away_goals_for": 1.0,
         "away_goals_against": 2.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 4.375,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 4.5,
+        "away_sot_for": 4.25,
+        "season_sot_against": 6.3125,
+        "recent_sot_against": 5.2,
+        "home_sot_against": 5.875,
+        "away_sot_against": 6.75
       },
       "lecce": {
         "season_goals_for": 0.9375,
@@ -1774,7 +2254,15 @@
         "away_goals_for": 1.0,
         "away_goals_against": 1.625,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 4.6875,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 5.125,
+        "away_sot_for": 4.25,
+        "season_sot_against": 5.3125,
+        "recent_sot_against": 4.6,
+        "home_sot_against": 5.25,
+        "away_sot_against": 5.375
       },
       "fiorentina": {
         "season_goals_for": 1.3125,
@@ -1788,7 +2276,15 @@
         "away_goals_for": 1.25,
         "away_goals_against": 2.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 5.5,
+        "recent_sot_for": 6.4,
+        "home_sot_for": 6.125,
+        "away_sot_for": 4.875,
+        "season_sot_against": 5.1875,
+        "recent_sot_against": 4.2,
+        "home_sot_against": 5.5,
+        "away_sot_against": 4.875
       },
       "udinese": {
         "season_goals_for": 1.125,
@@ -1802,7 +2298,15 @@
         "away_goals_for": 1.375,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 4.3125,
+        "recent_sot_for": 4.0,
+        "home_sot_for": 4.625,
+        "away_sot_for": 4.0,
+        "season_sot_against": 5.875,
+        "recent_sot_against": 5.2,
+        "home_sot_against": 6.875,
+        "away_sot_against": 4.875
       },
       "venezia": {
         "season_goals_for": 0.6875,
@@ -1816,7 +2320,15 @@
         "away_goals_for": 0.42857142857142855,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 3.875,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 4.888888888888889,
+        "away_sot_for": 2.5714285714285716,
+        "season_sot_against": 5.6875,
+        "recent_sot_against": 5.0,
+        "home_sot_against": 5.222222222222222,
+        "away_sot_against": 6.285714285714286
       },
       "parma": {
         "season_goals_for": 0.75,
@@ -1830,7 +2342,15 @@
         "away_goals_for": 0.75,
         "away_goals_against": 2.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:56.095405+00:00"
+        "observed_at": "2026-12-31T18:49:56.795778+00:00",
+        "season_sot_for": 3.0625,
+        "recent_sot_for": 2.8,
+        "home_sot_for": 3.375,
+        "away_sot_for": 2.75,
+        "season_sot_against": 6.0625,
+        "recent_sot_against": 6.8,
+        "home_sot_against": 5.625,
+        "away_sot_against": 6.5
       }
     }
   },
@@ -1849,7 +2369,15 @@
         "away_goals_for": 2.5,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 7.5,
+        "recent_sot_for": 6.8,
+        "home_sot_for": 8.666666666666666,
+        "away_sot_for": 6.625,
+        "season_sot_against": 3.642857142857143,
+        "recent_sot_against": 2.4,
+        "home_sot_against": 2.8333333333333335,
+        "away_sot_against": 4.25
       },
       "marseille": {
         "season_goals_for": 2.0714285714285716,
@@ -1863,7 +2391,15 @@
         "away_goals_for": 1.8571428571428572,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 4.642857142857143,
+        "recent_sot_for": 4.6,
+        "home_sot_for": 5.0,
+        "away_sot_for": 4.285714285714286,
+        "season_sot_against": 5.785714285714286,
+        "recent_sot_against": 6.0,
+        "home_sot_against": 6.571428571428571,
+        "away_sot_against": 5.0
       },
       "paris": {
         "season_goals_for": 1.5,
@@ -1877,7 +2413,15 @@
         "away_goals_for": 0.7142857142857143,
         "away_goals_against": 1.1428571428571428,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 5.5,
+        "recent_sot_for": 6.2,
+        "home_sot_for": 7.285714285714286,
+        "away_sot_for": 3.7142857142857144,
+        "season_sot_against": 2.9285714285714284,
+        "recent_sot_against": 2.2,
+        "home_sot_against": 2.2857142857142856,
+        "away_sot_against": 3.5714285714285716
       },
       "lyon": {
         "season_goals_for": 1.4285714285714286,
@@ -1891,7 +2435,15 @@
         "away_goals_for": 0.8571428571428571,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 4.642857142857143,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 5.571428571428571,
+        "away_sot_for": 3.7142857142857144,
+        "season_sot_against": 4.714285714285714,
+        "recent_sot_against": 5.0,
+        "home_sot_against": 3.857142857142857,
+        "away_sot_against": 5.571428571428571
       },
       "monaco": {
         "season_goals_for": 1.5,
@@ -1905,7 +2457,15 @@
         "away_goals_for": 1.375,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 4.357142857142857,
+        "recent_sot_for": 4.4,
+        "home_sot_for": 4.833333333333333,
+        "away_sot_for": 4.0,
+        "season_sot_against": 4.571428571428571,
+        "recent_sot_against": 4.6,
+        "home_sot_against": 2.8333333333333335,
+        "away_sot_against": 5.875
       },
       "staderennais": {
         "season_goals_for": 2.2857142857142856,
@@ -1919,7 +2479,15 @@
         "away_goals_for": 1.6666666666666667,
         "away_goals_against": 3.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 6.428571428571429,
+        "recent_sot_for": 6.2,
+        "home_sot_for": 6.875,
+        "away_sot_for": 5.833333333333333,
+        "season_sot_against": 5.071428571428571,
+        "recent_sot_against": 3.6,
+        "home_sot_against": 4.375,
+        "away_sot_against": 6.0
       },
       "rennes": {
         "season_goals_for": 2.2857142857142856,
@@ -1933,7 +2501,15 @@
         "away_goals_for": 1.6666666666666667,
         "away_goals_against": 3.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 6.428571428571429,
+        "recent_sot_for": 6.2,
+        "home_sot_for": 6.875,
+        "away_sot_for": 5.833333333333333,
+        "season_sot_against": 5.071428571428571,
+        "recent_sot_against": 3.6,
+        "home_sot_against": 4.375,
+        "away_sot_against": 6.0
       },
       "lille": {
         "season_goals_for": 1.1428571428571428,
@@ -1947,7 +2523,15 @@
         "away_goals_for": 1.1428571428571428,
         "away_goals_against": 1.1428571428571428,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 4.642857142857143,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 4.714285714285714,
+        "away_sot_for": 4.571428571428571,
+        "season_sot_against": 4.285714285714286,
+        "recent_sot_against": 5.2,
+        "home_sot_against": 3.0,
+        "away_sot_against": 5.571428571428571
       },
       "lorient": {
         "season_goals_for": 1.0,
@@ -1961,7 +2545,15 @@
         "away_goals_for": 0.8571428571428571,
         "away_goals_against": 0.5714285714285714,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 3.357142857142857,
+        "recent_sot_for": 4.4,
+        "home_sot_for": 4.285714285714286,
+        "away_sot_for": 2.4285714285714284,
+        "season_sot_against": 4.5,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 3.142857142857143,
+        "away_sot_against": 5.857142857142857
       },
       "brest": {
         "season_goals_for": 1.6428571428571428,
@@ -1975,7 +2567,15 @@
         "away_goals_for": 1.7142857142857142,
         "away_goals_against": 1.4285714285714286,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 5.214285714285714,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 6.285714285714286,
+        "away_sot_for": 4.142857142857143,
+        "season_sot_against": 4.071428571428571,
+        "recent_sot_against": 5.0,
+        "home_sot_against": 3.7142857142857144,
+        "away_sot_against": 4.428571428571429
       },
       "lens": {
         "season_goals_for": 1.7857142857142858,
@@ -1989,7 +2589,15 @@
         "away_goals_for": 2.0,
         "away_goals_against": 1.5714285714285714,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 5.714285714285714,
+        "recent_sot_for": 6.4,
+        "home_sot_for": 6.285714285714286,
+        "away_sot_for": 5.142857142857143,
+        "season_sot_against": 4.5,
+        "recent_sot_against": 4.0,
+        "home_sot_against": 3.7142857142857144,
+        "away_sot_against": 5.285714285714286
       },
       "nice": {
         "season_goals_for": 1.5714285714285714,
@@ -2003,7 +2611,15 @@
         "away_goals_for": 0.8333333333333334,
         "away_goals_against": 1.3333333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 4.357142857142857,
+        "recent_sot_for": 5.0,
+        "home_sot_for": 4.25,
+        "away_sot_for": 4.5,
+        "season_sot_against": 4.857142857142857,
+        "recent_sot_against": 4.2,
+        "home_sot_against": 4.625,
+        "away_sot_against": 5.166666666666667
       },
       "toulouse": {
         "season_goals_for": 1.4285714285714286,
@@ -2017,7 +2633,15 @@
         "away_goals_for": 1.5714285714285714,
         "away_goals_against": 1.4285714285714286,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 4.5,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 4.428571428571429,
+        "away_sot_for": 4.571428571428571,
+        "season_sot_against": 4.357142857142857,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 4.571428571428571,
+        "away_sot_against": 4.142857142857143
       },
       "lemans": {
         "season_goals_for": 1.2142857142857142,
@@ -2031,7 +2655,15 @@
         "away_goals_for": 1.0,
         "away_goals_against": 1.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 3.857142857142857,
+        "recent_sot_for": 4.4,
+        "home_sot_for": 4.666666666666667,
+        "away_sot_for": 3.25,
+        "season_sot_against": 5.357142857142857,
+        "recent_sot_against": 4.8,
+        "home_sot_against": 4.333333333333333,
+        "away_sot_against": 6.125
       },
       "troyes": {
         "season_goals_for": 0.9285714285714286,
@@ -2045,7 +2677,15 @@
         "away_goals_for": 0.5714285714285714,
         "away_goals_against": 1.4285714285714286,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 3.5,
+        "recent_sot_for": 3.8,
+        "home_sot_for": 5.142857142857143,
+        "away_sot_for": 1.8571428571428572,
+        "season_sot_against": 4.642857142857143,
+        "recent_sot_against": 5.6,
+        "home_sot_against": 3.7142857142857144,
+        "away_sot_against": 5.571428571428571
       },
       "strasbourg": {
         "season_goals_for": 1.5,
@@ -2059,7 +2699,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 2.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 5.571428571428571,
+        "recent_sot_for": 6.6,
+        "home_sot_for": 5.5,
+        "away_sot_for": 5.625,
+        "season_sot_against": 4.785714285714286,
+        "recent_sot_against": 3.2,
+        "home_sot_against": 4.333333333333333,
+        "away_sot_against": 5.125
       },
       "ajauxerre": {
         "season_goals_for": 1.1428571428571428,
@@ -2073,7 +2721,15 @@
         "away_goals_for": 1.4285714285714286,
         "away_goals_against": 2.857142857142857,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 4.071428571428571,
+        "recent_sot_for": 2.8,
+        "home_sot_for": 4.571428571428571,
+        "away_sot_for": 3.5714285714285716,
+        "season_sot_against": 5.357142857142857,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 3.857142857142857,
+        "away_sot_against": 6.857142857142857
       },
       "auxerre": {
         "season_goals_for": 1.1428571428571428,
@@ -2087,7 +2743,15 @@
         "away_goals_for": 1.4285714285714286,
         "away_goals_against": 2.857142857142857,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 4.071428571428571,
+        "recent_sot_for": 2.8,
+        "home_sot_for": 4.571428571428571,
+        "away_sot_for": 3.5714285714285716,
+        "season_sot_against": 5.357142857142857,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 3.857142857142857,
+        "away_sot_against": 6.857142857142857
       },
       "angers": {
         "season_goals_for": 0.9285714285714286,
@@ -2101,7 +2765,15 @@
         "away_goals_for": 0.8333333333333334,
         "away_goals_against": 2.3333333333333335,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 3.0,
+        "recent_sot_for": 2.8,
+        "home_sot_for": 3.25,
+        "away_sot_for": 2.6666666666666665,
+        "season_sot_against": 6.142857142857143,
+        "recent_sot_against": 6.8,
+        "home_sot_against": 5.75,
+        "away_sot_against": 6.666666666666667
       },
       "lehavre": {
         "season_goals_for": 1.0,
@@ -2115,7 +2787,15 @@
         "away_goals_for": 1.3333333333333333,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:13.734176+00:00"
+        "observed_at": "2026-12-31T18:50:11.636075+00:00",
+        "season_sot_for": 4.5,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 4.625,
+        "away_sot_for": 4.333333333333333,
+        "season_sot_against": 5.785714285714286,
+        "recent_sot_against": 6.4,
+        "home_sot_against": 6.625,
+        "away_sot_against": 4.666666666666667
       }
     }
   },
@@ -2134,7 +2814,15 @@
         "away_goals_for": 2.5,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 6.4375,
+        "recent_sot_for": 6.2,
+        "home_sot_for": 7.375,
+        "away_sot_for": 5.5,
+        "season_sot_against": 2.8125,
+        "recent_sot_against": 3.0,
+        "home_sot_against": 2.375,
+        "away_sot_against": 3.25
       },
       "benfica": {
         "season_goals_for": 3.0625,
@@ -2148,7 +2836,15 @@
         "away_goals_for": 3.625,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 6.8125,
+        "recent_sot_for": 8.4,
+        "home_sot_for": 7.25,
+        "away_sot_for": 6.375,
+        "season_sot_against": 2.8125,
+        "recent_sot_against": 3.2,
+        "home_sot_against": 2.75,
+        "away_sot_against": 2.875
       },
       "sportingcp": {
         "season_goals_for": 2.1875,
@@ -2162,7 +2858,15 @@
         "away_goals_for": 2.125,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 6.0,
+        "recent_sot_for": 6.4,
+        "home_sot_for": 5.5,
+        "away_sot_for": 6.5,
+        "season_sot_against": 3.25,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 3.0,
+        "away_sot_against": 3.5
       },
       "sporting": {
         "season_goals_for": 2.1875,
@@ -2176,7 +2880,15 @@
         "away_goals_for": 2.125,
         "away_goals_against": 1.125,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 6.0,
+        "recent_sot_for": 6.4,
+        "home_sot_for": 5.5,
+        "away_sot_for": 6.5,
+        "season_sot_against": 3.25,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 3.0,
+        "away_sot_against": 3.5
       },
       "santaclara": {
         "season_goals_for": 1.5625,
@@ -2190,7 +2902,15 @@
         "away_goals_for": 1.2857142857142858,
         "away_goals_against": 0.5714285714285714,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.875,
+        "recent_sot_for": 4.6,
+        "home_sot_for": 4.111111111111111,
+        "away_sot_for": 3.5714285714285716,
+        "season_sot_against": 2.875,
+        "recent_sot_against": 2.8,
+        "home_sot_against": 2.7777777777777777,
+        "away_sot_against": 3.0
       },
       "braga": {
         "season_goals_for": 1.5,
@@ -2204,7 +2924,15 @@
         "away_goals_for": 1.2222222222222223,
         "away_goals_against": 1.1111111111111112,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 4.5,
+        "recent_sot_for": 5.6,
+        "home_sot_for": 5.571428571428571,
+        "away_sot_for": 3.6666666666666665,
+        "season_sot_against": 3.3125,
+        "recent_sot_against": 4.8,
+        "home_sot_against": 2.4285714285714284,
+        "away_sot_against": 4.0
       },
       "gilvicente": {
         "season_goals_for": 1.0,
@@ -2218,7 +2946,15 @@
         "away_goals_for": 1.0,
         "away_goals_against": 0.8571428571428571,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.5625,
+        "recent_sot_for": 4.0,
+        "home_sot_for": 3.888888888888889,
+        "away_sot_for": 3.142857142857143,
+        "season_sot_against": 3.3125,
+        "recent_sot_against": 5.0,
+        "home_sot_against": 3.7777777777777777,
+        "away_sot_against": 2.7142857142857144
       },
       "arouca": {
         "season_goals_for": 1.125,
@@ -2232,7 +2968,15 @@
         "away_goals_for": 0.8888888888888888,
         "away_goals_against": 1.1111111111111112,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.75,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 4.571428571428571,
+        "away_sot_for": 3.111111111111111,
+        "season_sot_against": 4.0,
+        "recent_sot_against": 4.2,
+        "home_sot_against": 3.0,
+        "away_sot_against": 4.777777777777778
       },
       "academicoviseu": {
         "season_goals_for": 1.3333333333333333,
@@ -2246,7 +2990,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.8,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 3.7142857142857144,
+        "away_sot_for": 3.875,
+        "season_sot_against": 5.533333333333333,
+        "recent_sot_against": 5.6,
+        "home_sot_against": 4.857142857142857,
+        "away_sot_against": 6.125
       },
       "academico": {
         "season_goals_for": 1.3333333333333333,
@@ -2260,7 +3012,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.8,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 3.7142857142857144,
+        "away_sot_for": 3.875,
+        "season_sot_against": 5.533333333333333,
+        "recent_sot_against": 5.6,
+        "home_sot_against": 4.857142857142857,
+        "away_sot_against": 6.125
       },
       "alverca": {
         "season_goals_for": 1.375,
@@ -2274,7 +3034,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 4.0,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 3.5,
+        "away_sot_for": 4.5,
+        "season_sot_against": 4.25,
+        "recent_sot_against": 4.2,
+        "home_sot_against": 4.375,
+        "away_sot_against": 4.125
       },
       "famalicao": {
         "season_goals_for": 1.5625,
@@ -2288,7 +3056,15 @@
         "away_goals_for": 1.6666666666666667,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.375,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 3.5714285714285716,
+        "away_sot_for": 3.2222222222222223,
+        "season_sot_against": 3.875,
+        "recent_sot_against": 5.2,
+        "home_sot_against": 4.285714285714286,
+        "away_sot_against": 3.5555555555555554
       },
       "cdnacional": {
         "season_goals_for": 1.0,
@@ -2302,7 +3078,15 @@
         "away_goals_for": 1.0,
         "away_goals_against": 1.625,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.125,
+        "recent_sot_for": 2.8,
+        "home_sot_for": 3.75,
+        "away_sot_for": 2.5,
+        "season_sot_against": 5.3125,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 5.375,
+        "away_sot_against": 5.25
       },
       "nacional": {
         "season_goals_for": 1.0,
@@ -2316,7 +3100,15 @@
         "away_goals_for": 1.0,
         "away_goals_against": 1.625,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.125,
+        "recent_sot_for": 2.8,
+        "home_sot_for": 3.75,
+        "away_sot_for": 2.5,
+        "season_sot_against": 5.3125,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 5.375,
+        "away_sot_against": 5.25
       },
       "moreirense": {
         "season_goals_for": 1.2,
@@ -2330,7 +3122,15 @@
         "away_goals_for": 1.125,
         "away_goals_against": 1.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.0,
+        "recent_sot_for": 3.0,
+        "home_sot_for": 2.857142857142857,
+        "away_sot_for": 3.125,
+        "season_sot_against": 4.533333333333333,
+        "recent_sot_against": 4.0,
+        "home_sot_against": 3.5714285714285716,
+        "away_sot_against": 5.375
       },
       "vitoriaguimaraes": {
         "season_goals_for": 1.0,
@@ -2344,7 +3144,15 @@
         "away_goals_for": 0.5714285714285714,
         "away_goals_against": 1.2857142857142858,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 4.133333333333334,
+        "recent_sot_for": 3.8,
+        "home_sot_for": 5.625,
+        "away_sot_for": 2.4285714285714284,
+        "season_sot_against": 2.933333333333333,
+        "recent_sot_against": 3.4,
+        "home_sot_against": 2.5,
+        "away_sot_against": 3.4285714285714284
       },
       "vitoria": {
         "season_goals_for": 1.0,
@@ -2358,7 +3166,15 @@
         "away_goals_for": 0.5714285714285714,
         "away_goals_against": 1.2857142857142858,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 4.133333333333334,
+        "recent_sot_for": 3.8,
+        "home_sot_for": 5.625,
+        "away_sot_for": 2.4285714285714284,
+        "season_sot_against": 2.933333333333333,
+        "recent_sot_against": 3.4,
+        "home_sot_against": 2.5,
+        "away_sot_against": 3.4285714285714284
       },
       "estrela": {
         "season_goals_for": 1.375,
@@ -2372,7 +3188,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 2.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.4375,
+        "recent_sot_for": 2.4,
+        "home_sot_for": 3.75,
+        "away_sot_for": 3.125,
+        "season_sot_against": 5.0,
+        "recent_sot_against": 5.8,
+        "home_sot_against": 4.75,
+        "away_sot_against": 5.25
       },
       "rioave": {
         "season_goals_for": 1.0,
@@ -2386,7 +3210,15 @@
         "away_goals_for": 0.7142857142857143,
         "away_goals_against": 1.2857142857142858,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.2666666666666666,
+        "recent_sot_for": 3.4,
+        "home_sot_for": 3.375,
+        "away_sot_for": 3.142857142857143,
+        "season_sot_against": 5.266666666666667,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 5.5,
+        "away_sot_against": 5.0
       },
       "casapia": {
         "season_goals_for": 0.75,
@@ -2400,7 +3232,15 @@
         "away_goals_for": 1.0,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.125,
+        "recent_sot_for": 3.8,
+        "home_sot_for": 2.625,
+        "away_sot_for": 3.625,
+        "season_sot_against": 5.0625,
+        "recent_sot_against": 3.6,
+        "home_sot_against": 4.875,
+        "away_sot_against": 5.25
       },
       "maritimo": {
         "season_goals_for": 0.9333333333333333,
@@ -2414,7 +3254,15 @@
         "away_goals_for": 1.1428571428571428,
         "away_goals_against": 2.2857142857142856,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 3.533333333333333,
+        "recent_sot_for": 3.8,
+        "home_sot_for": 3.875,
+        "away_sot_for": 3.142857142857143,
+        "season_sot_against": 5.533333333333333,
+        "recent_sot_against": 4.8,
+        "home_sot_against": 5.375,
+        "away_sot_against": 5.714285714285714
       },
       "estoril": {
         "season_goals_for": 0.6666666666666666,
@@ -2428,7 +3276,15 @@
         "away_goals_for": 0.5714285714285714,
         "away_goals_against": 2.5714285714285716,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:29:39.292531+00:00"
+        "observed_at": "2026-12-31T18:50:32.026121+00:00",
+        "season_sot_for": 4.333333333333333,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 5.0,
+        "away_sot_for": 3.5714285714285716,
+        "season_sot_against": 4.8,
+        "recent_sot_against": 4.6,
+        "home_sot_against": 2.875,
+        "away_sot_against": 7.0
       }
     }
   },
@@ -2447,7 +3303,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.1666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 5.625,
+        "recent_sot_for": 5.0,
+        "home_sot_for": 6.25,
+        "away_sot_for": 5.0,
+        "season_sot_against": 3.2083333333333335,
+        "recent_sot_against": 2.8,
+        "home_sot_against": 2.9166666666666665,
+        "away_sot_against": 3.5
       },
       "boro": {
         "season_goals_for": 1.8333333333333333,
@@ -2461,7 +3325,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.1666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 5.625,
+        "recent_sot_for": 5.0,
+        "home_sot_for": 6.25,
+        "away_sot_for": 5.0,
+        "season_sot_against": 3.2083333333333335,
+        "recent_sot_against": 2.8,
+        "home_sot_against": 2.9166666666666665,
+        "away_sot_against": 3.5
       },
       "stokecity": {
         "season_goals_for": 1.5,
@@ -2475,7 +3347,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.333333333333333,
+        "recent_sot_for": 5.6,
+        "home_sot_for": 4.083333333333333,
+        "away_sot_for": 4.583333333333333,
+        "season_sot_against": 4.125,
+        "recent_sot_against": 4.0,
+        "home_sot_against": 3.5833333333333335,
+        "away_sot_against": 4.666666666666667
       },
       "stoke": {
         "season_goals_for": 1.5,
@@ -2489,7 +3369,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.333333333333333,
+        "recent_sot_for": 5.6,
+        "home_sot_for": 4.083333333333333,
+        "away_sot_for": 4.583333333333333,
+        "season_sot_against": 4.125,
+        "recent_sot_against": 4.0,
+        "home_sot_against": 3.5833333333333335,
+        "away_sot_against": 4.666666666666667
       },
       "wolves": {
         "season_goals_for": 1.6666666666666667,
@@ -2503,7 +3391,15 @@
         "away_goals_for": 1.25,
         "away_goals_against": 1.1666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.708333333333333,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 4.916666666666667,
+        "away_sot_for": 4.5,
+        "season_sot_against": 3.4166666666666665,
+        "recent_sot_against": 3.6,
+        "home_sot_against": 3.0,
+        "away_sot_against": 3.8333333333333335
       },
       "westbromwichalbion": {
         "season_goals_for": 1.4166666666666667,
@@ -2517,7 +3413,15 @@
         "away_goals_for": 1.4166666666666667,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.291666666666667,
+        "recent_sot_for": 4.4,
+        "home_sot_for": 4.666666666666667,
+        "away_sot_for": 3.9166666666666665,
+        "season_sot_against": 3.4166666666666665,
+        "recent_sot_against": 2.6,
+        "home_sot_against": 2.9166666666666665,
+        "away_sot_against": 3.9166666666666665
       },
       "westbrom": {
         "season_goals_for": 1.4166666666666667,
@@ -2531,7 +3435,15 @@
         "away_goals_for": 1.4166666666666667,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.291666666666667,
+        "recent_sot_for": 4.4,
+        "home_sot_for": 4.666666666666667,
+        "away_sot_for": 3.9166666666666665,
+        "season_sot_against": 3.4166666666666665,
+        "recent_sot_against": 2.6,
+        "home_sot_against": 2.9166666666666665,
+        "away_sot_against": 3.9166666666666665
       },
       "birminghamcity": {
         "season_goals_for": 1.75,
@@ -2545,7 +3457,15 @@
         "away_goals_for": 1.25,
         "away_goals_against": 0.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 5.0,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 5.083333333333333,
+        "away_sot_for": 4.916666666666667,
+        "season_sot_against": 4.333333333333333,
+        "recent_sot_against": 5.0,
+        "home_sot_against": 4.5,
+        "away_sot_against": 4.166666666666667
       },
       "birmingham": {
         "season_goals_for": 1.75,
@@ -2559,7 +3479,15 @@
         "away_goals_for": 1.25,
         "away_goals_against": 0.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 5.0,
+        "recent_sot_for": 4.2,
+        "home_sot_for": 5.083333333333333,
+        "away_sot_for": 4.916666666666667,
+        "season_sot_against": 4.333333333333333,
+        "recent_sot_against": 5.0,
+        "home_sot_against": 4.5,
+        "away_sot_against": 4.166666666666667
       },
       "westhamunited": {
         "season_goals_for": 2.0,
@@ -2573,7 +3501,15 @@
         "away_goals_for": 2.0833333333333335,
         "away_goals_against": 1.1666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 6.041666666666667,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 6.25,
+        "away_sot_for": 5.833333333333333,
+        "season_sot_against": 3.2083333333333335,
+        "recent_sot_against": 2.8,
+        "home_sot_against": 3.3333333333333335,
+        "away_sot_against": 3.0833333333333335
       },
       "westham": {
         "season_goals_for": 2.0,
@@ -2587,7 +3523,15 @@
         "away_goals_for": 2.0833333333333335,
         "away_goals_against": 1.1666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 6.041666666666667,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 6.25,
+        "away_sot_for": 5.833333333333333,
+        "season_sot_against": 3.2083333333333335,
+        "recent_sot_against": 2.8,
+        "home_sot_against": 3.3333333333333335,
+        "away_sot_against": 3.0833333333333335
       },
       "swanseacity": {
         "season_goals_for": 1.625,
@@ -2601,7 +3545,15 @@
         "away_goals_for": 1.5833333333333333,
         "away_goals_against": 1.8333333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.75,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 5.166666666666667,
+        "away_sot_for": 4.333333333333333,
+        "season_sot_against": 4.041666666666667,
+        "recent_sot_against": 4.2,
+        "home_sot_against": 3.9166666666666665,
+        "away_sot_against": 4.166666666666667
       },
       "swansea": {
         "season_goals_for": 1.625,
@@ -2615,7 +3567,15 @@
         "away_goals_for": 1.5833333333333333,
         "away_goals_against": 1.8333333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.75,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 5.166666666666667,
+        "away_sot_for": 4.333333333333333,
+        "season_sot_against": 4.041666666666667,
+        "recent_sot_against": 4.2,
+        "home_sot_against": 3.9166666666666665,
+        "away_sot_against": 4.166666666666667
       },
       "norwichcity": {
         "season_goals_for": 1.9166666666666667,
@@ -2629,7 +3589,15 @@
         "away_goals_for": 2.0833333333333335,
         "away_goals_against": 1.5,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.708333333333333,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 4.5,
+        "away_sot_for": 4.916666666666667,
+        "season_sot_against": 3.9583333333333335,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 3.5833333333333335,
+        "away_sot_against": 4.333333333333333
       },
       "sheffieldunited": {
         "season_goals_for": 1.5,
@@ -2643,7 +3611,15 @@
         "away_goals_for": 1.4166666666666667,
         "away_goals_against": 1.5833333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.291666666666667,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 4.833333333333333,
+        "away_sot_for": 3.75,
+        "season_sot_against": 3.5416666666666665,
+        "recent_sot_against": 2.6,
+        "home_sot_against": 3.0,
+        "away_sot_against": 4.083333333333333
       },
       "sheffieldutd": {
         "season_goals_for": 1.5,
@@ -2657,7 +3633,15 @@
         "away_goals_for": 1.4166666666666667,
         "away_goals_against": 1.5833333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.291666666666667,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 4.833333333333333,
+        "away_sot_for": 3.75,
+        "season_sot_against": 3.5416666666666665,
+        "recent_sot_against": 2.6,
+        "home_sot_against": 3.0,
+        "away_sot_against": 4.083333333333333
       },
       "southampton": {
         "season_goals_for": 1.7083333333333333,
@@ -2671,7 +3655,15 @@
         "away_goals_for": 1.0833333333333333,
         "away_goals_against": 1.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.791666666666667,
+        "recent_sot_for": 5.2,
+        "home_sot_for": 4.916666666666667,
+        "away_sot_for": 4.666666666666667,
+        "season_sot_against": 5.375,
+        "recent_sot_against": 9.2,
+        "home_sot_against": 4.083333333333333,
+        "away_sot_against": 6.666666666666667
       },
       "wrexham": {
         "season_goals_for": 1.1666666666666667,
@@ -2685,7 +3677,15 @@
         "away_goals_for": 0.8333333333333334,
         "away_goals_against": 1.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.2083333333333335,
+        "recent_sot_for": 4.0,
+        "home_sot_for": 3.8333333333333335,
+        "away_sot_for": 2.5833333333333335,
+        "season_sot_against": 3.7916666666666665,
+        "recent_sot_against": 2.4,
+        "home_sot_against": 3.25,
+        "away_sot_against": 4.333333333333333
       },
       "queensparkrangers": {
         "season_goals_for": 1.4166666666666667,
@@ -2699,7 +3699,15 @@
         "away_goals_for": 1.0833333333333333,
         "away_goals_against": 1.4166666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.291666666666667,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 4.916666666666667,
+        "away_sot_for": 3.6666666666666665,
+        "season_sot_against": 3.9583333333333335,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 3.75,
+        "away_sot_against": 4.166666666666667
       },
       "qpr": {
         "season_goals_for": 1.4166666666666667,
@@ -2713,7 +3721,15 @@
         "away_goals_for": 1.0833333333333333,
         "away_goals_against": 1.4166666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.291666666666667,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 4.916666666666667,
+        "away_sot_for": 3.6666666666666665,
+        "season_sot_against": 3.9583333333333335,
+        "recent_sot_against": 5.4,
+        "home_sot_against": 3.75,
+        "away_sot_against": 4.166666666666667
       },
       "boltonwanderers": {
         "season_goals_for": 1.5833333333333333,
@@ -2727,7 +3743,15 @@
         "away_goals_for": 1.75,
         "away_goals_against": 1.9166666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.916666666666667,
+        "recent_sot_for": 5.0,
+        "home_sot_for": 5.25,
+        "away_sot_for": 4.583333333333333,
+        "season_sot_against": 4.875,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 5.166666666666667,
+        "away_sot_against": 4.583333333333333
       },
       "bolton": {
         "season_goals_for": 1.5833333333333333,
@@ -2741,7 +3765,15 @@
         "away_goals_for": 1.75,
         "away_goals_against": 1.9166666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.916666666666667,
+        "recent_sot_for": 5.0,
+        "home_sot_for": 5.25,
+        "away_sot_for": 4.583333333333333,
+        "season_sot_against": 4.875,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 5.166666666666667,
+        "away_sot_against": 4.583333333333333
       },
       "blackburnrovers": {
         "season_goals_for": 1.3333333333333333,
@@ -2755,7 +3787,15 @@
         "away_goals_for": 1.25,
         "away_goals_against": 1.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.7916666666666665,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 4.25,
+        "away_sot_for": 3.3333333333333335,
+        "season_sot_against": 4.25,
+        "recent_sot_against": 5.2,
+        "home_sot_against": 3.5833333333333335,
+        "away_sot_against": 4.916666666666667
       },
       "blackburn": {
         "season_goals_for": 1.3333333333333333,
@@ -2769,7 +3809,15 @@
         "away_goals_for": 1.25,
         "away_goals_against": 1.75,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.7916666666666665,
+        "recent_sot_for": 3.6,
+        "home_sot_for": 4.25,
+        "away_sot_for": 3.3333333333333335,
+        "season_sot_against": 4.25,
+        "recent_sot_against": 5.2,
+        "home_sot_against": 3.5833333333333335,
+        "away_sot_against": 4.916666666666667
       },
       "cardiffcity": {
         "season_goals_for": 1.8333333333333333,
@@ -2783,7 +3831,15 @@
         "away_goals_for": 1.3333333333333333,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 6.291666666666667,
+        "recent_sot_for": 8.2,
+        "home_sot_for": 7.583333333333333,
+        "away_sot_for": 5.0,
+        "season_sot_against": 5.791666666666667,
+        "recent_sot_against": 6.0,
+        "home_sot_against": 5.333333333333333,
+        "away_sot_against": 6.25
       },
       "cardiff": {
         "season_goals_for": 1.8333333333333333,
@@ -2797,7 +3853,15 @@
         "away_goals_for": 1.3333333333333333,
         "away_goals_against": 2.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 6.291666666666667,
+        "recent_sot_for": 8.2,
+        "home_sot_for": 7.583333333333333,
+        "away_sot_for": 5.0,
+        "season_sot_against": 5.791666666666667,
+        "recent_sot_against": 6.0,
+        "home_sot_against": 5.333333333333333,
+        "away_sot_against": 6.25
       },
       "millwall": {
         "season_goals_for": 1.4583333333333333,
@@ -2811,7 +3875,15 @@
         "away_goals_for": 1.0833333333333333,
         "away_goals_against": 1.8333333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.208333333333333,
+        "recent_sot_for": 5.4,
+        "home_sot_for": 5.166666666666667,
+        "away_sot_for": 3.25,
+        "season_sot_against": 4.208333333333333,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 4.166666666666667,
+        "away_sot_against": 4.25
       },
       "portsmouth": {
         "season_goals_for": 1.2083333333333333,
@@ -2825,7 +3897,15 @@
         "away_goals_for": 0.8333333333333334,
         "away_goals_against": 1.0,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.2083333333333335,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 4.0,
+        "away_sot_for": 2.4166666666666665,
+        "season_sot_against": 3.8333333333333335,
+        "recent_sot_against": 4.2,
+        "home_sot_against": 4.25,
+        "away_sot_against": 3.4166666666666665
       },
       "charltonathletic": {
         "season_goals_for": 1.0,
@@ -2839,7 +3919,15 @@
         "away_goals_for": 0.6666666666666666,
         "away_goals_against": 1.9166666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.4583333333333335,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 4.166666666666667,
+        "away_sot_for": 2.75,
+        "season_sot_against": 5.083333333333333,
+        "recent_sot_against": 6.2,
+        "home_sot_against": 3.9166666666666665,
+        "away_sot_against": 6.25
       },
       "charlton": {
         "season_goals_for": 1.0,
@@ -2853,7 +3941,15 @@
         "away_goals_for": 0.6666666666666666,
         "away_goals_against": 1.9166666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.4583333333333335,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 4.166666666666667,
+        "away_sot_for": 2.75,
+        "season_sot_against": 5.083333333333333,
+        "recent_sot_against": 6.2,
+        "home_sot_against": 3.9166666666666665,
+        "away_sot_against": 6.25
       },
       "watford": {
         "season_goals_for": 1.0833333333333333,
@@ -2867,7 +3963,15 @@
         "away_goals_for": 1.0833333333333333,
         "away_goals_against": 2.3333333333333335,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.041666666666667,
+        "recent_sot_for": 6.0,
+        "home_sot_for": 4.166666666666667,
+        "away_sot_for": 3.9166666666666665,
+        "season_sot_against": 4.791666666666667,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 4.083333333333333,
+        "away_sot_against": 5.5
       },
       "lincolncity": {
         "season_goals_for": 0.9166666666666666,
@@ -2881,7 +3985,15 @@
         "away_goals_for": 0.8333333333333334,
         "away_goals_against": 1.5833333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.2083333333333335,
+        "recent_sot_for": 3.8,
+        "home_sot_for": 3.8333333333333335,
+        "away_sot_for": 2.5833333333333335,
+        "season_sot_against": 4.875,
+        "recent_sot_against": 3.4,
+        "home_sot_against": 4.666666666666667,
+        "away_sot_against": 5.083333333333333
       },
       "derbycounty": {
         "season_goals_for": 0.9583333333333334,
@@ -2895,7 +4007,15 @@
         "away_goals_for": 0.8333333333333334,
         "away_goals_against": 1.8333333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.75,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 3.6666666666666665,
+        "away_sot_for": 3.8333333333333335,
+        "season_sot_against": 5.291666666666667,
+        "recent_sot_against": 3.0,
+        "home_sot_against": 5.333333333333333,
+        "away_sot_against": 5.25
       },
       "derby": {
         "season_goals_for": 0.9583333333333334,
@@ -2909,7 +4029,15 @@
         "away_goals_for": 0.8333333333333334,
         "away_goals_against": 1.8333333333333333,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.75,
+        "recent_sot_for": 4.8,
+        "home_sot_for": 3.6666666666666665,
+        "away_sot_for": 3.8333333333333335,
+        "season_sot_against": 5.291666666666667,
+        "recent_sot_against": 3.0,
+        "home_sot_against": 5.333333333333333,
+        "away_sot_against": 5.25
       },
       "burnley": {
         "season_goals_for": 1.3333333333333333,
@@ -2923,7 +4051,15 @@
         "away_goals_for": 1.4166666666666667,
         "away_goals_against": 2.25,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 4.083333333333333,
+        "recent_sot_for": 3.2,
+        "home_sot_for": 3.8333333333333335,
+        "away_sot_for": 4.333333333333333,
+        "season_sot_against": 5.416666666666667,
+        "recent_sot_against": 6.2,
+        "home_sot_against": 4.666666666666667,
+        "away_sot_against": 6.166666666666667
       },
       "bristolcity": {
         "season_goals_for": 0.875,
@@ -2937,7 +4073,15 @@
         "away_goals_for": 1.0833333333333333,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 3.9583333333333335,
+        "recent_sot_for": 3.8,
+        "home_sot_for": 3.5833333333333335,
+        "away_sot_for": 4.333333333333333,
+        "season_sot_against": 4.083333333333333,
+        "recent_sot_against": 6.2,
+        "home_sot_against": 4.25,
+        "away_sot_against": 3.9166666666666665
       },
       "prestonnorthend": {
         "season_goals_for": 1.2083333333333333,
@@ -2951,7 +4095,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 2.9166666666666665,
+        "recent_sot_for": 4.0,
+        "home_sot_for": 2.5833333333333335,
+        "away_sot_for": 3.25,
+        "season_sot_against": 5.0,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 5.0,
+        "away_sot_against": 5.0
       },
       "preston": {
         "season_goals_for": 1.2083333333333333,
@@ -2965,7 +4117,15 @@
         "away_goals_for": 1.5,
         "away_goals_against": 1.6666666666666667,
         "source": "ESPN_GOALS",
-        "observed_at": "2026-12-31T00:28:11.764789+00:00"
+        "observed_at": "2026-12-31T18:49:20.849412+00:00",
+        "season_sot_for": 2.9166666666666665,
+        "recent_sot_for": 4.0,
+        "home_sot_for": 2.5833333333333335,
+        "away_sot_for": 3.25,
+        "season_sot_against": 5.0,
+        "recent_sot_against": 4.4,
+        "home_sot_against": 5.0,
+        "away_sot_against": 5.0
       }
     }
   }
