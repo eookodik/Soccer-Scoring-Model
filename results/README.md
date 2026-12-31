@@ -3,7 +3,7 @@
 | Decision | W-L-P | Win % | Pending | Units | ROI | Unpriced |
 |---|---:|---:|---:|---:|---:|---:|
 | PLAY | 3-3-0 | 50.0% | 9 | -1.59 | -26.5% | 0 |
-| PASS | 18-17-0 | 51.4% | 72 | +0.06 | +0.2% | 34 |
+| PASS | 20-17-0 | 54.1% | 70 | +1.46 | +3.9% | 34 |
 
 Saved snapshot re-evaluated with current rules; prices and alternate availability are not live.
 
