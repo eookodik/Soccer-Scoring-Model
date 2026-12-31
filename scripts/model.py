@@ -7,18 +7,23 @@ def bound(value, low, high):
     return max(low, min(high, value))
 
 
+def blended(stats, metric, venue):
+    """55% last-five form, 45% season venue split; None when unpublished."""
+    split = stats.get(f"{venue}_{metric}")
+    if split is None:
+        split = stats.get(f"season_{metric}")
+    recent = stats.get(f"recent_{metric}")
+    if split is None or recent is None:
+        return split if recent is None else recent
+    return .55 * recent + .45 * split
+
+
 def rate(stats, venue, direction):
     kind = "xg" if stats.get(f"season_xg_{direction}") is not None else "goals"
-    season = stats.get(f"{venue}_{kind}_{direction}")
-    if season is None:
-        season = stats[f"season_{kind}_{direction}"]
-    last10 = stats.get(f"last10_{kind}_{direction}")
-    if last10 is None:
-        last10 = stats.get(f"season_{kind}_{direction}", season)
-    last5 = stats.get(f"recent_{kind}_{direction}")
-    if last5 is None:
-        last5 = last10
-    return .45 * season + .35 * last10 + .20 * last5
+    value = blended(stats, f"{kind}_{direction}", venue)
+    if value is None:
+        raise KeyError(f"season_{kind}_{direction}")
+    return value
 
 
 def position(player):
@@ -159,10 +164,29 @@ def under_probability(lh, la, line=2.5, rho=-.11):
     return bound(total, 0, 1)
 
 
-def tier(probability, edge, odds=None):
-    if probability is None or edge is None or probability < .60 or edge <= 0:
-        return "PASS"
-    if odds is not None and (odds < -200 or
-                             (odds < -165 and (probability < .68 or edge < 5.0))):
-        return "PASS"
-    return "TOP PRIORITY" if edge >= 6.0 else "STRONG LEAN"
+WEIGHTS = {"probability": .30, "edge": .25, "tactical": .30, "price": .15}
+
+
+def price_score(odds):
+    """100 at even money or better, 40 at -200, fading to 0; never a veto."""
+    implied = -odds / (-odds + 100) if odds < 0 else 100 / (odds + 100)
+    return bound(100 - max(0.0, implied - .5) * 360, 0, 100)
+
+
+def composite(probability, edge, tactical, odds):
+    """0-100 score; an unavailable input is neutral (50), not a veto."""
+    parts = {
+        "probability": None if probability is None else bound((probability - .30) / .50 * 100, 0, 100),
+        "edge": None if edge is None else bound(50 + 5 * edge, 0, 100),
+        "tactical": tactical,
+        "price": None if odds is None else price_score(odds),
+    }
+    return sum(WEIGHTS[key] * (50 if value is None else value) for key, value in parts.items()), parts
+
+
+def tier(score):
+    if score >= 75:
+        return "TOP PRIORITY"
+    if score >= 65:
+        return "STRONG LEAN"
+    return "LEAN" if score >= 58 else "PASS"

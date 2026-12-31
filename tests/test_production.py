@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 import requests
 
-from scripts import feeds, production, scorecard, slate
+from scripts import feeds, production, scorecard, slate, tactics
 
 
 def team_stats(rate=1.8):
@@ -129,6 +129,7 @@ class ProductionTests(unittest.TestCase):
                 patch.object(production, "get_events", return_value=events), \
                 patch.object(production, "get_alternates", return_value=list(alternates)), \
                 patch.object(feeds, "ESPN", return_value=provider), \
+                patch.object(tactics, "understat_teams", return_value={}), \
                 patch.object(feeds, "fpl_squads", return_value={}):
             production.main()
         return json.loads((Path(directory) / "daily_slate.json").read_text())
@@ -211,13 +212,8 @@ class ProductionTests(unittest.TestCase):
             data = self.run_pipeline(directory, [event], pool={"home": partial, "away": partial},
                                      alternates=offers)
             rows = {row["target_line"]: row for row in data["evaluations"]}
+            self.assertEqual(set(rows), {"Over 2.5", "Over 3.5"})
             self.assertEqual(rows["Over 2.5"]["decision"], "PASS")
-            self.assertNotIn("Over 1.5", rows)
-            self.assertNotIn("Under 2.5", rows)
-            self.assertEqual(rows["Over 2.0"]["decision"], "PASS")
-            self.assertGreater(rows["Over 2.0"]["push_prob"], 0)
-            conditional = rows["Over 2.0"]["model_prob"] / (1 - rows["Over 2.0"]["push_prob"])
-            self.assertAlmostEqual(rows["Over 2.0"]["edge_pct"], 100 * (conditional - 140 / 240))
 
     def test_same_book_market_fallback_and_insufficient_market(self):
         books = fixture()["bookmakers"]
@@ -227,19 +223,6 @@ class ProductionTests(unittest.TestCase):
         books[0]["markets"][0]["outcomes"].pop()
         self.assertIsNone(production.market_total(books, []))
 
-    def test_whole_goal_alternate_can_play_with_push_adjusted_edge(self):
-        offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
-            {"name": "Over", "point": 2.0, "price": -150}]}]}]
-        with tempfile.TemporaryDirectory() as directory:
-            data = self.run_pipeline(directory, [fixture(price=-200)],
-                                     pool={"home": team_stats(1.6), "away": team_stats(1.6)},
-                                     alternates=offers)
-            rows = {row["target_line"]: row for row in data["evaluations"]}
-            self.assertEqual(rows["Over 2.5"]["decision"], "PASS")
-            self.assertEqual(rows["Over 2.0"]["decision"], "PLAY")
-            self.assertGreater(rows["Over 2.0"]["push_prob"], 0)
-            self.assertEqual(rows["Over 2.0"]["model_prob"], rows["Over 2.5"]["model_prob"])
-
     def test_market_only_fallback_can_evaluate_a_priced_over_35(self):
         offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
             {"name": "Over", "point": 3.5, "price": 200}]}]}]
@@ -248,36 +231,6 @@ class ProductionTests(unittest.TestCase):
             row = next(row for row in data["evaluations"] if row["target_line"] == "Over 3.5")
             self.assertIn("MARKET_IMPLIED_ESTIMATE", row["flags"])
             self.assertEqual(row["selected_odds"], 200)
-
-    def test_over_20_price_filter_even_when_over_25_plays(self):
-        for price, included in [(-165, True), (-170, True), (-200, True), (-201, False), (100, True)]:
-            with self.subTest(price=price), tempfile.TemporaryDirectory() as directory:
-                offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
-                    {"name": "Over", "point": 2.0, "price": price}]}]}]
-                data = self.run_pipeline(directory, [fixture()], alternates=offers)
-                rows = {row["target_line"]: row for row in data["evaluations"]}
-                self.assertEqual(rows["Over 2.5"]["decision"], "PLAY")
-                self.assertEqual("Over 2.0" in rows, included)
-                if included and rows["Over 2.0"]["decision"] == "PLAY":
-                    self.assertGreaterEqual(rows["Over 2.0"]["model_prob"], .60)
-                    self.assertGreater(rows["Over 2.0"]["edge_pct"], 0)
-                if price == -200:
-                    self.assertEqual(rows["Over 2.0"]["decision"], "PLAY")
-                    self.assertIn("Consensus override", rows["Over 2.0"]["reason"])
-
-    def test_over_35_is_independent_and_obeys_price_cap(self):
-        for price, decision in [(-165, "PLAY"), (-170, "PLAY"), (-200, "PLAY"), (-201, "PASS")]:
-            with self.subTest(price=price), tempfile.TemporaryDirectory() as directory:
-                offers = [{"key": "fanduel", "markets": [{"key": "alternate_totals", "outcomes": [
-                    {"name": "Over", "point": 3.5, "price": price}]}]}]
-                data = self.run_pipeline(directory, [fixture(price=-300)],
-                                         pool={"home": team_stats(3), "away": team_stats(3)},
-                                         alternates=offers)
-                rows = {row["target_line"]: row for row in data["evaluations"]}
-                self.assertEqual(rows["Over 2.5"]["decision"], "PASS")
-                self.assertGreater(rows["Over 3.5"]["model_prob"], .60)
-                self.assertGreater(rows["Over 3.5"]["edge_pct"], 0)
-                self.assertEqual(rows["Over 3.5"]["decision"], decision)
 
     def test_render_groups_date_league_and_sorts_by_kickoff_et(self):
         base = {"event_id": "1", "league": "EPL", "matchup": "Late @ Home",
@@ -306,31 +259,6 @@ class ProductionTests(unittest.TestCase):
         self.assertLess(epl.index("Early @ Home"), epl.index("Late @ Home"))
         self.assertIn("09:00 PM", epl)
         self.assertNotIn("Under", readme)
-
-    def test_consensus_override_applies_with_positive_edge(self):
-        with tempfile.TemporaryDirectory() as directory:
-            data = self.run_pipeline(directory, [fixture("cap", price=-165), fixture("juice", price=-170)],
-                                     pool={"home": team_stats(2), "away": team_stats(2)})
-            rows = {row["event_id"]: row for row in data["evaluations"]
-                    if row["target_line"] == "Over 2.5"}
-            self.assertEqual(rows["cap"]["decision"], "PLAY")
-            self.assertGreater(rows["juice"]["edge_pct"], 0)
-            self.assertEqual(rows["juice"]["decision"], "PLAY")
-            self.assertIn("Consensus override", rows["juice"]["reason"])
-
-    def test_override_uses_unrounded_signals_and_explains_passes(self):
-        info = {"lambda_home": 1.0, "lambda_away": 1.0, "blocked": False, "flags": []}
-        cases = ((.707, -170, "PLAY", "Consensus override"),
-                 (.68, -200, "PASS", "Consensus override not met"),
-                 (.72, -200, "PLAY", "Consensus override"),
-                 (.72, -201, "PASS", "Price exceeds cap"),
-                 (.60, -170, "PASS", "Non-positive edge"))
-        for probability, odds, decision, reason in cases:
-            with self.subTest(probability=probability, odds=odds), \
-                    patch.object(production, "dixon_coles_half_goals", return_value=(probability, 0)):
-                row = slate.evaluate(production, info, {}, 2.5, odds, "fanduel")
-                self.assertEqual(row["decision"], decision)
-                self.assertIn(reason, row["reason"])
 
     def test_championship_pipeline_uses_its_own_competition(self):
         self.assertIn(("soccer_efl_champ", "EFL Championship", "eng.2"), production.LEAGUES)
