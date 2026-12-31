@@ -2,8 +2,25 @@
 
 ## Structured feeds only
 
-No HTML pages, embedded JavaScript, scraping, or Understat requests are used.
-The historical scraper entry point delegates to the same production pipeline.
+No HTML scraping or anti-bot token forging. The historical scraper entry point
+delegates to the same production pipeline.
+
+**Understat** (`/getLeagueData/{league}/{season}` JSON; EPL, La Liga, Serie A,
+Bundesliga, Ligue 1) supplies per-match xG, xGA, PPDA, OPPDA (`ppda_allowed`) and
+deep completions for/allowed. PPDA is summed passes divided by summed defensive
+actions. Data is cached in `results/understat_cache.json`, reused for 6 hours and
+as a flagged outage fallback for up to 7 days.
+
+**ESPN** completed-match statistics supply shots on target for/against and goals.
+EFL Championship, Primeira Liga, Champions League and Understat outages use these
+plus the market-implied total where rates are missing. Each match logs and exports
+`tactical_source` and `tactical_signals`.
+
+**Not available:** progressive passes (PrgP), passes into the penalty area (PPA)
+and shot-creating actions (SCA). FBref lost its Opta data in January 2026,
+FotMob's match endpoints require signed requests, and ESPN does not publish them.
+They are listed in `unavailable_metrics`, never estimated or substituted.
+Box entries are represented only by Understat deep completions.
 
 The Odds API supplies the next 96 hours of fixtures and totals. Both bulk and
 per-event alternate queries specify **`bookmakers=fanduel,draftkings`**. The best
@@ -41,8 +58,7 @@ explicitly flagged `GOALS_BASED_ESTIMATE` when complete shot-derived xG history
 is unavailable. Future, non-final and extra-time games are excluded from form.
 If schedule history is incomplete, season standings remain usable and
 `HORIZON_DATA_INCOMPLETE` is flagged. If a venue has no matches, the season's
-overall rate is used. Missing last-10 fields in older caches use season rates,
-not the last-five sample masquerading as ten games.
+overall rate is used.
 If either team's season rates are unavailable, a same-book Over/Under 2.5 quote
 is normalized to remove vig and inverted through the model to estimate the
 match total. The split uses the known team's venue attack/concession ratio,
@@ -64,9 +80,10 @@ abort publication rather than publishing an apparently successful empty slate.
 
 For each team and each direction (creation/concession), the base rate is:
 
-`0.45 * season venue rate + 0.35 * last-10 overall rate + 0.20 * last-5 overall rate`.
+`0.55 * last-5 overall rate + 0.45 * season home/away rate`,
 
-Short seasons use all completed matches available in the respective windows.
+using xG where published (Understat or complete ESPN history) and goals otherwise.
+If one term is missing, the other is used; a missing venue split uses the season rate.
 Home base lambda averages home creation with away concession; away base lambda
 averages away creation with home concession.
 
@@ -120,7 +137,7 @@ and opposing defensive replacement deltas, with a numerical floor of 0.01.
 **Only postponed/cancelled fixtures are hard-blocked.** Missing XIs, weak attacks,
 competition stage, style and injuries are never binary kill switches.
 An event without sufficient team rates stays exported with null probabilities
-and a PASS, rather than inventing a model. Match status is flagged unverified
+and its composite score treats probability and edge as neutral, rather than inventing a model. Match status is flagged unverified
 when a unique ESPN fixture cannot be matched.
 
 ## Dixon-Coles probabilities and decisions
@@ -135,27 +152,32 @@ renormalization. Standard Dixon-Coles corrections cancel for 2.5 totals
 low-score dependence model, not an additional shared-goal bivariate parameter.
 
 `edge_pct = 100 * (model probability - raw American-odds implied probability)`.
-Thresholds use full precision, not rounded table values:
+Only Over 2.5 and Over 3.5 are evaluated, independently, at their quoted prices.
+Every market gets a 0-100 composite score; there are no price, probability,
+edge or missing-feed gates.
 
-| Tier | Minimum edge | Minimum win probability | Decision |
-|---|---:|---:|---|
-| TOP PRIORITY | +6.0 percentage points | 60.0% | PLAY |
-| STRONG LEAN | strictly positive | 60.0% | PLAY |
-| PASS | Below either qualifying conjunction, or unpriced/unmodeled | - | PASS |
+| Component | Weight | 0-100 mapping |
+|---|---:|---|
+| Win probability | 30% | 30% -> 0, 80% -> 100, linear |
+| Edge | 25% | `50 + 5 * edge_pct`, clipped |
+| Tactical | 30% | mean of both attack-vs-defense matchups |
+| Price | 15% | 100 at even money or better, 40 at -200, 0 from about -350 |
 
-All PLAYs require a strictly positive edge and at least 60.0% actual win
-probability. The standard price cap is -165. Prices from -166 through -200
-qualify only with a consensus override: at least 68.0% win probability and
-at least +5.0 percentage points of edge. Prices worse than -200 are always
-PASS. The normal tier thresholds determine the qualifying tier in either case.
-Over 2.5 and Over 3.5 are evaluated independently with their own quoted prices.
-An offered Over 2.0 alternate is evaluated through -200 regardless of the
-Over 2.5 decision, with the same consensus override. For Over 2.0 the
-two-goal outcome is a push, not a win; its edge compares
-`win probability / (1 - push probability)` against the implied probability.
-Consequently Over 2.0 has the same win probability as Over 2.5.
-Cancelled/postponed markets remain visible but are PASS and excluded from ROI.
-There are no xG clearance gates or parlay-only overrides.
+The tactical score averages whichever signals exist on both sides of a matchup:
+box entries (deep completions for/allowed), xG/xGA, PPDA/opposing OPPDA, shots on
+target for/against, and goals (only without xG). An unavailable component scores
+a neutral 50. These are heuristic, uncalibrated mappings.
+
+| Composite | Decision |
+|---|---|
+| >= 75 | PLAY (TOP PRIORITY) |
+| 65 to < 75 | PLAY (STRONG LEAN) |
+| 58 to < 65 | PLAY (LEAN) |
+| < 58 | PASS |
+
+Because nothing is vetoed, a heavily juiced, slightly negative-edge or unpriced
+market can still reach a PLAY tier. Check the Odds and Edge columns.
+Only postponed/cancelled markets are forced to PASS and excluded from ROI.
 No new parlay tickets are published. Previously published tickets remain in the
 legacy report.
 
@@ -184,8 +206,8 @@ evaluation is excluded from settlement. Refreshes cannot double-count a market.
 
 The existing `soccer_history.jsonl`, score cache and legacy
 `SOCCER_PERFORMANCE.md` remain available; the latter also retains prior
-Over 3.5 picks and published parlays. The legacy report treats only TOP PRIORITY
-and STRONG LEAN selections as straights, grouped by kickoff ET date, with
+Over 3.5 picks and published parlays. The legacy report treats TOP PRIORITY,
+STRONG LEAN and priced LEAN selections as straights, grouped by kickoff ET date, with
 parlay-only legs excluded from its straight bucket. Published tickets are
 deduplicated at first publication by ET publication date and event/line legs.
 A loss settles a ticket; pushes remove legs; unresolved tickets stay pending.
@@ -206,7 +228,8 @@ single line and does not repeat displayed projection, probability or edge values
 - `generated_at` (UTC), `generated_at_et`, `slate_count` and `pick_count`;
 - `matches`: all evaluated matches, with lambdas, status, flags, squads, raw
   team metrics, replacement audit details, tactical multipliers and supported markets;
-- `evaluations`: Over 2.5, Over 3.5, and any qualifying-priced Over 2.0 alternate, with `target_line`,
+- `evaluations`: Over 2.5 and Over 3.5, with `target_line`, `composite_score`, `score_components`,
+  `tactical_source`,
   `selected_odds`, `model_prob` (fraction), `win_pct`, `edge_pct` (percentage
   points), `push_prob`, `tier`, `decision` (`PLAY` or `PASS`), `blocked` and `reason`;
 - `picks`: PLAY markets, with legacy `decision` tier labels for existing consumers;

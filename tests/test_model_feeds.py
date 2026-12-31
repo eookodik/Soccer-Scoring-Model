@@ -1,11 +1,13 @@
 import math
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 import requests
 
-from scripts import feeds, model
+from scripts import feeds, model, tactics
 
 
 def player(pid, role="FWD", status="a", minutes=900, xgi=.5, xga=1.0, **kwargs):
@@ -16,10 +18,9 @@ def player(pid, role="FWD", status="a", minutes=900, xgi=.5, xga=1.0, **kwargs):
 class ModelTests(unittest.TestCase):
     def test_horizon_weights(self):
         self.assertAlmostEqual(model.rate({"home_xg_for": 2, "season_xg_for": 1.8,
-                                          "last10_xg_for": 1, "recent_xg_for": 3},
-                                         "home", "for"), 1.85)
+                                          "recent_xg_for": 3}, "home", "for"), 2.55)
         self.assertAlmostEqual(model.rate({"season_goals_for": 2, "home_goals_for": 3,
-                                          "recent_goals_for": 1}, "home", "for"), 2.25)
+                                          "recent_goals_for": 1}, "home", "for"), 1.9)
 
     def test_net_attack_doubtful_and_better_replacement(self):
         starter = player("star", status="i", regular_starter=True, xgi=.8)
@@ -100,24 +101,46 @@ class ModelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.under_probability(float("nan"), 1)
 
-    def test_strict_edge_probability_conjunctions(self):
-        for probability, edge, expected in (
-            (.60, 6, "TOP PRIORITY"), (.5999, 6, "PASS"),
-            (.60, 5.999, "STRONG LEAN"), (.56, 3, "PASS"),
-            (.55999, 10, "PASS"), (.9, 2.9999, "STRONG LEAN"), (.9, -1, "PASS"),
-            (None, None, "PASS"),
-        ):
-            with self.subTest(probability=probability, edge=edge):
-                self.assertEqual(model.tier(probability, edge), expected)
-        for probability, edge, odds, expected in (
-            (.60, .01, -165, "STRONG LEAN"), (.60, 0, -165, "PASS"),
-            (.679999, 5, -166, "PASS"), (.68, 4.99999, -166, "PASS"),
-            (.68, 5, -166, "STRONG LEAN"), (.68, 5, -200, "STRONG LEAN"),
-            (.707, 7.8, -170, "TOP PRIORITY"), (.9, 10, -201, "PASS"),
-            (.9, -1, -170, "PASS"),
-        ):
-            with self.subTest(probability=probability, edge=edge, odds=odds):
-                self.assertEqual(model.tier(probability, edge, odds), expected)
+    def test_composite_is_continuous_with_no_price_or_missing_veto(self):
+        scores = [model.composite(.75, 8, 80, odds)[0] for odds in (100, -165, -166, -200, -250)]
+        self.assertEqual(scores, sorted(scores, reverse=True))
+        self.assertLess(scores[1] - scores[2], .5)
+        self.assertEqual(model.tier(scores[-1]), "TOP PRIORITY")
+        self.assertAlmostEqual(model.composite(None, None, None, None)[0], 50)
+        self.assertEqual(model.tier(model.composite(.75, None, 80, None)[0]), "STRONG LEAN")
+        for score, expected in ((75, "TOP PRIORITY"), (74.99, "STRONG LEAN"), (65, "STRONG LEAN"),
+                                (64.99, "LEAN"), (58, "LEAN"), (57.99, "PASS")):
+            self.assertEqual(model.tier(score), expected)
+
+    def test_understat_blend_cache_and_outage(self):
+        def match(day, venue, xg, ppda):
+            return {"date": f"2026-09-{day:02} 15:00:00", "h_a": venue, "xG": xg, "xGA": 1, "deep": 6,
+                    "deep_allowed": 9, "scored": 1, "missed": 1, "ppda": ppda,
+                    "ppda_allowed": {"att": 200, "def": 20}}
+
+        history = [match(day, "h" if day % 2 else "a", 2 if day > 2 else 1, {"att": 100, "def": 10})
+                   for day in range(1, 8)]
+        response = Mock(cookies={})
+        response.json.return_value = {"teams": {"1": {"title": "Home", "history": history}}}
+        now = datetime.now(timezone.utc)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "understat.json"
+            get = Mock(return_value=response)
+            stats = tactics.understat_teams(get, "eng.1", 2026, now, path)["home"]
+            self.assertIn("/getLeagueData/EPL/2026", get.call_args.args[0])
+            self.assertEqual((stats["recent_ppda"], stats["season_oppda"]), (10, 10))
+            self.assertAlmostEqual(model.rate(stats, "home", "for"), .55 * 2 + .45 * 1.75)
+            offline = Mock(side_effect=requests.Timeout())
+            fallback = tactics.understat_teams(offline, "eng.1", 2026, now + timedelta(days=1), path)
+            self.assertTrue(fallback["home"]["understat_cache_fallback"])
+            self.assertEqual(tactics.understat_teams(offline, "eng.1", 2026, now + timedelta(days=8), path), {})
+            self.assertEqual(tactics.understat_teams(offline, "eng.2", 2026, now, path), {})
+
+    def test_tactical_score_rewards_mismatch_and_skips_missing_signals(self):
+        attack = {"season_deep_for": 11, "season_deep_against": 11}
+        strong = tactics.assess(attack, attack)
+        self.assertEqual((strong["score"], strong["signals"], strong["source"]), (100, ["box-entry"], "Understat"))
+        self.assertIsNone(tactics.assess({"season_deep_for": 11}, None)["score"])
 
 
 class FeedTests(unittest.TestCase):

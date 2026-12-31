@@ -51,6 +51,7 @@ def team_key(value):
         "brighton": "brightonhovealbion", "brightonandhovealbion": "brightonhovealbion",
         "tottenham": "tottenhamhotspur", "newcastle": "newcastleunited",
         "leeds": "leedsunited", "nottmforest": "nottinghamforest",
+        "borussiamgladbach": "borussiamonchengladbach", "rasenballsportleipzig": "leipzig",
     }.get(key, key)
 
 
@@ -215,7 +216,7 @@ def update(results_dir, now):
     for eid, (_, picks) in latest.items():
         day = timestamp(events[eid]["commence_time"]).astimezone(ET).date().isoformat()
         for pick in picks:
-            if pick["decision"] not in ("TOP PRIORITY", "STRONG LEAN"):
+            if pick["decision"] not in ("TOP PRIORITY", "STRONG LEAN", "LEAN") or pick.get("selected_odds") is None:
                 continue
             result = grade(pick, scores)
             net = profit(pick["selected_odds"]) if result == "win" else -1.0 if result == "loss" else 0.0
@@ -284,7 +285,7 @@ def seed_history(results_dir):
         for pick in candidates:
             tier = pick["decision"]
             rows.append({**event, **pick, "issued": issued.isoformat(), "data_source": "historical_snapshot", "tier": tier,
-                         "decision": "PLAY" if tier in ("TOP PRIORITY", "STRONG LEAN", "PARLAY LEG") else "PASS",
+                         "decision": "PLAY" if tier in ("TOP PRIORITY", "STRONG LEAN", "LEAN", "PARLAY LEG") else "PASS",
                          "blocked": False, "reason": "Historical pre-kickoff snapshot"})
     return rows
 

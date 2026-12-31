@@ -1,7 +1,7 @@
 # Soccer-Scoring-Model
 
-Structured FPL/ESPN squad feeds, continuous replacement-player and tactical
-adjustments, and chronological Over 2.5 and Over 3.5 recommendations for eight leagues.
+Understat, ESPN and FPL feeds, continuous composite scoring (0-100), and
+chronological Over 2.5 and Over 3.5 recommendations for eight leagues.
 
 - [Daily tables and PLAY/PASS scorecard](results/README.md)
 - [Machine-readable slate](results/daily_slate.json)

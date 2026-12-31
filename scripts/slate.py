@@ -5,11 +5,12 @@ from copy import deepcopy
 from datetime import datetime, timezone
 
 try:
-    from . import feeds, model, scorecard
+    from . import feeds, model, scorecard, tactics
 except ImportError:
     import feeds
     import model
     import scorecard
+    import tactics
 
 
 def atomic_json(path, data):
@@ -22,32 +23,16 @@ def cell(value):
     return " ".join(str(value).replace("|", "/").replace("<", "&lt;").replace(">", "&gt;").split())
 
 
-def reason(row, projection, flags):
+def reason(row, assessment):
     if row["blocked"]:
-        conclusion = "Postponed/cancelled"
-    elif projection is None:
-        conclusion = "Team rates and two-sided market unavailable"
-    elif row["selected_odds"] is None:
-        conclusion = "Odds unavailable"
-    elif row["selected_odds"] < -200:
-        conclusion = "Price exceeds cap"
-    elif row["model_prob"] < .60:
-        conclusion = "Win probability below minimum"
-    elif row["edge_pct"] is None:
-        conclusion = "Edge unavailable"
-    elif row["edge_pct"] <= 0:
-        conclusion = "Non-positive edge"
-    elif row["selected_odds"] < -165 and (row["model_prob"] < .68 or row["edge_pct"] < 5.0):
-        conclusion = "Consensus override not met"
-    elif row["decision"] == "PASS":
-        conclusion = "Insufficient edge"
-    elif row["selected_odds"] < -165:
-        conclusion = "Consensus override"
-    else:
-        conclusion = "Qualifies"
-    source = ("market-implied estimate" if "MARKET_IMPLIED_ESTIMATE" in flags else
-              "goals-based estimate" if "GOALS_BASED_ESTIMATE" in flags else "xG-based estimate")
-    return cell(f"{conclusion}; {source}" if projection else conclusion)
+        return "Postponed/cancelled"
+    odds = row["selected_odds"]
+    vig = ("no quote" if odds is None else "no vig drag" if odds >= 100 else
+           "light vig drag" if odds >= -135 else "moderate vig drag" if odds >= -165 else "heavy vig drag")
+    source = assessment["source"]
+    if "MARKET_IMPLIED_ESTIMATE" in row["flags"]:
+        source = "market total" if source == "none" else f"{source}+market total"
+    return cell(f'{assessment["mismatch"]}; {assessment["form"]}; {vig} [{source}]')
 
 
 def render(results_dir, evaluations):
@@ -81,25 +66,22 @@ def render(results_dir, evaluations):
     (results_dir / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def evaluate(p, info, projection, line, odds, book):
+def evaluate(p, info, projection, line, odds, book, assessment):
     lh, la = info["lambda_home"], info["lambda_away"]
-    push = 0.0
-    if projection is None:
-        probability = None
-    else:
+    probability = None
+    if projection is not None:
         over_25, over_35 = p.dixon_coles_half_goals(lh, la)
         probability = over_35 if line == 3.5 else over_25
-        if line == 2.0:
-            push = model.under_probability(lh, la, 2.5) - model.under_probability(lh, la, 2.0)
-    conditional = probability / (1 - push) if probability is not None and push < 1 else None
-    edge = 100 * (conditional - p.implied_prob(odds)) if conditional is not None and odds is not None else None
-    tier = model.tier(probability, edge, odds) if not info["blocked"] else "PASS"
+    edge = 100 * (probability - p.implied_prob(odds)) if probability is not None and odds is not None else None
+    score, parts = model.composite(probability, edge, assessment["score"], odds)
+    tier = model.tier(score) if not info["blocked"] else "PASS"
     row = {**info, "target_line": f"Over {line:.1f}", "selected_odds": odds,
            "retail_book": p.BOOK_NAMES.get(book), "model_prob": probability,
-           "push_prob": push if probability is not None else None,
+           "push_prob": 0.0 if probability is not None else None,
            "win_pct": probability * 100 if probability is not None else None,
-           "edge_pct": edge, "tier": tier, "decision": "PASS" if tier == "PASS" else "PLAY"}
-    row["reason"] = reason(row, projection, info["flags"])
+           "edge_pct": edge, "composite_score": score, "score_components": parts,
+           "tier": tier, "decision": "PASS" if tier == "PASS" else "PLAY"}
+    row["reason"] = reason(row, assessment)
     return row
 
 
@@ -131,6 +113,10 @@ def run(p):
         pool = p.team_metrics(slug, provider)
         wanted = {p.clean_name(e[key]) for e in events for key in ("home_team", "away_team")}
         season = now.year if now.month >= 8 else now.year - 1
+        understat = tactics.understat_teams(p.stats_get, slug, season, now,
+                                            p.RESULTS_DIR / "understat_cache.json")
+        print(f"[INFO] {league}: tactical feeds: {'Understat + ' if understat else ''}ESPN; "
+              f"unavailable (not estimated): {', '.join(tactics.UNAVAILABLE_METRICS)}")
         if slug == "eng.1":
             if fpl is None:
                 fpl = feeds.fpl_squads(p.stats_get)
@@ -142,7 +128,8 @@ def run(p):
         live_fixtures = provider.fixtures(slug, now)
         for event in events:
             home, away = event["home_team"], event["away_team"]
-            hs, aws = p.find_team(home, pool), p.find_team(away, pool)
+            hs, aws = (({**(p.find_team(name, pool) or {}), **(p.find_team(name, understat) or {})} or None)
+                       for name in (home, away))
             event_squads = deepcopy(squads)
             hsq, asq = p.find_team(home, event_squads), p.find_team(away, event_squads)
             matched = scorecard.match_event(live_fixtures, event)
@@ -164,7 +151,7 @@ def run(p):
                     flags.extend(f"{label}_{flag}" for flag in squad.get("flags", []))
                     if not squad.get("starter_ids"):
                         flags.append(f"{label}_PROJECTED_LINEUP")
-                if stats and stats.get("cache_fallback"):
+                if stats and (stats.get("cache_fallback") or stats.get("understat_cache_fallback")):
                     flags.append(f"{label}_TACTICAL_CACHE_FALLBACK")
                 if stats and (stats.get("source") == "ESPN_SEASON_GOALS"
                               or not any(key.startswith("last10_") for key in stats)):
@@ -206,22 +193,24 @@ def run(p):
                 p_over = None
                 flags.append("TACTICAL_DATA_UNAVAILABLE")
                 print(f"[WARN] {away} @ {home}: team rates and two-sided market unavailable")
-            info = {"issued": issued, "data_source": "live_run", "event_id": event["id"], "sport": sport, "league": league,
+            assessment = tactics.assess(hs, aws)
+            print(f"[INFO] {away} @ {home}: tactical source {assessment['source']}; "
+                  f"signals {', '.join(assessment['signals']) or 'none'}")
+            info = {"tactical_source": assessment["source"], "tactical_signals": assessment["signals"],
+                    "unavailable_metrics": list(tactics.UNAVAILABLE_METRICS),
+                    "issued": issued, "data_source": "live_run", "event_id": event["id"], "sport": sport, "league": league,
                     "home_team": home, "away_team": away, "matchup": f"{away} @ {home}",
                     "commence_time": event["commence_time"],
                     "time_et": scorecard.timestamp(event["commence_time"]).astimezone(p.ET).strftime("%Y-%m-%d %I:%M %p"),
                     "lambda_home": lh, "lambda_away": la, "proj_xg": lh + la if projection else None,
                     "blocked": blocked, "match_status": event_status, "flags": sorted(set(flags))}
             markets = []
-            for line in (2.5, 3.5, 2.0):
+            for line in (2.5, 3.5):
                 odds, _, book = p.select_total(books, alternates, line)
-                if line == 2.0 and (odds is None or odds < -200):
-                    continue
-                row = evaluate(p, info, projection, line, odds, book)
+                row = evaluate(p, info, projection, line, odds, book, assessment)
                 markets.append(row)
                 evaluations.append(row)
-            best = max(markets, key=lambda row: (row["decision"] == "PLAY",
-                       row["edge_pct"] if row["edge_pct"] is not None else -float("inf")))
+            best = max(markets, key=lambda row: (row["decision"] == "PLAY", row["composite_score"]))
             board.append({**info, "decision": best["decision"], "tier": best["tier"],
                           "markets": markets, "adjustments": projection,
                           "home_squad": hsq, "away_squad": asq,

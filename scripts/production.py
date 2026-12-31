@@ -126,7 +126,9 @@ def fetch_sharp_metrics(slug, provider=None):
                     matches.append((when, own["homeAway"], scorecard.goals(own["score"]),
                                     scorecard.goals(other["score"]),
                                     feeds.metric(own_stats, "expectedGoals", "xG"),
-                                    feeds.metric(other_stats, "expectedGoals", "xG")))
+                                    feeds.metric(other_stats, "expectedGoals", "xG"),
+                                    feeds.metric(own_stats, "shotsOnTarget"),
+                                    feeds.metric(other_stats, "shotsOnTarget")))
             except (requests.RequestException, ValueError, KeyError, TypeError, IndexError, StopIteration) as exc:
                 print(f"[WARN] ESPN {slug} schedule {team.get('displayName')}: {exc}; using season averages")
             matches.sort(reverse=True)
@@ -154,6 +156,13 @@ def fetch_sharp_metrics(slug, provider=None):
                 "source": "ESPN_GOALS" if complete else "ESPN_SEASON_GOALS",
                 "observed_at": now.isoformat(),
             }
+            if complete:
+                for direction, index in (("for", 6), ("against", 7)):
+                    for period, rows in (("season", matches), ("recent", recent),
+                                         ("home", [m for m in matches if m[1] == "home"]),
+                                         ("away", [m for m in matches if m[1] == "away"])):
+                        if rows and all(m[index] is not None for m in rows):
+                            data[f"{period}_sot_{direction}"] = sum(m[index] for m in rows) / len(rows)
             if complete and matches and all(m[4] is not None and m[5] is not None for m in matches):
                 for direction, index in (("for", 4), ("against", 5)):
                     data[f"season_xg_{direction}"] = sum(m[index] for m in matches) / len(matches)
