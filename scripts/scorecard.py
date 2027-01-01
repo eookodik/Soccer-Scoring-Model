@@ -13,14 +13,11 @@ import requests
 
 ET = ZoneInfo("America/New_York")
 ESPN_LEAGUES = {
-    "soccer_uefa_champs_league": "uefa.champions",
     "soccer_epl": "eng.1",
-    "soccer_efl_champ": "eng.2",
     "soccer_spain_la_liga": "esp.1",
     "soccer_germany_bundesliga": "ger.1",
     "soccer_italy_serie_a": "ita.1",
     "soccer_france_ligue_one": "fra.1",
-    "soccer_portugal_primeira_liga": "por.1",
 }
 
 

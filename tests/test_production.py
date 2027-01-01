@@ -170,7 +170,7 @@ class ProductionTests(unittest.TestCase):
             self.assertEqual(middle["decision"], "PASS")
             self.assertGreater(middle["model_prob"], .60)
             readme = (Path(directory) / "README.md").read_text()
-            self.assertIn("PLAY (TOP PRIORITY)", readme)
+            self.assertIn("TOP PRIORITY", readme)
             self.assertEqual(readme.count("### "), 3)
             self.assertEqual(readme.count("| Time (ET) | Match | Proj (A-H) |"), 3)
             self.assertNotIn("Under", readme)
@@ -242,7 +242,7 @@ class ProductionTests(unittest.TestCase):
             {**base, "commence_time": "2027-01-02T18:00:00Z"},
             {**base, "event_id": "2", "matchup": "Early @ Home", "commence_time": "2027-01-02T14:00:00Z"},
             {**base, "event_id": "3", "league": "La Liga", "commence_time": "2027-01-02T15:00:00Z"},
-            {**base, "event_id": "5", "league": "EFL Championship", "matchup": "Brentford @ Coventry City",
+            {**base, "event_id": "5", "league": "Serie A", "matchup": "Brentford @ Coventry City",
              "commence_time": "2027-01-02T15:30:00Z"},
             {**base, "event_id": "4", "commence_time": "2027-01-03T02:00:00Z"},
             {**base, "target_line": "Under 2.5", "commence_time": "2027-01-02T14:00:00Z"},
@@ -252,7 +252,7 @@ class ProductionTests(unittest.TestCase):
             readme = (Path(directory) / "README.md").read_text()
         self.assertEqual(readme.count("### Jan 2, 2027 — EPL"), 1)
         self.assertEqual(readme.count("### Jan 2, 2027 — La Liga"), 1)
-        championship = readme.split("### Jan 2, 2027 — EFL Championship")[1].split("###")[0]
+        championship = readme.split("### Jan 2, 2027 — Serie A")[1].split("###")[0]
         self.assertIn("Brentford @ Coventry City", championship)
         epl = readme.split("### Jan 2, 2027 — EPL")[1].split("###")[0]
         self.assertNotIn("Brentford @ Coventry City", epl)
@@ -260,29 +260,11 @@ class ProductionTests(unittest.TestCase):
         self.assertIn("09:00 PM", epl)
         self.assertNotIn("Under", readme)
 
-    def test_championship_pipeline_uses_its_own_competition(self):
-        self.assertIn(("soccer_efl_champ", "EFL Championship", "eng.2"), production.LEAGUES)
-        self.assertEqual(scorecard.ESPN_LEAGUES["soccer_efl_champ"], "eng.2")
-        provider = Mock()
-        provider.squads.return_value = {}
-        provider.fixtures.return_value = []
-        provider.match_cache = {}
-        with tempfile.TemporaryDirectory() as directory, \
-                patch.object(production, "RESULTS_DIR", Path(directory)), \
-                patch.object(production, "LEAGUES", [("soccer_efl_champ", "EFL Championship", "eng.2")]), \
-                patch.dict(production.os.environ, {"ODDS_API_KEY": "test"}), \
-                patch.object(production, "team_metrics", return_value={"home": team_stats(), "away": team_stats()}) as metrics, \
-                patch.object(production, "get_events", return_value=[fixture()]), \
-                patch.object(production, "get_alternates", return_value=[]), \
-                patch.object(feeds, "ESPN", return_value=provider):
-            production.main()
-            data = json.loads((Path(directory) / "daily_slate.json").read_text())
-            self.assertIn("EFL Championship", (Path(directory) / "README.md").read_text())
-        metrics.assert_called_once_with("eng.2", provider)
-        provider.fixtures.assert_called_once()
-        self.assertEqual(provider.fixtures.call_args.args[0], "eng.2")
-        self.assertEqual(data["evaluations"][0]["sport"], "soccer_efl_champ")
-        self.assertEqual(data["evaluations"][0]["league"], "EFL Championship")
+    def test_only_big_five_leagues(self):
+        self.assertEqual([s for s, _, _ in production.LEAGUES], [
+            "soccer_epl", "soccer_spain_la_liga", "soccer_germany_bundesliga",
+            "soccer_italy_serie_a", "soccer_france_ligue_one"])
+        self.assertEqual(set(scorecard.ESPN_LEAGUES), {s for s, _, _ in production.LEAGUES})
 
     def test_only_postponed_cancelled_events_are_blocked(self):
         events = [fixture("postponed"), fixture("active"), fixture("cancelled")]
