@@ -473,7 +473,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:367",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:19": {
       "players": [
@@ -1239,7 +1239,7 @@
         "AVAILABILITY_INCOMPLETE"
       ],
       "team_id": "fpl:19",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:1": {
       "players": [
@@ -1769,7 +1769,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:1",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:2": {
       "players": [
@@ -2447,7 +2447,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:2",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:3": {
       "players": [
@@ -2979,7 +2979,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:3",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:4": {
       "players": [
@@ -3511,7 +3511,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:4",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:5": {
       "players": [
@@ -4187,7 +4187,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:5",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:6": {
       "players": [
@@ -4881,7 +4881,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:6",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:7": {
       "players": [
@@ -5557,7 +5557,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:7",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:8": {
       "players": [
@@ -6249,7 +6249,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:8",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:9": {
       "players": [
@@ -6725,7 +6725,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:9",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:10": {
       "players": [
@@ -7273,7 +7273,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:10",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:11": {
       "players": [
@@ -8081,7 +8081,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:11",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:12": {
       "players": [
@@ -8737,7 +8737,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:12",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:13": {
       "players": [
@@ -9325,7 +9325,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:13",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:14": {
       "players": [
@@ -10037,7 +10037,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:14",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:15": {
       "players": [
@@ -10639,7 +10639,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:15",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:16": {
       "players": [
@@ -11299,7 +11299,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:16",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:17": {
       "players": [
@@ -11939,7 +11939,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:17",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:18": {
       "players": [
@@ -12511,7 +12511,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:18",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "fpl:20": {
       "players": [
@@ -13189,7 +13189,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:20",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     }
   },
   "esp.1": {
@@ -13651,7 +13651,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:96",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:1068": {
       "players": [
@@ -14126,7 +14126,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:1068",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:83": {
       "players": [
@@ -14661,7 +14661,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:83",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:85": {
       "players": [
@@ -15166,7 +15166,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:85",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:3751": {
       "players": [
@@ -15656,7 +15656,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:3751",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:88": {
       "players": [
@@ -16146,7 +16146,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:88",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:2922": {
       "players": [
@@ -16756,7 +16756,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2922",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:1538": {
       "players": [
@@ -17261,7 +17261,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:1538",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:99": {
       "players": [
@@ -17766,7 +17766,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:99",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:87": {
       "players": [
@@ -18286,7 +18286,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:87",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:101": {
       "players": [
@@ -18791,7 +18791,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:101",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:244": {
       "players": [
@@ -19311,7 +19311,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:244",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:86": {
       "players": [
@@ -19891,7 +19891,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:86",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:89": {
       "players": [
@@ -20411,7 +20411,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:89",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:243": {
       "players": [
@@ -20961,7 +20961,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:243",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:94": {
       "players": [
@@ -21496,7 +21496,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:94",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:102": {
       "players": [
@@ -21986,7 +21986,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:102",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     }
   },
   "ita.1": {
@@ -22538,7 +22538,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:103",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:104": {
       "players": [
@@ -22998,7 +22998,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:104",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:107": {
       "players": [
@@ -23503,7 +23503,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:107",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:2925": {
       "players": [
@@ -23993,7 +23993,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2925",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:2572": {
       "players": [
@@ -24543,7 +24543,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2572",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:109": {
       "players": [
@@ -25048,7 +25048,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:109",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:4057": {
       "players": [
@@ -25523,7 +25523,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:4057",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:3263": {
       "players": [
@@ -26058,7 +26058,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:3263",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:110": {
       "players": [
@@ -26578,7 +26578,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:110",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:111": {
       "players": [
@@ -27173,7 +27173,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:111",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:112": {
       "players": [
@@ -27663,7 +27663,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:112",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:113": {
       "players": [
@@ -28198,7 +28198,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:113",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:4007": {
       "players": [
@@ -28688,7 +28688,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:4007",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:114": {
       "players": [
@@ -29178,7 +29178,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:114",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:115": {
       "players": [
@@ -29683,7 +29683,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:115",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:3997": {
       "players": [
@@ -30233,7 +30233,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:3997",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:239": {
       "players": [
@@ -30753,7 +30753,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:239",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:118": {
       "players": [
@@ -31183,7 +31183,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:118",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:17530": {
       "players": [
@@ -31733,7 +31733,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:17530",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     }
   },
   "fra.1": {
@@ -32285,7 +32285,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:172",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:174": {
       "players": [
@@ -32775,7 +32775,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:174",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:7868": {
       "players": [
@@ -33220,7 +33220,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:7868",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:6997": {
       "players": [
@@ -33620,7 +33620,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:6997",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:3236": {
       "players": [
@@ -34140,7 +34140,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:3236",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:2697": {
       "players": [
@@ -34660,7 +34660,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2697",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:166": {
       "players": [
@@ -35120,7 +35120,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:166",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:273": {
       "players": [
@@ -35550,7 +35550,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:273",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:167": {
       "players": [
@@ -36085,7 +36085,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:167",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:176": {
       "players": [
@@ -36590,7 +36590,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:176",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:2502": {
       "players": [
@@ -37080,7 +37080,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2502",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:6851": {
       "players": [
@@ -37480,7 +37480,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:6851",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:160": {
       "players": [
@@ -37925,7 +37925,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:160",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:169": {
       "players": [
@@ -38400,7 +38400,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:169",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:180": {
       "players": [
@@ -38890,7 +38890,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:180",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:179": {
       "players": [
@@ -39395,7 +39395,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:179",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     },
     "espn:170": {
       "players": [
@@ -39870,7 +39870,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:170",
-      "observed_at": "2027-01-01T14:25:04.358909+00:00"
+      "observed_at": "2027-01-01T14:27:41.143791+00:00"
     }
   },
   "por.1": {
