@@ -12,7 +12,7 @@ actions. Data is cached in `results/understat_cache.json`, reused for 6 hours an
 as a flagged outage fallback for up to 7 days.
 
 **ESPN** completed-match statistics supply shots on target for/against and goals.
-EFL Championship, Primeira Liga, Champions League and Understat outages use these
+Understat outages use these
 plus the market-implied total where rates are missing. Each match logs and exports
 `tactical_source` and `tactical_signals`.
 
@@ -36,8 +36,7 @@ Next-round chance is retained for audit; the explicit status weights below
 govern the adjustment, not an invented injury probability.
 
 ESPN public JSON standings, teams, schedules, scoreboards, rosters, athlete
-statistics and match summaries cover EPL, EFL Championship, La Liga, Bundesliga, Serie A, Ligue 1,
-Primeira Liga and Champions League. Athlete statistics references are followed
+statistics and match summaries cover only the Big 5 leagues: EPL, La Liga, Bundesliga, Serie A and Ligue 1. Athlete statistics references are followed
 only on ESPN API hosts; otherwise the public athlete stats endpoint is queried.
 All roster players, including unavailable players, are retained. Goalkeeper
 save percentage is taken from the feed or calculated from saves/goals conceded.
@@ -218,8 +217,8 @@ Listed mixed-book ticket prices are indicative products, not verified wagers.
 `results/README.md` contains the performance scorecard followed by tables grouped
 by kickoff ET date and league, ordered by kickoff time within each table.
 Competition labels follow the fixture's Odds API sport, not team names; clubs
-can change divisions between seasons. Championship fixtures are fetched and
-graded separately from EPL fixtures.
+can change divisions between seasons. Only Big 5 leagues are tracked. Every match is listed with its tier
+(TOP PRIORITY, STRONG LEAN, LEAN or PASS); none are hidden.
 Each reason is a compact
 single line and does not repeat displayed projection, probability or edge values.
 

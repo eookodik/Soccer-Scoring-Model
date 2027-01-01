@@ -21,14 +21,11 @@ RESULTS_DIR = Path("results")
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 LEAGUES = [
-    ("soccer_uefa_champs_league", "UCL", "uefa.champions"),
     ("soccer_epl", "EPL", "eng.1"),
-    ("soccer_efl_champ", "EFL Championship", "eng.2"),
     ("soccer_spain_la_liga", "La Liga", "esp.1"),
     ("soccer_germany_bundesliga", "Bundesliga", "ger.1"),
     ("soccer_italy_serie_a", "Serie A", "ita.1"),
     ("soccer_france_ligue_one", "Ligue 1", "fra.1"),
-    ("soccer_portugal_primeira_liga", "Primeira Liga", "por.1"),
 ]
 
 RETAIL_BOOKS = ["fanduel", "draftkings"]

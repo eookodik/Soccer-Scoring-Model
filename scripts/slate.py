@@ -49,7 +49,7 @@ def render(results_dir, evaluations):
         groups.setdefault((kickoff.date(), row["league"]), []).append((kickoff, row))
     if not groups:
         lines += ["", "No matches in the next 96 hours."]
-    for (day, league), rows in groups.items():
+    for (day, league), rows in sorted(groups.items()):
         lines += ["", f'### {day:%b} {day.day}, {day:%Y} — {cell(league)}', "",
                   "| Time (ET) | Match | Proj (A-H) | Market | Odds | Win % | Edge | Decision | Reason |",
                   "|---|---|---|---|---|---:|---:|---|---|"]
@@ -59,7 +59,7 @@ def render(results_dir, evaluations):
             price = f'{row["retail_book"]} {row["selected_odds"]:+d}' if row["selected_odds"] is not None else "Odds unavailable"
             edge = f'{row["edge_pct"]:+.1f}%' if row["edge_pct"] is not None else "N/A"
             probability = f'{row["model_prob"] * 100:.1f}%' if row["model_prob"] is not None else "N/A"
-            decision = f'PLAY ({row["tier"]})' if row["decision"] == "PLAY" else "PASS"
+            decision = row["tier"]
             values = [kickoff.strftime("%I:%M %p"), row["matchup"], projection, row["target_line"],
                       price, probability, edge, decision, row["reason"]]
             lines.append("| " + " | ".join(cell(value) for value in values) + " |")
