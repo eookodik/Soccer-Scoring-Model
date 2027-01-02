@@ -33,11 +33,11 @@
 | 08:00 AM | Atlético Madrid @ Rayo Vallecano | 2.14-1.54 | Over 2.5 | DraftKings -135 | 71.2% | +13.7% | TOP PRIORITY | Away scoring mismatch vs home side; L5 games open; light vig drag [ESPN] |
 | 08:00 AM | Atlético Madrid @ Rayo Vallecano | 2.14-1.54 | Over 3.5 | FanDuel +194 | 50.2% | +16.2% | STRONG LEAN | Away scoring mismatch vs home side; L5 games open; no vig drag [ESPN] |
 | 10:15 AM | Valencia @ Levante | 1.78-1.33 | Over 2.5 | DraftKings +105 | 60.1% | +11.3% | STRONG LEAN | Away scoring mismatch vs home side; L5 games mixed; no vig drag [ESPN] |
-| 10:15 AM | Valencia @ Levante | 1.78-1.33 | Over 3.5 | FanDuel +270 | 37.7% | +10.7% | LEAN | Away scoring mismatch vs home side; L5 games mixed; no vig drag [ESPN] |
+| 10:15 AM | Valencia @ Levante | 1.78-1.33 | Over 3.5 | DraftKings +270 | 37.7% | +10.7% | LEAN | Away scoring mismatch vs home side; L5 games mixed; no vig drag [ESPN] |
 | 12:30 PM | CA Osasuna @ Real Sociedad | 1.63-1.76 | Over 2.5 | DraftKings -170 | 65.9% | +2.9% | LEAN | Home shots-on-target mismatch vs away side; L5 games open; heavy vig drag [ESPN] |
 | 12:30 PM | CA Osasuna @ Real Sociedad | 1.63-1.76 | Over 3.5 | FanDuel +148 | 44.0% | +3.7% | LEAN | Home shots-on-target mismatch vs away side; L5 games open; no vig drag [ESPN] |
-| 03:00 PM | Barcelona @ Espanyol | 2.42-0.89 | Over 2.5 | FanDuel -420 | 64.3% | -16.5% | PASS | Away shots-on-target mismatch vs home side; L5 games open; heavy vig drag [ESPN] |
-| 03:00 PM | Barcelona @ Espanyol | 2.42-0.89 | Over 3.5 | DraftKings -160 | 42.2% | -19.3% | PASS | Away shots-on-target mismatch vs home side; L5 games open; moderate vig drag [ESPN] |
+| 03:00 PM | Barcelona @ Espanyol | 2.42-0.89 | Over 2.5 | DraftKings -400 | 64.3% | -15.7% | PASS | Away shots-on-target mismatch vs home side; L5 games open; heavy vig drag [ESPN] |
+| 03:00 PM | Barcelona @ Espanyol | 2.42-0.89 | Over 3.5 | DraftKings -155 | 42.2% | -18.6% | PASS | Away shots-on-target mismatch vs home side; L5 games open; moderate vig drag [ESPN] |
 
 ### Jan 2, 2027 — Ligue 1
 
@@ -45,12 +45,12 @@
 |---|---|---|---|---|---:|---:|---|---|
 | 11:00 AM | Marseille @ Brest | 1.41-1.24 | Over 2.5 | FanDuel -150 | 49.2% | -10.8% | PASS | Home shots-on-target mismatch vs away side; L5 games mixed; moderate vig drag [ESPN] |
 | 11:00 AM | Marseille @ Brest | 1.41-1.24 | Over 3.5 | FanDuel +172 | 27.3% | -9.4% | PASS | Home shots-on-target mismatch vs away side; L5 games mixed; no vig drag [ESPN] |
-| 03:00 PM | Nice @ AS Monaco | 1.35-1.55 | Over 2.5 | FanDuel -142 | 55.5% | -3.2% | PASS | No clear attacking mismatch; L5 games open; moderate vig drag [ESPN] |
-| 03:00 PM | Nice @ AS Monaco | 1.35-1.55 | Over 3.5 | FanDuel +180 | 33.1% | -2.6% | PASS | No clear attacking mismatch; L5 games open; no vig drag [ESPN] |
+| 03:00 PM | Nice @ AS Monaco | 1.35-1.55 | Over 2.5 | DraftKings -155 | 55.5% | -5.3% | PASS | No clear attacking mismatch; L5 games open; moderate vig drag [ESPN] |
+| 03:00 PM | Nice @ AS Monaco | 1.35-1.55 | Over 3.5 | FanDuel +164 | 33.1% | -4.8% | PASS | No clear attacking mismatch; L5 games open; no vig drag [ESPN] |
 | 03:00 PM | Angers @ Toulouse | 1.11-1.97 | Over 2.5 | DraftKings -155 | 59.6% | -1.2% | PASS | Home scoring mismatch vs away side; L5 games open; moderate vig drag [ESPN] |
 | 03:00 PM | Angers @ Toulouse | 1.11-1.97 | Over 3.5 | FanDuel +160 | 37.2% | -1.3% | PASS | Home scoring mismatch vs away side; L5 games open; no vig drag [ESPN] |
 | 03:00 PM | Auxerre @ Lorient | 0.88-1.61 | Over 2.5 | FanDuel +108 | 45.5% | -2.6% | PASS | Home shots-on-target mismatch vs away side; L5 games tight; no vig drag [ESPN] |
-| 03:00 PM | Auxerre @ Lorient | 0.88-1.61 | Over 3.5 | FanDuel +285 | 24.1% | -1.8% | PASS | Home shots-on-target mismatch vs away side; L5 games tight; no vig drag [ESPN] |
+| 03:00 PM | Auxerre @ Lorient | 0.88-1.61 | Over 3.5 | FanDuel +290 | 24.1% | -1.5% | PASS | Home shots-on-target mismatch vs away side; L5 games tight; no vig drag [ESPN] |
 | 03:00 PM | Rennes @ Troyes | 1.94-1.89 | Over 2.5 | FanDuel -170 | 73.6% | +10.6% | TOP PRIORITY | Away scoring mismatch vs home side; L5 games open; heavy vig drag [ESPN] |
 | 03:00 PM | Rennes @ Troyes | 1.94-1.89 | Over 3.5 | FanDuel +154 | 53.2% | +13.9% | STRONG LEAN | Away scoring mismatch vs home side; L5 games open; no vig drag [ESPN] |
 
@@ -67,7 +67,7 @@
 | 12:00 PM | Frosinone @ AS Roma | 1.70-2.66 | Over 2.5 | DraftKings -550 | 81.0% | -3.6% | LEAN | Home scoring mismatch vs away side; L5 games open; heavy vig drag [ESPN] |
 | 12:00 PM | Frosinone @ AS Roma | 1.70-2.66 | Over 3.5 | DraftKings -210 | 63.4% | -4.3% | LEAN | Home scoring mismatch vs away side; L5 games open; heavy vig drag [ESPN] |
 | 02:45 PM | AC Milan @ Monza | 1.45-1.30 | Over 2.5 | FanDuel -128 | 51.7% | -4.4% | PASS | Away shots-on-target mismatch vs home side; L5 games mixed; light vig drag [ESPN] |
-| 02:45 PM | AC Milan @ Monza | 1.45-1.30 | Over 3.5 | FanDuel +205 | 29.6% | -3.2% | PASS | Away shots-on-target mismatch vs home side; L5 games mixed; no vig drag [ESPN] |
+| 02:45 PM | AC Milan @ Monza | 1.45-1.30 | Over 3.5 | FanDuel +198 | 29.6% | -4.0% | PASS | Away shots-on-target mismatch vs home side; L5 games mixed; no vig drag [ESPN] |
 
 ### Jan 3, 2027 — EPL
 
@@ -75,8 +75,8 @@
 |---|---|---|---|---|---:|---:|---|---|
 | 09:00 AM | Newcastle United @ Chelsea | 1.68-2.10 | Over 2.5 | FanDuel -176 | 72.7% | +8.9% | TOP PRIORITY | Home shots-on-target mismatch vs away side; L5 games open; heavy vig drag [ESPN] |
 | 09:00 AM | Newcastle United @ Chelsea | 1.68-2.10 | Over 3.5 | FanDuel +142 | 52.1% | +10.8% | STRONG LEAN | Home shots-on-target mismatch vs away side; L5 games open; no vig drag [ESPN] |
-| 11:30 AM | Tottenham Hotspur @ Manchester City | 1.02-1.49 | Over 2.5 | FanDuel -170 | 46.0% | -17.0% | PASS | No clear attacking mismatch; L5 games mixed; heavy vig drag [ESPN] |
-| 11:30 AM | Tottenham Hotspur @ Manchester City | 1.02-1.49 | Over 3.5 | FanDuel +148 | 24.6% | -15.8% | PASS | No clear attacking mismatch; L5 games mixed; no vig drag [ESPN] |
+| 11:30 AM | Tottenham Hotspur @ Manchester City | 1.02-1.49 | Over 2.5 | FanDuel -172 | 46.0% | -17.2% | PASS | No clear attacking mismatch; L5 games mixed; heavy vig drag [ESPN] |
+| 11:30 AM | Tottenham Hotspur @ Manchester City | 1.02-1.49 | Over 3.5 | FanDuel +146 | 24.6% | -16.1% | PASS | No clear attacking mismatch; L5 games mixed; no vig drag [ESPN] |
 
 ### Jan 3, 2027 — La Liga
 

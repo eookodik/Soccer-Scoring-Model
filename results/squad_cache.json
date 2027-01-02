@@ -764,7 +764,7 @@
         "AVAILABILITY_INCOMPLETE"
       ],
       "team_id": "fpl:19",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:367": {
       "players": [
@@ -1239,7 +1239,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:367",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:1": {
       "players": [
@@ -1448,8 +1448,8 @@
             "Saka"
           ],
           "position": "MID",
-          "status": "i",
-          "chance_of_playing_next_round": 0.0,
+          "status": "d",
+          "chance_of_playing_next_round": 50.0,
           "minutes": 596.0,
           "starts": 7.0,
           "xg90": 0.55,
@@ -1769,7 +1769,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:1",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:2": {
       "players": [
@@ -2447,7 +2447,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:2",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:3": {
       "players": [
@@ -2979,7 +2979,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:3",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:4": {
       "players": [
@@ -3511,7 +3511,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:4",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:5": {
       "players": [
@@ -3956,8 +3956,8 @@
             "Tzimas"
           ],
           "position": "FWD",
-          "status": "d",
-          "chance_of_playing_next_round": 50.0,
+          "status": "i",
+          "chance_of_playing_next_round": 0.0,
           "minutes": 0,
           "starts": 0,
           "xg90": 0.0,
@@ -4187,7 +4187,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:5",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:6": {
       "players": [
@@ -4881,7 +4881,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:6",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:7": {
       "players": [
@@ -5557,7 +5557,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:7",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:8": {
       "players": [
@@ -6249,7 +6249,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:8",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:9": {
       "players": [
@@ -6725,7 +6725,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:9",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:10": {
       "players": [
@@ -7273,7 +7273,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:10",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:11": {
       "players": [
@@ -8081,7 +8081,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:11",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:12": {
       "players": [
@@ -8737,7 +8737,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:12",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:13": {
       "players": [
@@ -9325,7 +9325,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:13",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:14": {
       "players": [
@@ -10037,7 +10037,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:14",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:15": {
       "players": [
@@ -10639,7 +10639,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:15",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:16": {
       "players": [
@@ -11299,7 +11299,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:16",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:17": {
       "players": [
@@ -11939,7 +11939,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:17",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:18": {
       "players": [
@@ -12511,7 +12511,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:18",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "fpl:20": {
       "players": [
@@ -12794,8 +12794,8 @@
             "Diarra"
           ],
           "position": "MID",
-          "status": "d",
-          "chance_of_playing_next_round": 50.0,
+          "status": "i",
+          "chance_of_playing_next_round": 0.0,
           "minutes": 240.0,
           "starts": 2.0,
           "xg90": 0.09,
@@ -13189,7 +13189,7 @@
       "source": "FPL",
       "flags": [],
       "team_id": "fpl:20",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     }
   },
   "esp.1": {
@@ -13259,7 +13259,7 @@
           "id": "149306",
           "name": "Ville Koski",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -13268,7 +13268,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "176312",
@@ -13559,7 +13561,7 @@
           "id": "198832",
           "name": "Mariano D\u00edaz",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -13568,7 +13570,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "207236",
@@ -13604,7 +13608,7 @@
           "id": "345991",
           "name": "Abde Rebbach",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -13613,7 +13617,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "379231",
@@ -13651,7 +13657,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:96",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:1068": {
       "players": [
@@ -13674,7 +13680,7 @@
           "id": "177927",
           "name": "Juan Musso",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -13683,7 +13689,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "405502",
@@ -13914,7 +13922,7 @@
           "id": "274197",
           "name": "Lee Kang-In",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -13923,7 +13931,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "274911",
@@ -13974,7 +13984,7 @@
           "id": "318554",
           "name": "Obed Vargas",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -13983,7 +13993,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "336634",
@@ -14019,7 +14031,7 @@
           "id": "229645",
           "name": "Ademola Lookman",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -14028,13 +14040,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "273499",
           "name": "Jonathan David",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -14043,13 +14057,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "277206",
           "name": "Juli\u00e1n \u00c1lvarez",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -14058,7 +14074,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "323838",
@@ -14126,7 +14144,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:1068",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:83": {
       "players": [
@@ -14539,7 +14557,7 @@
           "id": "231050",
           "name": "Raphinha",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -14548,13 +14566,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "268782",
           "name": "Anthony Gordon",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -14563,7 +14583,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "274913",
@@ -14629,7 +14651,7 @@
           "id": "399200",
           "name": "Hamza Abdelkarim",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -14638,7 +14660,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "403585",
@@ -14661,7 +14685,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:83",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:85": {
       "players": [
@@ -14789,7 +14813,7 @@
           "id": "285756",
           "name": "Sebasti\u00e1n C\u00e1ceres",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -14798,7 +14822,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "298343",
@@ -14939,7 +14965,7 @@
           "id": "297829",
           "name": "Ilaix Moriba",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -14948,7 +14974,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "353736",
@@ -15166,7 +15194,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:85",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:3751": {
       "players": [
@@ -15656,7 +15684,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:3751",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:88": {
       "players": [
@@ -16146,7 +16174,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:88",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:2922": {
       "players": [
@@ -16244,7 +16272,7 @@
           "id": "181355",
           "name": "Djen\u00e9",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -16253,7 +16281,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "277876",
@@ -16289,7 +16319,7 @@
           "id": "314403",
           "name": "Saba Sazonov",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -16298,7 +16328,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "356080",
@@ -16544,7 +16576,7 @@
           "id": "396387",
           "name": "\u00d3scar L\u00f3pez",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -16553,7 +16585,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "417541",
@@ -16604,7 +16638,7 @@
           "id": "218122",
           "name": "Enes \u00dcnal",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -16613,7 +16647,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "218793",
@@ -16634,7 +16670,7 @@
           "id": "284854",
           "name": "Mart\u00edn Satriano",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -16643,7 +16679,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "310259",
@@ -16756,7 +16794,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2922",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:1538": {
       "players": [
@@ -17261,7 +17299,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:1538",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:99": {
       "players": [
@@ -17766,7 +17804,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:99",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:87": {
       "players": [
@@ -18059,7 +18097,7 @@
           "id": "362829",
           "name": "Junior Bita",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -18068,7 +18106,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": null,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "397596",
@@ -18164,7 +18204,7 @@
           "id": "289439",
           "name": "Giorgi Guliashvili",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -18173,7 +18213,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "334268",
@@ -18194,7 +18236,7 @@
           "id": "390389",
           "name": "Yassir Zabiri",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -18203,7 +18245,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "399278",
@@ -18286,7 +18330,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:87",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:101": {
       "players": [
@@ -18324,7 +18368,7 @@
           "id": "207834",
           "name": "Emil Audero",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -18333,7 +18377,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 39.0,
-          "save_pct": 0.639344262295082
+          "save_pct": 0.639344262295082,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "300878",
@@ -18714,7 +18760,7 @@
           "id": "276067",
           "name": "Giorgi Tsitaishvili",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -18723,7 +18769,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "276652",
@@ -18791,7 +18839,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:101",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:244": {
       "players": [
@@ -19099,7 +19147,7 @@
           "id": "283827",
           "name": "\u00c1lvaro Fidalgo",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19108,13 +19156,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "322908",
           "name": "Nelson Deossa",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19123,13 +19173,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "359912",
           "name": "Facundo Bernal",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19138,7 +19190,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "371605",
@@ -19189,7 +19243,7 @@
           "id": "279790",
           "name": "Troy Parrott",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19198,7 +19252,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "281558",
@@ -19234,7 +19290,7 @@
           "id": "300912",
           "name": "Abde Ezzalzouli",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19243,7 +19299,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "336809",
@@ -19311,7 +19369,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:244",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:86": {
       "players": [
@@ -19439,7 +19497,7 @@
           "id": "223532",
           "name": "Trent Alexander-Arnold",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19448,7 +19506,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "228402",
@@ -19469,7 +19529,7 @@
           "id": "251634",
           "name": "Ibrahima Konat\u00e9",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19478,7 +19538,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "259910",
@@ -19619,7 +19681,7 @@
           "id": "235818",
           "name": "Federico Valverde",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19628,13 +19690,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "246532",
           "name": "Brahim D\u00edaz",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19643,7 +19707,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "265919",
@@ -19664,7 +19730,7 @@
           "id": "285150",
           "name": "Eduardo Camavinga",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19673,13 +19739,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "291281",
           "name": "Jude Bellingham",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19688,13 +19756,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "310452",
           "name": "Arda G\u00fcler",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19703,7 +19773,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "409019",
@@ -19754,7 +19826,7 @@
           "id": "231388",
           "name": "Kylian Mbapp\u00e9",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19763,13 +19835,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "252107",
           "name": "Vin\u00edcius J\u00fanior",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19778,7 +19852,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "267804",
@@ -19799,7 +19875,7 @@
           "id": "346612",
           "name": "Endrick",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19808,7 +19884,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "376422",
@@ -19844,7 +19922,7 @@
           "id": "402479",
           "name": "Yan Diomande",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -19853,7 +19931,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "418384",
@@ -19891,7 +19971,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:86",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:89": {
       "players": [
@@ -20019,7 +20099,7 @@
           "id": "318063",
           "name": "Jon Aramburu",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20028,13 +20108,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "355433",
           "name": "Mamadou Sarr",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20043,7 +20125,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "360178",
@@ -20139,7 +20223,7 @@
           "id": "236185",
           "name": "Yangel Herrera",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20148,7 +20232,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "297371",
@@ -20289,7 +20375,7 @@
           "id": "256587",
           "name": "Takefusa Kubo",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20298,7 +20384,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "265993",
@@ -20334,7 +20422,7 @@
           "id": "341367",
           "name": "Orri \u00d3skarsson",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20343,7 +20431,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "387496",
@@ -20379,7 +20469,7 @@
           "id": "406379",
           "name": "Job Ochieng",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20388,7 +20478,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "406383",
@@ -20411,7 +20503,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:89",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:243": {
       "players": [
@@ -20434,7 +20526,7 @@
           "id": "159135",
           "name": "Odisseas Vlachodimos",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20443,7 +20535,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 49.0,
-          "save_pct": 0.6805555555555556
+          "save_pct": 0.6805555555555556,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "362874",
@@ -20494,7 +20588,7 @@
           "id": "222037",
           "name": "Gabriel Suazo",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20503,7 +20597,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "250508",
@@ -20539,7 +20635,7 @@
           "id": "304213",
           "name": "Arouna Sangante",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20548,7 +20644,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "332246",
@@ -20644,7 +20742,7 @@
           "id": "258923",
           "name": "Giorgi Kochorashvili",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20653,7 +20751,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "259513",
@@ -20824,7 +20924,7 @@
           "id": "322993",
           "name": "Robbie Ure",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20833,7 +20933,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "323033",
@@ -20961,7 +21063,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:243",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:94": {
       "players": [
@@ -20984,7 +21086,7 @@
           "id": "165334",
           "name": "Stole Dimitrievski",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -20993,7 +21095,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 64.0,
-          "save_pct": 0.7191011235955056
+          "save_pct": 0.7191011235955056,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "324582",
@@ -21074,7 +21178,7 @@
           "id": "241117",
           "name": "Mouctar Diakhaby",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21083,7 +21187,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "282086",
@@ -21254,7 +21360,7 @@
           "id": "232803",
           "name": "Aliou Dieng",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21263,7 +21369,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "248681",
@@ -21496,7 +21604,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:94",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:102": {
       "players": [
@@ -21594,7 +21702,7 @@
           "id": "271129",
           "name": "Logan Costa",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21603,7 +21711,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "271904",
@@ -21639,7 +21749,7 @@
           "id": "318098",
           "name": "Santiago Mouri\u00f1o",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21648,7 +21758,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "337011",
@@ -21714,7 +21826,7 @@
           "id": "255889",
           "name": "Pape Gueye",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21723,7 +21835,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "307390",
@@ -21744,7 +21858,7 @@
           "id": "311163",
           "name": "Nathan Saliba",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21753,7 +21867,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "396751",
@@ -21864,7 +21980,7 @@
           "id": "210397",
           "name": "Nicolas P\u00e9p\u00e9",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21873,13 +21989,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "284769",
           "name": "Tajon Buchanan",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21888,13 +22006,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "294039",
           "name": "Tani Oluwaseyi",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21903,13 +22023,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "300002",
           "name": "Georges Mikautadze",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -21918,7 +22040,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "331047",
@@ -21986,7 +22110,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:102",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     }
   },
   "ita.1": {
@@ -22011,7 +22135,7 @@
           "id": "189026",
           "name": "Mike Maignan",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22020,7 +22144,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 51.0,
-          "save_pct": 0.7611940298507462
+          "save_pct": 0.7611940298507462,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "384305",
@@ -22071,7 +22197,7 @@
           "id": "214689",
           "name": "Pervis Estupi\u00f1\u00e1n",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22080,7 +22206,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "236210",
@@ -22266,7 +22394,7 @@
           "id": "176203",
           "name": "Adrien Rabiot",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22275,7 +22403,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "186505",
@@ -22476,7 +22606,7 @@
           "id": "340678",
           "name": "Diego Moreira",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22485,7 +22615,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "377563",
@@ -22538,7 +22670,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:103",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:104": {
       "players": [
@@ -22561,7 +22693,7 @@
           "id": "234300",
           "name": "Devis V\u00e1squez",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22570,7 +22702,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 1.0,
-          "save_pct": 1.0
+          "save_pct": 1.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "238798",
@@ -22666,7 +22800,7 @@
           "id": "242593",
           "name": "Evan Ndicka",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22675,13 +22809,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "271555",
           "name": "Leonardo Balerdi",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22690,7 +22826,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "297300",
@@ -22711,7 +22849,7 @@
           "id": "332354",
           "name": "Wesley",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22720,13 +22858,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "336104",
           "name": "Konstantinos Koulierakis",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22735,7 +22875,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "340705",
@@ -22936,7 +23078,7 @@
           "id": "323974",
           "name": "Mat\u00ecas Soul\u00e8",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -22945,7 +23087,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "377387",
@@ -22998,7 +23142,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:104",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:107": {
       "players": [
@@ -23503,7 +23647,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:107",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:2925": {
       "players": [
@@ -23541,7 +23685,7 @@
           "id": "306210",
           "name": "Alen Sherri",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -23550,7 +23694,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "196901",
@@ -23571,7 +23717,7 @@
           "id": "265965",
           "name": "Yukinari Sugawara",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -23580,7 +23726,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "303910",
@@ -23646,7 +23794,7 @@
           "id": "361506",
           "name": "Juan Rodr\u00edguez",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -23655,7 +23803,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "387036",
@@ -23811,7 +23961,7 @@
           "id": "407930",
           "name": "Joseph Liteta",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -23820,7 +23970,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "407932",
@@ -23976,7 +24128,7 @@
           "id": "418819",
           "name": "Paul Mendy",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -23985,7 +24137,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         }
       ],
       "source": "ESPN",
@@ -23993,7 +24147,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2925",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:2572": {
       "players": [
@@ -24286,7 +24440,7 @@
           "id": "291285",
           "name": "Lucas Da Cunha",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -24295,13 +24449,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "309241",
           "name": "M\u00e1ximo Perrone",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -24310,7 +24466,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "311475",
@@ -24331,7 +24489,7 @@
           "id": "337970",
           "name": "Nico Paz",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -24340,7 +24498,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "380970",
@@ -24436,7 +24596,7 @@
           "id": "262071",
           "name": "Tasos Douvikas",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -24445,7 +24605,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "337858",
@@ -24543,7 +24705,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2572",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:109": {
       "players": [
@@ -24594,7 +24756,7 @@
         },
         {
           "id": "139008",
-          "name": "Jo\u00e3o M\u00e1rio",
+          "name": "Joao Victor",
           "position": "DEF",
           "status": "a",
           "chance_of_playing_next_round": null,
@@ -25048,7 +25210,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:109",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:4057": {
       "players": [
@@ -25523,7 +25685,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:4057",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:3263": {
       "players": [
@@ -25621,7 +25783,7 @@
           "id": "259975",
           "name": "Johan V\u00e1squez",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -25630,7 +25792,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "279786",
@@ -25666,7 +25830,7 @@
           "id": "306935",
           "name": "Mario Mitaj",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -25675,7 +25839,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "350205",
@@ -25831,7 +25997,7 @@
           "id": "324256",
           "name": "Mikael Ellertsson",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -25840,7 +26006,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "358445",
@@ -25936,7 +26104,7 @@
           "id": "275444",
           "name": "Milutin Osmajic",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -25945,7 +26113,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "282564",
@@ -26058,7 +26228,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:3263",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:110": {
       "players": [
@@ -26578,7 +26748,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:110",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:111": {
       "players": [
@@ -27173,7 +27343,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:111",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:112": {
       "players": [
@@ -27181,7 +27351,7 @@
           "id": "265140",
           "name": "Christos Mandas",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -27190,7 +27360,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 60.0,
-          "save_pct": 0.8
+          "save_pct": 0.8,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "288361",
@@ -27496,7 +27668,7 @@
           "id": "295515",
           "name": "Fisayo Dele-Bashiru",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -27505,13 +27677,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "345323",
           "name": "Reda Belahyane",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -27520,7 +27694,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "364224",
@@ -27663,7 +27839,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:112",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:113": {
       "players": [
@@ -28198,7 +28374,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:113",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:4007": {
       "players": [
@@ -28221,7 +28397,7 @@
           "id": "301377",
           "name": "Noel T\u00f6rnqvist",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28230,7 +28406,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 32.0,
-          "save_pct": 0.6956521739130435
+          "save_pct": 0.6956521739130435,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "409565",
@@ -28296,7 +28474,7 @@
           "id": "274733",
           "name": "Valentin Antov",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28305,7 +28483,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "301278",
@@ -28341,7 +28521,7 @@
           "id": "363886",
           "name": "Saba Goglichidze",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28350,7 +28530,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "364223",
@@ -28688,7 +28870,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:4007",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:114": {
       "players": [
@@ -28696,7 +28878,7 @@
           "id": "198082",
           "name": "Nikita Contini",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28705,13 +28887,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "209746",
           "name": "Alex Meret",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28720,13 +28904,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 18.0,
-          "save_pct": 0.6206896551724138
+          "save_pct": 0.6206896551724138,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "219531",
           "name": "Vanja Milinkovic-Savic",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28735,13 +28921,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 27.0,
-          "save_pct": 0.7941176470588235
+          "save_pct": 0.7941176470588235,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "413630",
           "name": "David Spinelli",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28750,13 +28938,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "3138825",
           "name": "Claudio Pugliese",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28765,13 +28955,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "148974",
           "name": "Leonardo Spinazzola",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28780,13 +28972,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "155904",
           "name": "Giovanni Di Lorenzo",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28795,13 +28989,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "205576",
           "name": "Amir Rrahmani",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28810,13 +29006,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "234881",
           "name": "Math\u00edas Olivera",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28825,13 +29023,253 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "252605",
           "name": "Alessandro Buongiorno",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": null,
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "261594",
+          "name": "Sam Beukema",
+          "position": "DEF",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "282585",
+          "name": "Beno\u00eet Badiashile",
+          "position": "DEF",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "297360",
+          "name": "Rafa Mar\u00edn",
+          "position": "DEF",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "346622",
+          "name": "Costantino Favasuli",
+          "position": "DEF",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "367690",
+          "name": "Luca Marianucci",
+          "position": "DEF",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "5327645",
+          "name": "Nikita Melnyk",
+          "position": "DEF",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "5327646",
+          "name": "Claudio Lieto",
+          "position": "DEF",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "134947",
+          "name": "Kevin De Bruyne",
+          "position": "MID",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "188412",
+          "name": "Stanislav Lobotka",
+          "position": "MID",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "215721",
+          "name": "Frank Anguissa",
+          "position": "MID",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "255850",
+          "name": "Scott McTominay",
+          "position": "MID",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "274217",
+          "name": "Billy Gilmour",
+          "position": "MID",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "332411",
+          "name": "Antonio Vergara",
+          "position": "MID",
+          "status": "a",
+          "chance_of_playing_next_round": null,
+          "minutes": 0,
+          "starts": 0,
+          "xg90": null,
+          "xa90": null,
+          "xgi90": null,
+          "xga90": null,
+          "saves": 0.0,
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
+        },
+        {
+          "id": "409662",
+          "name": "Andr\u00e9",
+          "position": "MID",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -28843,205 +29281,10 @@
           "save_pct": null
         },
         {
-          "id": "261594",
-          "name": "Sam Beukema",
-          "position": "DEF",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "282585",
-          "name": "Beno\u00eet Badiashile",
-          "position": "DEF",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "297360",
-          "name": "Rafa Mar\u00edn",
-          "position": "DEF",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "346622",
-          "name": "Costantino Favasuli",
-          "position": "DEF",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "367690",
-          "name": "Luca Marianucci",
-          "position": "DEF",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "5327645",
-          "name": "Nikita Melnyk",
-          "position": "DEF",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": null
-        },
-        {
-          "id": "5327646",
-          "name": "Claudio Lieto",
-          "position": "DEF",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": null
-        },
-        {
-          "id": "134947",
-          "name": "Kevin De Bruyne",
-          "position": "MID",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "188412",
-          "name": "Stanislav Lobotka",
-          "position": "MID",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "215721",
-          "name": "Frank Anguissa",
-          "position": "MID",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "255850",
-          "name": "Scott McTominay",
-          "position": "MID",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "274217",
-          "name": "Billy Gilmour",
-          "position": "MID",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "332411",
-          "name": "Antonio Vergara",
-          "position": "MID",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
           "id": "416154",
           "name": "Francisco Barid\u00f3",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29050,13 +29293,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "5327647",
           "name": "Andrea Chiummariello",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29065,13 +29310,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "188306",
           "name": "Matteo Politano",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29080,13 +29327,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "245637",
           "name": "David Neres",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29095,13 +29344,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "255344",
           "name": "Noa Lang",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29110,13 +29361,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "309273",
           "name": "Rasmus H\u00f8jlund",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29125,13 +29378,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "319697",
           "name": "Alisson Santos",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29140,13 +29395,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "339953",
           "name": "Giovane",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29155,13 +29412,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "3145436",
           "name": "Milton Agust\u00edn Pereyra",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29170,7 +29429,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         }
       ],
       "source": "ESPN",
@@ -29178,7 +29439,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:114",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:115": {
       "players": [
@@ -29186,7 +29447,7 @@
           "id": "252927",
           "name": "Simone Ghidotti",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29195,13 +29456,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "290792",
           "name": "Edoardo Corvi",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29210,13 +29473,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 29.0,
-          "save_pct": 0.6590909090909091
+          "save_pct": 0.6590909090909091,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "366510",
           "name": "Giovanni Daffara",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29225,13 +29490,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 39.0,
-          "save_pct": 0.7222222222222222
+          "save_pct": 0.7222222222222222,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "417784",
           "name": "Gabriele Casentini",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29240,13 +29507,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": null,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "423017",
           "name": "Alessandro Mazzocchi",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29255,13 +29524,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "196860",
           "name": "Diego Carlos",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29270,13 +29541,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "261274",
           "name": "Emanuele Valeri",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29285,13 +29558,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "272694",
           "name": "Enrico Del Prato",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29300,13 +29575,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "281590",
           "name": "Lautaro Valenti",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29315,13 +29592,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "288540",
           "name": "Abdoulaye Ndiaye",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29330,13 +29609,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "308939",
           "name": "Franco Carboni",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29345,13 +29626,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "366526",
           "name": "Mariano Troilo",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29360,13 +29643,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "396009",
           "name": "Sascha Britschgi",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29375,13 +29660,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "403819",
           "name": "Karlo Pajsar",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29390,13 +29677,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "417783",
           "name": "Dominik Drobnic",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29405,13 +29694,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "422950",
           "name": "Djibril Diallo",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29420,13 +29711,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "422971",
           "name": "Ludovico Varali",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29435,13 +29728,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "218857",
           "name": "Vincent Sierro",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29450,13 +29745,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "276653",
           "name": "Adri\u00e1n Bernab\u00e9",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29465,13 +29762,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "286764",
           "name": "Hans Nicolussi Caviglia",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29480,13 +29779,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "316609",
           "name": "Mandela Keita",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29495,13 +29796,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "323118",
           "name": "Giovanni Fabbian",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29510,13 +29813,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "339198",
           "name": "Christian Ordo\u00f1ez",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29525,13 +29830,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "356358",
           "name": "Benjamin Cremaschi",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29540,28 +29847,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "371539",
-          "name": "Abdou-Salam Konate",
-          "position": "MID",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "194718",
           "name": "Ousmane Diallo",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29570,13 +29864,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "253569",
           "name": "Pontus Almqvist",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29585,13 +29881,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "287430",
           "name": "El Bilal Toure",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29600,13 +29898,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "301980",
           "name": "Jos\u00e9 Romero",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29615,13 +29915,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "310860",
           "name": "Matija Frigan",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29630,13 +29932,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "361749",
           "name": "Nesta Elphege",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29645,13 +29949,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "402608",
           "name": "Thom\u00e1s De Martis",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29660,13 +29966,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "413818",
           "name": "Simone Lontani",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -29675,7 +29983,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         }
       ],
       "source": "ESPN",
@@ -29683,7 +29993,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:115",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:3997": {
       "players": [
@@ -30021,7 +30331,7 @@
           "id": "344917",
           "name": "Vasilije Adzic",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -30030,13 +30340,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "347018",
           "name": "Sulemana",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -30045,7 +30357,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "347408",
@@ -30156,7 +30470,7 @@
           "id": "283375",
           "name": "Kieron Bowie",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -30165,7 +30479,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "286929",
@@ -30233,7 +30549,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:3997",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:239": {
       "players": [
@@ -30753,7 +31069,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:239",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:118": {
       "players": [
@@ -30836,7 +31152,7 @@
           "id": "193919",
           "name": "Hassane Kamara",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -30845,7 +31161,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "221436",
@@ -30866,7 +31184,7 @@
           "id": "242601",
           "name": "Enzo Ebosse",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -30875,13 +31193,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "261066",
           "name": "Oumar Solet",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -30890,7 +31210,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "270010",
@@ -30926,7 +31248,7 @@
           "id": "342837",
           "name": "James Abankwah",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -30935,7 +31257,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "384519",
@@ -30971,7 +31295,7 @@
           "id": "237055",
           "name": "Jesper Karlstr\u00f6m",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -30980,7 +31304,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "251388",
@@ -31001,7 +31327,7 @@
           "id": "258933",
           "name": "Giorgi Chakvetadze",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31010,7 +31336,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "270817",
@@ -31076,7 +31404,7 @@
           "id": "360207",
           "name": "Juan David Arizala",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31085,7 +31413,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "362376",
@@ -31183,7 +31513,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:118",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:17530": {
       "players": [
@@ -31191,7 +31521,7 @@
           "id": "145138",
           "name": "Matteo Grandi",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31200,13 +31530,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "184737",
           "name": "Lorenzo Montip\u00f2",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31215,13 +31547,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "263816",
           "name": "Alessio Pozzi",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31230,13 +31564,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": null,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "289560",
           "name": "Filip Stankovic",
-          "position": "DEF",
-          "status": "u",
+          "position": "GK",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31245,13 +31581,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 60.0,
-          "save_pct": 0.6818181818181818
+          "save_pct": 0.6818181818181818,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "170663",
           "name": "Juan Jesus",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31260,13 +31598,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "181192",
           "name": "Ridgeciano Haps",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31275,12 +31615,14 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "186457",
           "name": "Mat\u00edas Moreno",
-          "position": "FWD",
+          "position": "DEF",
           "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
@@ -31296,7 +31638,7 @@
           "id": "228328",
           "name": "Marin Sverko",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31305,13 +31647,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": null,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "260188",
           "name": "Pasquale Mazzocchi",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31320,13 +31664,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "275983",
           "name": "Thierry Correia",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31335,13 +31681,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "286128",
           "name": "Armel Bella-Kotchap",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31350,13 +31698,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "291405",
           "name": "Bartol Franjic",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31365,13 +31715,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "328300",
           "name": "Redouane Halhal",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31380,13 +31732,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "345152",
           "name": "Joel Schingtienne",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31395,13 +31749,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "345713",
           "name": "Richie Sagrado",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31410,13 +31766,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "346916",
           "name": "Antoine Hainaut",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31425,13 +31783,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "383897",
           "name": "Rufai Mohammed",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31440,13 +31800,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "414161",
           "name": "Ale Gomes",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31455,13 +31817,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "173282",
           "name": "Alfred Duncan",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31470,13 +31834,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "221057",
           "name": "Toma Basic",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31485,13 +31851,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "263705",
           "name": "Gianluca Busio",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31500,13 +31868,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "275015",
           "name": "Simon Sohm",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31515,13 +31885,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "275227",
           "name": "Thorir Johann Helgason",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31530,13 +31902,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "276636",
           "name": "Enrique Perez",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31545,28 +31919,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
-        },
-        {
-          "id": "297233",
-          "name": "Simone Panada",
-          "position": "MID",
-          "status": "u",
-          "chance_of_playing_next_round": null,
-          "minutes": 0,
-          "starts": 0,
-          "xg90": null,
-          "xa90": null,
-          "xgi90": null,
-          "xga90": null,
-          "saves": 0.0,
-          "save_pct": null
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "361838",
           "name": "Lamine Dabo",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31575,13 +31936,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "366972",
           "name": "Matteo Dagasso",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31590,13 +31953,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "388285",
           "name": "Toni Fern\u00e1ndez",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31605,13 +31970,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "408725",
           "name": "Lorenzo Berardi",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31620,13 +31987,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "259357",
           "name": "Lion Lauberbach",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31635,13 +32004,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "265926",
           "name": "John Yeboah",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31650,13 +32021,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "286317",
           "name": "Andrea Adorante",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31665,13 +32038,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "288472",
           "name": "Akor Adams",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31680,13 +32055,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "342763",
           "name": "Albion Rrahmani",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31695,13 +32072,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "405754",
           "name": "Kornel Lisman",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31710,13 +32089,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "3111599",
           "name": "Mohamed Malang Tour\u00e9",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31725,7 +32106,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": null,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         }
       ],
       "source": "ESPN",
@@ -31733,7 +32116,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:17530",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     }
   },
   "fra.1": {
@@ -31818,7 +32201,7 @@
           "id": "229524",
           "name": "Axel Tuanzebe",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31827,7 +32210,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "252136",
@@ -31908,7 +32293,7 @@
           "id": "335320",
           "name": "Lamine Sy",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -31917,7 +32302,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "344520",
@@ -32178,7 +32565,7 @@
           "id": "243748",
           "name": "Danny Namaso",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -32187,7 +32574,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "293347",
@@ -32285,7 +32674,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:172",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:174": {
       "players": [
@@ -32293,7 +32682,7 @@
           "id": "134169",
           "name": "Lukas Hradecky",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -32302,7 +32691,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 46.0,
-          "save_pct": 0.71875
+          "save_pct": 0.71875,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "258875",
@@ -32383,7 +32774,7 @@
           "id": "277718",
           "name": "Mohammed Salisu",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -32392,13 +32783,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "310640",
           "name": "Vanderson",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -32407,7 +32800,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "316559",
@@ -32443,7 +32838,7 @@
           "id": "362288",
           "name": "Sadibou San\u00e9",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -32452,7 +32847,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "5334547",
@@ -32473,7 +32870,7 @@
           "id": "38721",
           "name": "Lamine Camara",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -32482,13 +32879,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "159348",
           "name": "Takumi Minamino",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -32497,13 +32896,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "195501",
           "name": "Aleksandr Golovin",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -32512,13 +32913,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "208518",
           "name": "Mamadou Coulibaly",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -32527,7 +32930,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "222628",
@@ -32775,7 +33180,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:174",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:7868": {
       "players": [
@@ -33220,7 +33625,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:7868",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:6997": {
       "players": [
@@ -33348,7 +33753,7 @@
           "id": "363150",
           "name": "Luc Zogbe",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -33357,7 +33762,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "397594",
@@ -33468,7 +33875,7 @@
           "id": "330412",
           "name": "Kamory Doumbia",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -33477,7 +33884,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "355998",
@@ -33513,7 +33922,7 @@
           "id": "259960",
           "name": "Mama Bald\u00e9",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -33522,7 +33931,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "359402",
@@ -33543,7 +33954,7 @@
           "id": "365783",
           "name": "Path\u00e9 Mboup",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -33552,7 +33963,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "367360",
@@ -33620,7 +34033,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:6997",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:3236": {
       "players": [
@@ -34140,7 +34553,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:3236",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:2697": {
       "players": [
@@ -34493,7 +34906,7 @@
           "id": "418536",
           "name": "Adil Bourabaa",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -34502,7 +34915,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "5326304",
@@ -34660,7 +35075,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2697",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:166": {
       "players": [
@@ -35120,7 +35535,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:166",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:273": {
       "players": [
@@ -35550,7 +35965,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:273",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:167": {
       "players": [
@@ -36085,7 +36500,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:167",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:176": {
       "players": [
@@ -36198,7 +36613,7 @@
           "id": "245243",
           "name": "Nayef Aguerd",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -36207,7 +36622,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "307115",
@@ -36408,7 +36825,7 @@
           "id": "277525",
           "name": "Himad Abdelli",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -36417,13 +36834,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "343114",
           "name": "Tochukwu Nnadi",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -36432,7 +36851,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "421851",
@@ -36468,7 +36889,7 @@
           "id": "259743",
           "name": "Amine Gouiri",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -36477,7 +36898,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "266027",
@@ -36590,7 +37013,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:176",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:2502": {
       "players": [
@@ -36598,7 +37021,7 @@
           "id": "241029",
           "name": "Yehvann Diouf",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -36607,7 +37030,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 47.0,
-          "save_pct": 0.7121212121212122
+          "save_pct": 0.7121212121212122,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "310859",
@@ -36703,7 +37128,7 @@
           "id": "305669",
           "name": "Alidu Seidu",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -36712,7 +37137,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "319161",
@@ -36853,7 +37280,7 @@
           "id": "255192",
           "name": "Youssouf Ndayishimiye",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -36862,7 +37289,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "276995",
@@ -37018,7 +37447,7 @@
           "id": "311118",
           "name": "Elye Wahi",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37027,13 +37456,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "315384",
           "name": "Mohamed Amoura",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37042,7 +37473,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "399717",
@@ -37080,7 +37513,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:2502",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:6851": {
       "players": [
@@ -37133,7 +37566,7 @@
           "id": "196729",
           "name": "Hamari Traor\u00e9",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37142,7 +37575,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "246805",
@@ -37178,7 +37613,7 @@
           "id": "287572",
           "name": "Samir Chergui",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37187,7 +37622,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "308195",
@@ -37313,7 +37750,7 @@
           "id": "304918",
           "name": "Ilan Kebbal",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37322,7 +37759,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "364746",
@@ -37343,7 +37782,7 @@
           "id": "398780",
           "name": "Zabi Gueu",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37352,7 +37791,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "402888",
@@ -37373,7 +37814,7 @@
           "id": "187647",
           "name": "Moses Simon",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37382,7 +37823,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "225559",
@@ -37418,7 +37861,7 @@
           "id": "271137",
           "name": "Lassine Sinayoko",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37427,13 +37870,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "334359",
           "name": "Pablo Pagis",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37442,7 +37887,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "341333",
@@ -37480,7 +37927,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:6851",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:160": {
       "players": [
@@ -37488,7 +37935,7 @@
           "id": "248699",
           "name": "Matvei Safonov",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37497,7 +37944,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 39.0,
-          "save_pct": 0.7647058823529411
+          "save_pct": 0.7647058823529411,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "288925",
@@ -37608,7 +38057,7 @@
           "id": "240233",
           "name": "Achraf Hakimi",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37617,13 +38066,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "287005",
           "name": "Willian Pacho",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37632,7 +38083,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "290591",
@@ -37653,7 +38106,7 @@
           "id": "304503",
           "name": "Illia Zabarnyi",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37662,7 +38115,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "316128",
@@ -37758,7 +38213,7 @@
           "id": "345581",
           "name": "Warren Za\u00efre-Emery",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37767,7 +38222,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "355061",
@@ -37788,7 +38245,7 @@
           "id": "379088",
           "name": "Senny Mayulu",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37797,7 +38254,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "403578",
@@ -37878,7 +38337,7 @@
           "id": "336388",
           "name": "D\u00e9sir\u00e9 Dou\u00e9",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37887,13 +38346,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "353363",
           "name": "Mika Godts",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37902,7 +38363,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "403419",
@@ -37925,7 +38388,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:160",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:169": {
       "players": [
@@ -37963,7 +38426,7 @@
           "id": "414191",
           "name": "Kilian Belazzoug",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -37972,7 +38435,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 4.0,
-          "save_pct": 0.3333333333333333
+          "save_pct": 0.3333333333333333,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "422964",
@@ -38068,7 +38533,7 @@
           "id": "372260",
           "name": "Mahamadou Nagida",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38077,13 +38542,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "376339",
           "name": "Abdelhamid A\u00eft Boudlal",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38092,7 +38559,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "401410",
@@ -38143,7 +38612,7 @@
           "id": "190806",
           "name": "Przemyslaw Frankowski",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38152,7 +38621,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "207136",
@@ -38173,7 +38644,7 @@
           "id": "243844",
           "name": "Sebastian Szymanski",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38182,7 +38653,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "268966",
@@ -38278,7 +38751,7 @@
           "id": "257489",
           "name": "Mousa Al-Tamari",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38287,13 +38760,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "282381",
           "name": "Boulaye Dia",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38302,13 +38777,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "297743",
           "name": "Issa Soumar\u00e9",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38317,7 +38794,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "323850",
@@ -38353,7 +38832,7 @@
           "id": "398977",
           "name": "Henrick Do Marcolino",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38362,7 +38841,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "415193",
@@ -38400,7 +38881,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:169",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:180": {
       "players": [
@@ -38528,7 +39009,7 @@
           "id": "374221",
           "name": "Genesis Antwi",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38537,7 +39018,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "377782",
@@ -38588,7 +39071,7 @@
           "id": "303787",
           "name": "Sebastian Nanasi",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38597,7 +39080,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "316560",
@@ -38648,7 +39133,7 @@
           "id": "353378",
           "name": "Pape Diop",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38657,7 +39142,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "368325",
@@ -38678,7 +39165,7 @@
           "id": "378491",
           "name": "Samir El Mourabet",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38687,7 +39174,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "380238",
@@ -38738,7 +39227,7 @@
           "id": "348301",
           "name": "Martial Godo",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38747,7 +39236,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "350501",
@@ -38828,7 +39319,7 @@
           "id": "379012",
           "name": "Gessime Yassine",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38837,7 +39328,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "388392",
@@ -38890,7 +39383,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:180",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:179": {
       "players": [
@@ -38898,7 +39391,7 @@
           "id": "324289",
           "name": "Guillaume Restes",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38907,7 +39400,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 39.0,
-          "save_pct": 0.6964285714285714
+          "save_pct": 0.6964285714285714,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "371559",
@@ -38928,7 +39423,7 @@
           "id": "396620",
           "name": "Naime Said Mchindra",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -38937,7 +39432,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": null,
-          "save_pct": null
+          "save_pct": null,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "3140851",
@@ -39138,7 +39635,7 @@
           "id": "271244",
           "name": "Cristian C\u00e1sseres Jr.",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -39147,7 +39644,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "290030",
@@ -39183,7 +39682,7 @@
           "id": "363538",
           "name": "Niko Sigur",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -39192,7 +39691,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "364764",
@@ -39273,7 +39774,7 @@
           "id": "297121",
           "name": "Jacen Russell-Rowe",
           "position": "FWD",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -39282,7 +39783,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "306664",
@@ -39395,7 +39898,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:179",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     },
     "espn:170": {
       "players": [
@@ -39418,7 +39921,7 @@
           "id": "206835",
           "name": "Hillel Konat\u00e9",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -39427,13 +39930,15 @@
           "xgi90": null,
           "xga90": null,
           "saves": 23.0,
-          "save_pct": 0.7419354838709677
+          "save_pct": 0.7419354838709677,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "335240",
           "name": "Patrick Beach",
           "position": "GK",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -39442,7 +39947,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 17.0,
-          "save_pct": 0.5151515151515151
+          "save_pct": 0.5151515151515151,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "112988",
@@ -39493,7 +40000,7 @@
           "id": "304898",
           "name": "Ismael Boura",
           "position": "DEF",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -39502,7 +40009,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "334281",
@@ -39658,7 +40167,7 @@
           "id": "323058",
           "name": "Dermane Karim",
           "position": "MID",
-          "status": "u",
+          "status": "a",
           "chance_of_playing_next_round": null,
           "minutes": 0,
           "starts": 0,
@@ -39667,7 +40176,9 @@
           "xgi90": null,
           "xga90": null,
           "saves": 0.0,
-          "save_pct": 0.0
+          "save_pct": 0.0,
+          "returned_at": "2027-01-02T00:42:18.607925+00:00",
+          "returning": true
         },
         {
           "id": "346359",
@@ -39870,7 +40381,7 @@
         "PLAYER_METRICS_UNAVAILABLE"
       ],
       "team_id": "espn:170",
-      "observed_at": "2027-01-01T22:15:32.507900+00:00"
+      "observed_at": "2027-01-02T00:42:18.607925+00:00"
     }
   },
   "por.1": {
